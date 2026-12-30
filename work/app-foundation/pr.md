@@ -4,7 +4,7 @@ artifact: pr
 branch: app-foundation
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/1
 ---
 
 # feat(ui): add app foundation, design tokens and Romanian Home screen
