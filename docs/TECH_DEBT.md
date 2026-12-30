@@ -5,3 +5,4 @@ Open shortcuts and placeholders. Each item comes from the `tech-debt.md` of a ta
 | ID | Location | Description | Removed by | Status |
 | --- | --- | --- | --- | --- |
 | TD-app-foundation-1 | `src/App.jsx` | `SetupPlaceholder` view replaces the real match setup screen while team management and rules configuration are out of scope | `game-setup` | open |
+| TD-card-deck-and-storage-1 | `src/data/cards.ro.json` | Contains 20 curated starter Romanian cards instead of the full 200+ card library | `in-app-rules-and-full-deck` | open |
