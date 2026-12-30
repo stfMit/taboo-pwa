@@ -4,4 +4,4 @@ Open shortcuts and placeholders. Each item comes from the `tech-debt.md` of a ta
 
 | ID | Location | Description | Removed by | Status |
 | --- | --- | --- | --- | --- |
-| None | | | | |
+| TD-app-foundation-1 | `src/App.jsx` | `SetupPlaceholder` view replaces the real match setup screen while team management and rules configuration are out of scope | `game-setup` | open |

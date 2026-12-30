@@ -1,24 +1,38 @@
 # Taboo Pass & Play (PWA)
 
-A mobile-first, offline-first Progressive Web App for playing the **Taboo** party game on a single phone passed from player to player — only one device is needed for the whole table. Built with React, Vite and plain JavaScript; game UI, rules and card decks are in Romanian.
+A mobile-first, offline-first Progressive Web App for playing the **Taboo** party game on a single phone passed from player to player — only one device is needed for the whole table. Built with React 19, Vite 8 and plain JavaScript (ES Modules); game UI, rules and card decks are in Romanian.
 
-Status: no code yet. The planned increments are listed in `docs/ROADMAP.md`, and the complete game rules adapted for pass-and-play are in `docs/GAME_RULES.md`.
+Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules adapted for pass-and-play are in `docs/GAME_RULES.md`.
 
 ## Features
 
 | Feature | Interface | Since |
 | --- | --- | --- |
-| None yet | | |
+| Mobile-first app shell & design tokens | `AppShell` (`100dvh`, safe-area padding, `480px` max width), `#231F44`/`#DEAAA5`/`#7870AA` theme and 4 deck colors | `app-foundation` |
+| Romanian Home screen & setup entry | **"Joc nou"** CTA navigating in memory to a Romanian setup placeholder with **"Înapoi"** | `app-foundation` |
 
 ## Requirements
 
 - Node.js 22 or newer, with npm
 - Git, and GitHub CLI (`gh`) for pull requests
 - A modern browser (mobile or desktop DevTools mobile emulation) for manual and PWA checks
-- A coding agent that reads skills, for example Antigravity CLI (`agy`)
+
+## Install, run and test
+
+```bash
+npm ci           # install locked dependencies
+npm run dev      # start local dev server with HMR
+npm run build    # build production bundle into dist/
+npm run preview  # serve dist/ locally for manual mobile/PWA checks
+npm test         # run Vitest + React Testing Library suite once
+npm run lint     # run ESLint (--max-warnings 0)
+```
+
+### Manual mobile checks
+
+1. Run `npm run build && npm run preview` and open the local URL in Chrome/Edge.
+2. Check both desktop and DevTools mobile portrait (`390x844`) viewports: verify `100dvh` layout, `480px` centered column, readable contrast, proper Romanian diacritics, and **"Joc nou"** -> `Pregătire joc` -> **"Înapoi"** navigation.
 
 ## Development workflow
 
 Every change is a task that goes through eight phases, each one a skill in `.agents/skills/`; the rules are in `AGENTS.md`. A task starts with `/task-scoping`, which takes the next roadmap item when it gets no request. The later phases (`/task-planning`, `/task-plan-critique`, `/task-development`, `/task-code-review`, `/task-testing`, `/task-gitops`, `/task-doc-updates`) find the task from the current branch. The files of a task are in `work/<slug>/` while it is open and in `work/done/<slug>/` after it is finished.
-
-The skills do not depend on this project; `.agents/README.md` explains how to use them in another one.

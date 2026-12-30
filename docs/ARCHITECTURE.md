@@ -2,13 +2,16 @@
 
 ## Overview
 
-A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-and-play on a single phone. Built with React, Vite and plain JavaScript (ES Modules), with zero backend: Romanian card decks live in local JSON datasets bundled into the app, and settings plus active match state persist in `localStorage`. No code exists yet; the components appear with the increments in `docs/ROADMAP.md`.
+A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-and-play on a single phone. Built with React 19, Vite 8 and plain JavaScript (ES Modules), with zero backend: Romanian card decks live in local JSON datasets bundled into the app, and settings plus active match state persist in `localStorage`.
 
 ## Components
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
-| None yet | | |
+| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"`) and temporary `SetupPlaceholder` (`TD-app-foundation-1`) |
+| `AppShell` | `src/components/AppShell.jsx` | Mobile-first `100dvh` layout shell with `env(safe-area-inset-*)` padding and centered `480px` semantic `<main>` |
+| `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, intro copy and **"Joc nou"** primary CTA |
+| Design tokens & base styles | `src/styles/tokens.css`, `src/styles/global.css` | Custom palette (`#231F44`, `#DEAAA5`, `#7870AA`), WCAG AA pairs, 4 deck colors, scales, reset and focus ring |
 
 Planned layering once increments begin:
 - `src/engine/` — pure JavaScript game rules (deck shuffling/drawing, match reducer, scoring, rule-changer die effects, timer calculations); zero React or browser-API imports.
@@ -46,3 +49,4 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D5 | Synthesized buzzer and timer cues with Web Audio API + optional `navigator.vibrate` | Zero external audio files to fetch; works offline with graceful fallback (`UI-6`, `PWA-3`) | before the first task |
 | D6 | Vitest + React Testing Library (`jsdom`) for automated tests | Native integration with Vite for both pure engine tests and UI interaction tests (`TEST-1`) | before the first task |
 | D7 | Romanian player-facing UI and cards; English code, docs and commits | Matches the Romanian Taboo rulebook while staying aligned with the English workflow skills (`UI-3`) | before the first task |
+| D8 | In-memory React state screen switcher in `App` (no URL router) | Zero extra runtime dependencies and prevents accidental browser back/URL jumps during pass-and-play rounds | `app-foundation` |

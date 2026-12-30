@@ -4,7 +4,7 @@ Each item is one increment, developed as a task (see `AGENTS.md`). Status: plann
 
 | # | Slug | Increment | Status | Pull request |
 | --- | --- | --- | --- | --- |
-| 1 | app-foundation | Vite + React (JavaScript) setup, mobile-first layout shell and CSS design tokens, Romanian home screen, ESLint + Vitest + React Testing Library setup | planned | |
+| 1 | app-foundation | Vite + React (JavaScript) setup, mobile-first layout shell and CSS design tokens, Romanian home screen, ESLint + Vitest + React Testing Library setup | done | [#1](https://github.com/stfMit/task-api/pull/1) |
 | 2 | card-deck-and-storage | Romanian Taboo card JSON schema with starter decks across 4 colors (`rosu`, `albastru`, `verde`, `galben`), pure deck shuffle/non-repeating draw engine, versioned `localStorage` adapter and dataset validation tests | planned | |
 | 3 | game-setup | Romanian match setup screen (2+ teams with custom names and deck colors, round duration, game end condition: rounds, target score or total time) and pure match-initialization engine | planned | |
 | 4 | core-round-gameplay | Pass-the-phone handoff screen (hiding cards), active round screen with countdown hourglass timer, Taboo card display (target word + 5 taboo words), Corect (`+1`), Pas (`0`), Tabu (`-1`), pause/resume and timer expiry | planned | |
