@@ -1,50 +1,47 @@
 # Testing standards
 
-Scope: automated and manual tests. Rule IDs (`TEST-<n>`) are cited in plans, critiques and reviews. The rules come from the PWCC course: [Express](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/backend-in-javascript/express) ("Testarea API-ului") and [REST APIs](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/backend-in-javascript/api-rest) ("Testarea unui API din terminal").
+Scope: automated unit/UI tests in `test/` (or colocated `*.test.js` / `*.test.jsx`) and manual mobile/PWA verification. Rule IDs (`TEST-<n>`) are cited in plans, critiques and reviews.
 
-## TEST-1. node:test, assert and fetch
+## TEST-1. Vitest and React Testing Library
 
-Tests use the built-in `node:test` and `node:assert/strict`, in `test/*.test.js`. `npm test` runs `node --test`. No other test framework.
+Automated tests use **Vitest** (`vitest`), **React Testing Library** (`@testing-library/react`, `@testing-library/user-event`) and `jsdom`. `npm test` runs `vitest run` without watch mode and exits with a non-zero code on failure.
 
-## TEST-2. HTTP tests start the app on a free port
+## TEST-2. Pure engine tests run without DOM
+
+Test all game logic in `src/engine/` directly as pure JavaScript functions (scoring, `Pas` zero-penalty, `Tabu` `-1` penalty, all 5 rule-changer die effects, deck draw/reshuffle, timer math and match-end detection). These tests must be fast and deterministic.
 
 ```javascript
-const { test, before, after } = require("node:test");
-const assert = require("node:assert/strict");
-const { once } = require("node:events");
+import { describe, it, expect } from "vitest";
+import { applyCardOutcome } from "../src/engine/game.js";
 
-let server;
-let baseUrl;
-
-before(async () => {
-  server = createApp(/* test configuration */).listen(0); // port 0: the system picks a free port
-  await once(server, "listening");
-  baseUrl = `http://localhost:${server.address().port}`;
+describe("applyCardOutcome", () => {
+  it("deducts 1 point from the active team on a taboo buzzer", () => {
+    const next = applyCardOutcome(initialRoundState, { type: "taboo" });
+    expect(next.teams[0].score).toBe(-1);
+  });
 });
-
-after(() => server.close());
 ```
 
-## TEST-3. Essential tests only
+## TEST-3. UI tests interact like a player
 
-For each requirement: the success path, and the error cases that protect security or data (401, 403, 409, invalid input that would corrupt data). No exhaustive input matrices; one test per behavior.
+Component and screen tests query elements by accessible role, label or visible Romanian text (`getByRole`, `getByText`, `getByLabelText`) and trigger actions with `userEvent`. Never assert internal React state, hook internals or CSS class names.
 
-## TEST-4. Independent tests
+## TEST-4. Essential tests only
 
-Every test file uses its own temporary data (a temporary JSON file, a separate emulator project) and does not depend on the order of the tests. Test data never touches development or production data.
+For each requirement: one test for the success path, plus tests for the edge cases that protect game rules or data integrity (timer hitting zero, two-team die scoring `+1/-1`, deck exhaustion reshuffle, corrupted `localStorage`, handoff hiding the card). Avoid exhaustive combinatorial matrices.
 
-## TEST-5. No real external services
+## TEST-5. Independent and deterministic tests
 
-Firestore tests run on the Firestore emulator (`FIRESTORE_EMULATOR_HOST`). Tests do not call services on the Internet.
+Every test sets up its own state, clears `localStorage` in `beforeEach` and cleans up DOM/mocks in `afterEach`. Use `vi.useFakeTimers()` for countdown behavior and pass deterministic RNG functions to shuffle/die helpers so tests never flake.
 
-## TEST-6. Test names describe behavior
+## TEST-6. No real external services or browser hardware assumptions
 
-`"POST /auth/register with an e-mail already registered returns 409"`, not `"test 3"`.
+Mock `AudioContext` / Web Audio and `navigator.vibrate` cleanly in tests. Never make real network requests during automated tests.
 
 ## TEST-7. Existing tests keep passing
 
-A task never deletes or weakens an existing test to make the suite pass. A test changes only when its requirement changed, and the plan says so.
+A task never deletes or weakens an existing test to make the suite pass. A test changes only when its requirement changed, and `plan.md` documents why.
 
-## TEST-8. Manual tests are repeatable
+## TEST-8. Repeatable manual mobile and PWA checks
 
-Manual requests for an endpoint are kept in the repository, as curl commands in `README.md` or in an API collection (for example Postman), so that anyone can run them again.
+Manual checks are kept documented in `README.md` (starting the app with `npm run preview`, testing in a mobile portrait viewport such as `390x844`, verifying a full pass-and-play turn with buzzer audio, and verifying offline gameplay in DevTools Network → Offline).

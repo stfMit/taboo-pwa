@@ -1,8 +1,8 @@
-# Task API
+# Taboo Pass & Play (PWA)
 
-A REST API for personal tasks (to-dos): users register, sign in with a JSON Web Token and manage their own tasks. Node.js and Express 5; data in a local JSON file first, in Cloud Firestore later.
+A mobile-first, offline-first Progressive Web App for playing the **Taboo** party game on a single phone passed from player to player — only one device is needed for the whole table. Built with React, Vite and plain JavaScript; game UI, rules and card decks are in Romanian.
 
-Status: no code yet. The increments are listed in `docs/ROADMAP.md`.
+Status: no code yet. The planned increments are listed in `docs/ROADMAP.md`, and the complete game rules adapted for pass-and-play are in `docs/GAME_RULES.md`.
 
 ## Features
 
@@ -14,6 +14,7 @@ Status: no code yet. The increments are listed in `docs/ROADMAP.md`.
 
 - Node.js 22 or newer, with npm
 - Git, and GitHub CLI (`gh`) for pull requests
+- A modern browser (mobile or desktop DevTools mobile emulation) for manual and PWA checks
 - A coding agent that reads skills, for example Antigravity CLI (`agy`)
 
 ## Development workflow

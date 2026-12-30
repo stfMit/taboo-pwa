@@ -1,22 +1,22 @@
 # Git standards
 
-Scope: branches, commits and pull requests. Rule IDs (`GIT-<n>`) are cited in plans, critiques and reviews. The rules continue the first PWCC seminar ([Git and GitHub](https://mihai-gheorghe.gitbook.io/pwcc-suport-seminar/)).
+Scope: branches, commits and pull requests. Rule IDs (`GIT-<n>`) are cited in plans, critiques and reviews.
 
 ## GIT-1. One branch per task
 
-The branch has the task's slug as its name (`user-registration`) and starts from an up-to-date `main`. `main` always passes the tests.
+The branch has the task's slug as its name (`game-setup`, `rule-changer-die`) and starts from an up-to-date `main`. `main` always builds and passes lint and tests.
 
 ## GIT-2. Conventional Commits
 
-`<type>(<scope>): <description>`, in the imperative, lowercase: `feat(auth): add registration endpoint`. Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`. Task files use `docs(<slug>): …`.
+`<type>(<scope>): <description>`, in the imperative, lowercase: `feat(engine): add rule-changer die effects`, `feat(ui): add round timer controls`. Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`. Task files use `docs(<slug>): …`.
 
 ## GIT-3. Small commits
 
-One logical step per commit; the tests pass after every commit.
+One logical step per commit; build, lint and tests pass after every commit.
 
 ## GIT-4. Nothing secret or generated in the repository
 
-`.env`, keys, data files and `node_modules` are in `.gitignore`. `package-lock.json` is committed, and `npm ci` installs exactly the locked versions.
+`node_modules/`, `dist/`, `coverage/` and `.env*.local` are in `.gitignore`. `package-lock.json` is committed, and `npm ci` installs exactly the locked versions.
 
 ## GIT-5. Pull requests
 
