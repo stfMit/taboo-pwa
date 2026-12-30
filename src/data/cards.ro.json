@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ro-001",
+    "word": "Cafea",
+    "tabooWords": ["Dimineață", "Ceașcă", "Cofeină", "Espresso", "Băutură"]
+  },
+  {
+    "id": "ro-002",
+    "word": "Plajă",
+    "tabooWords": ["Mare", "Nisip", "Soare", "Valuri", "Vară"]
+  },
+  {
+    "id": "ro-003",
+    "word": "Bibliotecă",
+    "tabooWords": ["Cărți", "Citit", "Liniște", "Împrumut", "Rafturi"]
+  },
+  {
+    "id": "ro-004",
+    "word": "Bicicletă",
+    "tabooWords": ["Pedale", "Roți", "Ghidon", "Cască", "Lanț"]
+  },
+  {
+    "id": "ro-005",
+    "word": "Umbrelă",
+    "tabooWords": ["Ploaie", "Ud", "Deschide", "Furtună", "Acoperiș"]
+  },
+  {
+    "id": "ro-006",
+    "word": "Chitară",
+    "tabooWords": ["Corzi", "Muzică", "Instrument", "Cântat", "Rock"]
+  },
+  {
+    "id": "ro-007",
+    "word": "Pașaport",
+    "tabooWords": ["Călătorie", "Graniță", "Aeroport", "Act", "Viză"]
+  },
+  {
+    "id": "ro-008",
+    "word": "Mămăligă",
+    "tabooWords": ["Mălai", "Sarmale", "Brânză", "Smântână", "Ceaun"]
+  },
+  {
+    "id": "ro-009",
+    "word": "Telescop",
+    "tabooWords": ["Stele", "Cer", "Planete", "Noapte", "Lentilă"]
+  },
+  {
+    "id": "ro-010",
+    "word": "Semafor",
+    "tabooWords": ["Roșu", "Verde", "Galben", "Trafic", "Intersecție"]
+  },
+  {
+    "id": "ro-011",
+    "word": "Cojoc",
+    "tabooWords": ["Iarnă", "Frig", "Blană", "Haină", "Lână"]
+  },
+  {
+    "id": "ro-012",
+    "word": "Busolă",
+    "tabooWords": ["Nord", "Sud", "Orientare", "Hartă", "Ac"]
+  },
+  {
+    "id": "ro-013",
+    "word": "Șah",
+    "tabooWords": ["Rege", "Regină", "Tablă", "Pion", "Mat"]
+  },
+  {
+    "id": "ro-014",
+    "word": "Curcubeu",
+    "tabooWords": ["Culori", "Ploaie", "Soare", "Cer", "Arc"]
+  },
+  {
+    "id": "ro-015",
+    "word": "Alpinist",
+    "tabooWords": ["Munte", "Vârf", "Coardă", "Stâncă", "Cățărare"]
+  },
+  {
+    "id": "ro-016",
+    "word": "Oglindă",
+    "tabooWords": ["Reflexie", "Sticlă", "Imagine", "Baie", "Chip"]
+  },
+  {
+    "id": "ro-017",
+    "word": "Baterie",
+    "tabooWords": ["Energie", "Telefon", "Încărcător", "Procent", "Curent"]
+  },
+  {
+    "id": "ro-018",
+    "word": "Teatru",
+    "tabooWords": ["Scenă", "Actori", "Piesă", "Cortină", "Aplauze"]
+  },
+  {
+    "id": "ro-019",
+    "word": "Fântână",
+    "tabooWords": ["Apă", "Găleată", "Sat", "Izvor", "Sete"]
+  },
+  {
+    "id": "ro-020",
+    "word": "Lanternă",
+    "tabooWords": ["Lumină", "Întuneric", "Noapte", "Camping", "Fascicul"]
+  }
+]
