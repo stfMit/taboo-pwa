@@ -4,7 +4,7 @@ artifact: pr
 branch: card-deck-and-storage
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/2
 ---
 
 # feat(deck,storage): add Romanian starter card deck, draw engine and versioned storage
