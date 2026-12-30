@@ -4,46 +4,45 @@ Instructions for the coding agent working in this repository, for example Antigr
 
 ## Project
 
-Task API: a REST backend in Node.js and Express 5 with user registration, JWT authentication, authorization and CRUD over tasks. Data lives in a local JSON file first and in Cloud Firestore later. Read `README.md` and `docs/ARCHITECTURE.md` first.
+Taboo Pass & Play: a mobile-first, offline-first Progressive Web App (PWA) built with React, Vite and plain JavaScript (ES Modules). A single phone is passed between teams to play the board game Taboo with colored card decks, a countdown timer, an audio warning buzzer, a rule-changer die and a live scoreboard. There is no backend: card decks are local JSON files and match/settings state is stored in `localStorage`. Read `README.md`, `docs/GAME_RULES.md` and `docs/ARCHITECTURE.md` first.
 
-In the API, a task is a user's to-do (`/tasks`); in the workflow below, a task is a change to this repository.
-
-All code, comments, documents and commit messages are in English.
+All code, comments, project documents and commit messages are in English. All player-facing UI copy, rules screens and Taboo card decks are in Romanian (with proper diacritics: `ă, â, î, ș, ț`).
 
 ## Commands
 
-The workflow skills use these commands by name. Run install first in a new checkout and whenever the dependencies change. The first roadmap item creates `package.json` with these scripts.
+The workflow skills use these commands by name. Run install first in a new checkout and whenever the dependencies change. The first roadmap item (`app-foundation`) creates `package.json` with these scripts.
 
 | Name | Command | Notes |
 | --- | --- | --- |
 | install | `npm ci` | installs the versions in `package-lock.json`; `npm install <package>@<version>` adds a dependency and creates the lock file if it is missing |
-| build | none | plain JavaScript, no build step |
-| test | `npm test` | runs all tests (`node:test`) and exits |
-| lint | `npm run lint` | ESLint; must report nothing |
-| start | `npm start` | starts the API; the port comes from `PORT` |
-| dev | `npm run dev` | like start, with `.env` loaded and a restart on every change |
+| build | `npm run build` | Vite production build into `dist/`; must succeed with no errors |
+| test | `npm test` | runs all automated tests (`vitest run`) without watch mode and exits |
+| lint | `npm run lint` | ESLint (JavaScript + React + React Hooks); must report nothing |
+| start | `npm run preview` | serves the production build locally for manual, mobile and PWA checks |
+| dev | `npm run dev` | starts the Vite dev server with hot module replacement |
 
-Configuration comes from environment variables, in development from `.env` (`node --env-file=.env`). Never commit `.env`, keys or `node_modules`.
+Never commit `node_modules/`, `dist/`, `coverage/` or `.env*.local` files.
 
 ## Git
 
 - Base branch: `main`. The skills call it `<base>`.
-- Code commits follow `docs/standards/`. Task files are committed as `docs(<slug>): …`.
+- Code commits follow `docs/standards/git.md`. Task files are committed as `docs(<slug>): …`.
 
 ## Project documents
 
 | Document | Content | Written by |
 | --- | --- | --- |
 | `README.md` | what the software does, how to install, run and test it | task-doc-updates |
-| `docs/ARCHITECTURE.md` | components, data model, decisions | task-doc-updates |
+| `docs/GAME_RULES.md` | official Taboo rules and pass-and-play mobile adaptation | humans only |
+| `docs/ARCHITECTURE.md` | components, data model, state flow, decisions | task-doc-updates |
 | `docs/ROADMAP.md` | planned and finished increments | task-doc-updates |
 | `docs/TECH_DEBT.md` | open shortcuts and placeholders | task-doc-updates |
 | `docs/KNOWN_ISSUES.md` | known bugs and limitations | task-doc-updates |
-| `docs/standards/*.md` | coding standards, with rule IDs | humans only |
+| `docs/standards/*.md` | coding, React, UI, PWA, data, testing and Git standards, with rule IDs | humans only |
 
 ## Workflow
 
-Every change is a task. task-scoping chooses its slug (kebab-case, for example `user-registration`) and creates a branch with the same name and the directory `work/<slug>/`. When the task is finished, task-doc-updates moves the directory to `work/done/<slug>/`.
+Every change is a task. task-scoping chooses its slug (kebab-case, for example `game-setup`) and creates a branch with the same name and the directory `work/<slug>/`. When the task is finished, task-doc-updates moves the directory to `work/done/<slug>/`.
 
 A task goes through eight phases. Each phase is a skill in `.agents/skills/` and runs in a new agent session.
 
@@ -76,8 +75,8 @@ Loops: critique `changes-requested` goes back to task-planning; review `changes-
 
 A task is one logical increment: testable on its own, and every existing test still passes.
 
-- At most about 300 changed lines of production code and 10 files; tests, documents and generated files such as lock files do not count.
-- At most one new runtime dependency; development tools, such as a linter, do not count.
-- Tests are essential, not exhaustive: one test for the success path of each requirement, plus one for each error case that protects security or data. A requirement usually needs one to three tests.
+- At most about 300 changed lines of production code and 10 files; tests, static card-deck JSON data, documents and generated files such as lock files do not count.
+- At most one new runtime dependency per task (`react` + `react-dom` count together as the core framework in `app-foundation`); development and build tools, such as Vite, Vitest, Testing Library, ESLint or `vite-plugin-pwa`, do not count.
+- Tests are essential, not exhaustive: one test for the success path of each requirement, plus one for each edge case that protects game rules, security or data integrity. A requirement usually needs one to three tests.
 
-Larger work is split. A part that is not implemented yet is replaced by an explicit placeholder (a stub, a fake adapter, seeded dummy data, a monkey patch in tests), marked in code with `TODO(TD-<slug>-<n>)` and recorded in `work/<slug>/tech-debt.md`.
+Larger work is split. A part that is not implemented yet is replaced by an explicit placeholder (a stub, a minimal starter card deck, a fake adapter), marked in code with `TODO(TD-<slug>-<n>)` and recorded in `work/<slug>/tech-debt.md`.

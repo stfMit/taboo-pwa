@@ -4,14 +4,15 @@ Each item is one increment, developed as a task (see `AGENTS.md`). Status: plann
 
 | # | Slug | Increment | Status | Pull request |
 | --- | --- | --- | --- | --- |
-| 1 | app-foundation | Express app and server, configuration from environment variables, request logging, health check, JSON responses for unknown routes and errors, lint and test setup | planned | |
-| 2 | user-registration | `POST /auth/register`: e-mail and password, password hashing, unique e-mail; users in a local JSON file; manual testing with Postman or a similar client | planned | |
-| 3 | user-login | `POST /auth/login` with input validation; issues a JSON Web Token | planned | |
-| 4 | controllers-services | Restructure the code into routes, controllers and services, with no change in behavior | planned | |
-| 5 | task-crud | CRUD on `/tasks`, without authentication | planned | |
-| 6 | dummy-data | Seed script with realistic fake users and tasks (Faker or similar), for testing with more content | planned | |
-| 7 | task-authorization | `/tasks` only for authenticated users; each user manages only their own tasks; stricter validation | planned | |
-| 8 | firestore-storage | Cloud Firestore behind the storage module; tests on the Firestore emulator | planned | |
+| 1 | app-foundation | Vite + React (JavaScript) setup, mobile-first layout shell and CSS design tokens, Romanian home screen, ESLint + Vitest + React Testing Library setup | done | [#1](https://github.com/stfMit/task-api/pull/1) |
+| 2 | card-deck-and-storage | Romanian Taboo card JSON schema with starter decks across 4 colors (`rosu`, `albastru`, `verde`, `galben`), pure deck shuffle/non-repeating draw engine, versioned `localStorage` adapter and dataset validation tests | planned | |
+| 3 | game-setup | Romanian match setup screen (2+ teams with custom names and deck colors, round duration, game end condition: rounds, target score or total time) and pure match-initialization engine | planned | |
+| 4 | core-round-gameplay | Pass-the-phone handoff screen (hiding cards), active round screen with countdown hourglass timer, Taboo card display (target word + 5 taboo words), Corect (`+1`), Pas (`0`), Tabu (`-1`), pause/resume and timer expiry | planned | |
+| 5 | buzzer-audio-and-haptics | Synthesized Web Audio API warning buzzer and time-up/countdown sounds, optional haptic vibration, visual flash feedback and persisted sound/vibration settings toggle | planned | |
+| 6 | rule-changer-die | Optional pre-round rule-changer die with all 5 official variations (`T` Standard, Statuie, Ambele echipe `+1/-1`, Un singur ghicitor, Timp dublu 2 min), active-rule banner and two-team scoring controls | planned | |
+| 7 | round-summary-and-scoreboard | Post-round card review with tap-to-correct outcomes before finalizing, live team scoreboard, match-end detection and winner screen, plus resumable active match persistence in `localStorage` | planned | |
+| 8 | in-app-rules-and-full-deck | In-app Romanian Taboo rulebook screen (explaining rules, buzzer rules and all 5 die faces) and expanded curated Romanian Taboo card library across all 4 deck colors | planned | |
+| 9 | pwa-offline-support | Web App Manifest, mobile app icons (192x192, 512x512), Service Worker offline precaching via `vite-plugin-pwa`, non-disruptive update handling and mobile/offline installability checklist | planned | |
 
 ## Follow-ups
 

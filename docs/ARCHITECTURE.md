@@ -2,13 +2,24 @@
 
 ## Overview
 
-A stateless REST API: Node.js 22 or newer, Express 5, CommonJS modules. Clients exchange JSON over HTTP; authenticated requests carry a JSON Web Token in the `Authorization` header. No code exists yet; the components appear with the increments in `docs/ROADMAP.md`.
+A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-and-play on a single phone. Built with React 19, Vite 8 and plain JavaScript (ES Modules), with zero backend: Romanian card decks live in local JSON datasets bundled into the app, and settings plus active match state persist in `localStorage`.
 
 ## Components
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
-| None yet | | |
+| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"`) and temporary `SetupPlaceholder` (`TD-app-foundation-1`) |
+| `AppShell` | `src/components/AppShell.jsx` | Mobile-first `100dvh` layout shell with `env(safe-area-inset-*)` padding and centered `480px` semantic `<main>` |
+| `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, intro copy and **"Joc nou"** primary CTA |
+| Design tokens & base styles | `src/styles/tokens.css`, `src/styles/global.css` | Custom palette (`#231F44`, `#DEAAA5`, `#7870AA`), WCAG AA pairs, 4 deck colors, scales, reset and focus ring |
+
+Planned layering once increments begin:
+- `src/engine/` — pure JavaScript game rules (deck shuffling/drawing, match reducer, scoring, rule-changer die effects, timer calculations); zero React or browser-API imports.
+- `src/data/` — static Romanian Taboo card decks grouped by color (`rosu`, `albastru`, `verde`, `galben`) and dataset schema helpers.
+- `src/storage/` — versioned `localStorage` adapter for user settings and resumable match state (`DATA-1`, `DATA-2`).
+- `src/audio/` — Web Audio API buzzer/timer cues and optional haptic vibration wrapper (`UI-6`).
+- `src/components/` and `src/screens/` — mobile-first React functional components for Home, Setup, Handoff + Die, Active Round, Round Summary, Scoreboard/Game Over and Rules.
+- `src/styles/` — CSS custom properties (design tokens, team colors) and CSS Modules (`UI-7`).
 
 ## Data model
 
@@ -16,15 +27,26 @@ A stateless REST API: Node.js 22 or newer, Express 5, CommonJS modules. Clients 
 | --- | --- | --- |
 | None yet | | |
 
-## Request flow
+Planned entities:
+- `Card`: `id`, `deckColor`, `word`, `tabooWords` (5 strings) — static JSON in `src/data/`.
+- `Team`: `id`, `name`, `deckColor`, `score` — in-memory React state + `localStorage` match snapshot.
+- `RoundEvent`: `cardId`, `word`, `outcome` (`"correct"` \| `"pass"` \| `"taboo"`), `scoringTeamId`, `penalizedTeamId` — recorded per round for post-round review and correction.
+- `MatchState`: `phase` (`"setup"` \| `"handoff"` \| `"round"` \| `"summary"` \| `"gameover"`), `teams`, `activeTeamIndex`, `roundNumber`, `config`, `activeDieRule`, `usedCardIdsByColor`, `currentRound`, `matchElapsedMs` — persisted in `localStorage` under a versioned key.
+- `Settings`: `soundEnabled`, `vibrationEnabled`, `defaultRoundSeconds` — persisted in `localStorage`.
 
-To be described by the first increment.
+## Main flow
+
+To be described by the first gameplay increments. Target flow: player tap in a React screen → action dispatched to pure reducer in `src/engine/` → updated `MatchState` persisted via `src/storage/` → optional Web Audio / haptic feedback via `src/audio/` → screen re-renders.
 
 ## Decisions
 
 | ID | Decision | Reason | Task |
 | --- | --- | --- | --- |
-| D1 | Node.js 22 or newer, Express 5, CommonJS modules | the stack of the PWCC course; Express 5 sends rejected promises from async routes to the error handler | before the first task |
-| D2 | All persistence behind one storage module: a local JSON file first, Cloud Firestore later | the switch to Firestore must not change routes or business logic (`DATA-1`) | before the first task |
-| D3 | Stateless authentication with JSON Web Tokens in the `Authorization` header | REST statelessness (`SEC-3`, `SEC-4`) | before the first task |
-| D4 | Tests with `node:test` and `fetch` against the app started on a free port | no extra test framework (`TEST-1`, `TEST-2`) | before the first task |
+| D1 | React + Vite + plain JavaScript (ES Modules), no TypeScript | Fast mobile-first PWA toolchain with zero type-compilation overhead (`JS-6`, `REACT-1`) | before the first task |
+| D2 | 100% client-side, offline-first architecture (local JSON decks + `localStorage`, no backend) | Pass-and-play needs only one phone and must work anywhere without Internet (`PWA-2`, `PWA-3`) | before the first task |
+| D3 | Pure game engine in `src/engine/` separated from React UI and browser side effects | Deterministic unit testing of scoring, timer math, deck draw and die rules (`JS-7`, `REACT-2`, `TEST-2`) | before the first task |
+| D4 | Plain CSS / CSS Modules with CSS custom properties, no heavy UI library | Keeps bundle tiny for offline mobile load and stays within the increment budget (`UI-7`) | before the first task |
+| D5 | Synthesized buzzer and timer cues with Web Audio API + optional `navigator.vibrate` | Zero external audio files to fetch; works offline with graceful fallback (`UI-6`, `PWA-3`) | before the first task |
+| D6 | Vitest + React Testing Library (`jsdom`) for automated tests | Native integration with Vite for both pure engine tests and UI interaction tests (`TEST-1`) | before the first task |
+| D7 | Romanian player-facing UI and cards; English code, docs and commits | Matches the Romanian Taboo rulebook while staying aligned with the English workflow skills (`UI-3`) | before the first task |
+| D8 | In-memory React state screen switcher in `App` (no URL router) | Zero extra runtime dependencies and prevents accidental browser back/URL jumps during pass-and-play rounds | `app-foundation` |

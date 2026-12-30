@@ -1,0 +1,33 @@
+.placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.notice {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.backButton {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}

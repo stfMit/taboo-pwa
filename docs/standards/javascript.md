@@ -1,15 +1,15 @@
 # JavaScript standards
 
-Scope: all JavaScript in `src/` and `test/`. Rule IDs (`JS-<n>`) are cited in plans, critiques and reviews. The rules come from the PWCC course: [JavaScript basics](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/notiuni-de-baza-javascript/descriere-limbaj) ("Bune practici"), [Asynchronous JavaScript](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/javascript-avansat/javascript-asincron), [Functional programming](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/javascript-avansat/programare-functionala) and [Node.js](https://mihai-gheorghe.gitbook.io/pwcc-suport-curs/backend-in-javascript/nodejs).
+Scope: all JavaScript and JSX in `src/` and `test/`. Rule IDs (`JS-<n>`) are cited in plans, critiques and reviews.
 
 ## JS-1. Names say what the code does, in English
 
-camelCase for variables and functions, UPPER_SNAKE_CASE for fixed constants, PascalCase for classes. Names describe the purpose, not the type.
+`camelCase` for variables, functions and hooks (`useRoundTimer`), `UPPER_SNAKE_CASE` for fixed constants, `PascalCase` for React components and classes. Names describe the purpose, not the type.
 
 ```javascript
-const MAX_TITLE_LENGTH = 200;
-function findTaskById(tasks, id) {}
-class TaskStore {}
+const DEFAULT_ROUND_SECONDS = 60;
+function drawNextCard(deck, usedIds) {}
+function TabooCard({ card }) {}
 ```
 
 ## JS-2. `const` by default
@@ -18,40 +18,49 @@ class TaskStore {}
 
 ## JS-3. Strict comparisons and explicit conversions
 
-`===` and `!==`, never `==` and `!=`. Convert with `Number()` and `String()` where a type is needed: route parameters and query strings are strings.
+`===` and `!==`, never `==` and `!=`. Convert explicitly with `Number()`, `String()` or `Boolean()` when reading form inputs or stored values.
 
 ## JS-4. Small functions with one responsibility
 
-A function that validates input, saves data and builds the response does three things. Split it: each part can be understood, tested and reused alone.
+A function that draws a card, updates the score and saves to `localStorage` does three things. Split it: each part can be understood, tested and reused alone.
 
 ## JS-5. Comments explain why, not what
 
 ```javascript
-// Same message for an unknown e-mail and a wrong password: the response must not reveal which accounts exist.
+// Skip (Pas) never deducts points according to the official Taboo rules.
 ```
 
-## JS-6. Modules, not globals
+## JS-6. ES Modules, not globals
 
-CommonJS modules (`require`, `module.exports`). Each file exports only what other files use. Built-in modules are imported with the `node:` prefix: `require("node:fs/promises")`.
+Use ES Modules (`import`, `export`) throughout `src/` and `test/`. Each file exports only what other files use. Never attach application state to `window` or `globalThis`.
 
-## JS-7. Asynchronous code with `async` and `await`
+## JS-7. Pure game logic, side effects at the edges
 
-Errors from awaited promises are caught with `try`/`catch` where the code can recover; otherwise they propagate (Express 5 sends them to the error handler, see `API-6`). Independent operations start together and are awaited with `Promise.all()`.
-
-## JS-8. Pure logic, side effects at the edges
-
-Validation and data transformations are pure functions: no changes to their arguments or to outside state, the same result for the same input. Reading files, writing data and sending responses stay at the edges (routes, storage). Copies are made with the spread operator instead of changing the original.
+Game rules in `src/engine/` (scoring, turn rotation, die rule effects, deck draw, timer math) are pure functions: no DOM calls, no `localStorage`, no hidden `Date.now()` or `Math.random()`. Pass timestamps or an optional `rng = Math.random` parameter so unit tests stay deterministic. Side effects (timers, Web Audio, vibration, `localStorage`) stay in hooks, `src/audio/` and `src/storage/`.
 
 ```javascript
-function withStatus(task, status) {
-  return { ...task, status, updatedAt: new Date().toISOString() };
+export function rollRuleDie(rng = Math.random) {
+  const index = Math.floor(rng() * DIE_FACES.length);
+  return DIE_FACES[index];
+}
+```
+
+## JS-8. Immutable updates
+
+Never mutate arrays, cards, teams or React state objects in place. Return new objects and arrays with spread syntax, `map`, `filter` or `toSorted`.
+
+```javascript
+export function updateTeamScore(teams, teamId, delta) {
+  return teams.map((team) =>
+    team.id === teamId ? { ...team, score: team.score + delta } : team
+  );
 }
 ```
 
 ## JS-9. Missing values with `??` and `?.`
 
-`??` gives a default only for `null` and `undefined`; `?.` reads a property of a value that may be missing. A request body is read as `req.body ?? {}`.
+`??` gives a default only for `null` and `undefined` (never `0` or `""`, which matters for scores of `0`); `?.` reads properties of values that may be absent.
 
 ## JS-10. Linting passes
 
-`npm run lint` (ESLint, recommended rules plus `eqeqeq`, `prefer-const` and `no-var`) reports no problems. Generated code goes through the same checks as handwritten code.
+`npm run lint` (ESLint flat config with `@eslint/js`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, plus `eqeqeq`, `prefer-const` and `no-var`) reports zero errors and zero warnings.
