@@ -1,0 +1,210 @@
+.setup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.backButton {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.section {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legend {
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.teamList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.teamCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-accent-secondary);
+}
+
+.teamCard:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.teamRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.teamInput {
+  flex: 1;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+}
+
+.removeButton {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.colorRow,
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.colorChip,
+.chip {
+  flex: 1 1 auto;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.chip {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-muted);
+  border-color: var(--color-accent-secondary);
+}
+
+.chip[aria-pressed="true"] {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  border-color: var(--color-accent-primary);
+}
+
+.colorChip {
+  opacity: 0.6;
+}
+
+.colorChip[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--color-text-primary);
+}
+
+.color_rosu {
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+}
+
+.color_albastru {
+  background-color: var(--color-deck-albastru);
+  color: var(--color-deck-albastru-text);
+}
+
+.color_verde {
+  background-color: var(--color-deck-verde);
+  color: var(--color-deck-verde-text);
+}
+
+.color_galben {
+  background-color: var(--color-deck-galben);
+  color: var(--color-deck-galben-text);
+}
+
+.addButton {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px dashed var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+  font-weight: 600;
+}
+
+.startButton {
+  min-height: var(--touch-target-lg);
+  padding: var(--space-4) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.startButton:hover {
+  background-color: var(--color-accent-primary-hover);
+}
