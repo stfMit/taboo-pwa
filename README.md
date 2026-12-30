@@ -10,6 +10,9 @@ Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules 
 | --- | --- | --- |
 | Mobile-first app shell & design tokens | `AppShell` (`100dvh`, safe-area padding, `480px` max width), `#231F44`/`#DEAAA5`/`#7870AA` theme and 4 deck colors | `app-foundation` |
 | Romanian Home screen & setup entry | **"Joc nou"** CTA navigating in memory to a Romanian setup placeholder with **"Înapoi"** | `app-foundation` |
+| Romanian starter deck & validator | 20 curated Romanian Taboo cards (`src/data/cards.ro.json`) + `validateDeck` (`src/data/validateDeck.js`) | `card-deck-and-storage` |
+| Pure deck shuffle & draw engine | `shuffleDeck` (Fisher-Yates) and non-repeating `drawNextCard` with safe recycle (`src/engine/deck.js`) | `card-deck-and-storage` |
+| Versioned `localStorage` adapter | `taboo.v1.settings` and `taboo.v1.activeMatch` load/save/clear with safe fallbacks (`src/storage/storage.js`) | `card-deck-and-storage` |
 
 ## Requirements
 
