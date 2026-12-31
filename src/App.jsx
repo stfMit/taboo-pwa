@@ -2,11 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import AppShell from "./components/AppShell.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import SetupScreen from "./screens/SetupScreen.jsx";
+import DecksScreen from "./screens/DecksScreen.jsx";
+import DeckDetailScreen from "./screens/DeckDetailScreen.jsx";
 import HandoffScreen from "./screens/HandoffScreen.jsx";
 import ActiveRoundScreen from "./screens/ActiveRoundScreen.jsx";
 import RoundSummaryScreen from "./screens/RoundSummaryScreen.jsx";
 import GameOverScreen from "./screens/GameOverScreen.jsx";
 import cards from "./data/cards.ro.json";
+import {
+  BASE_DECK_ID,
+  combineSelectedDeckCards,
+  createCustomDeck,
+  deleteDeck,
+  resetBaseDeck
+} from "./engine/decks.js";
 import { rollRuleDie } from "./engine/die.js";
 import { createMatch } from "./engine/match.js";
 import {
@@ -23,13 +32,17 @@ import { registerPwaUpdate } from "./pwa/registerPwa.js";
 import {
   clearActiveMatch,
   loadActiveMatch,
+  loadDecks,
   loadSettings,
   saveActiveMatch,
+  saveDecks,
   saveSettings
 } from "./storage/storage.js";
 
 export default function App() {
   const [screen, setScreen] = useState("home");
+  const [decks, setDecks] = useState(() => loadDecks(cards));
+  const [selectedDeckId, setSelectedDeckId] = useState(null);
   const [activeMatch, setActiveMatch] = useState(null);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const updateSwRef = useRef(null);
@@ -53,8 +66,41 @@ export default function App() {
   const savedMatch = screen === "home" ? loadActiveMatch() : null;
   const hasSavedMatch = Boolean(savedMatch && savedMatch.phase !== "gameover");
 
+  const activeDeckIds = activeMatch?.config?.selectedDeckIds ?? [BASE_DECK_ID];
+  const resolvedMatchCards = combineSelectedDeckCards(decks, activeDeckIds);
+  const matchCards = resolvedMatchCards.length > 0 ? resolvedMatchCards : cards;
+
+  function handleCreateDeck(name) {
+    const result = createCustomDeck(decks, name);
+    if (result.error) {
+      return result.error;
+    }
+    setDecks(result.decks);
+    saveDecks(result.decks);
+    return null;
+  }
+
+  function handleDeleteDeck(deckId) {
+    const nextDecks = deleteDeck(decks, deckId);
+    setDecks(nextDecks);
+    saveDecks(nextDecks);
+  }
+
+  function handleResetBaseDeck() {
+    const nextDecks = resetBaseDeck(decks, cards);
+    setDecks(nextDecks);
+    saveDecks(nextDecks);
+  }
+
   function handleStartMatch(config) {
-    const match = createMatch(config, cards);
+    const selectedCards = combineSelectedDeckCards(
+      decks,
+      config.selectedDeckIds ?? [BASE_DECK_ID]
+    );
+    const match = createMatch(
+      config,
+      selectedCards.length > 0 ? selectedCards : cards
+    );
     saveActiveMatch(match);
     const currentSettings = loadSettings();
     saveSettings({
@@ -81,13 +127,15 @@ export default function App() {
   }
 
   function handleStartRound() {
-    setActiveMatch((current) => (current ? startRound(current, cards) : current));
+    setActiveMatch((current) =>
+      current ? startRound(current, matchCards) : current
+    );
   }
 
   function handleOutcome(outcome, scoringTeamId = null) {
     setActiveMatch((current) =>
       current
-        ? applyCardOutcome(current, outcome, cards, { scoringTeamId })
+        ? applyCardOutcome(current, outcome, matchCards, { scoringTeamId })
         : current
     );
   }
@@ -138,6 +186,7 @@ export default function App() {
       return (
         <HomeScreen
           onStartNewGame={() => setScreen("setup")}
+          onOpenDecks={() => setScreen("decks")}
           hasSavedMatch={hasSavedMatch}
           onResumeGame={handleResumeGame}
           updateAvailable={updateAvailable}
@@ -145,10 +194,35 @@ export default function App() {
         />
       );
     }
+    if (screen === "decks") {
+      return (
+        <DecksScreen
+          decks={decks}
+          onBack={() => setScreen("home")}
+          onOpenDeck={(deckId) => {
+            setSelectedDeckId(deckId);
+            setScreen("deckDetail");
+          }}
+          onCreateDeck={handleCreateDeck}
+          onDeleteDeck={handleDeleteDeck}
+          onResetBaseDeck={handleResetBaseDeck}
+        />
+      );
+    }
+    if (screen === "deckDetail") {
+      const selectedDeck = decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
+      return (
+        <DeckDetailScreen
+          deck={selectedDeck}
+          onBack={() => setScreen("decks")}
+        />
+      );
+    }
     if (screen === "setup") {
       return (
         <SetupScreen
           initialRoundSeconds={loadSettings().defaultRoundSeconds}
+          decks={decks}
           onBack={() => setScreen("home")}
           onStartMatch={handleStartMatch}
         />

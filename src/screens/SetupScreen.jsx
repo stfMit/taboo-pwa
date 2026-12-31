@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { BASE_DECK_ID, combineSelectedDeckCards } from "../engine/decks.js";
 import {
   END_CONDITION_DEFAULTS,
   END_CONDITION_PRESETS,
@@ -10,6 +11,15 @@ import {
   validateSetupConfig
 } from "../engine/match.js";
 import styles from "./SetupScreen.module.css";
+
+const DEFAULT_DECKS = [
+  {
+    id: BASE_DECK_ID,
+    name: "Pachet de bază",
+    isBase: true,
+    cards: [{ id: "default", word: "Taboo", tabooWords: ["1", "2", "3", "4", "5"] }]
+  }
+];
 
 const END_CONDITION_MODES = [
   { type: "rounds", label: "Runde / echipă", unit: "runde" },
@@ -26,6 +36,7 @@ function createInitialTeams() {
 
 export default function SetupScreen({
   initialRoundSeconds = 60,
+  decks = DEFAULT_DECKS,
   onBack,
   onStartMatch
 }) {
@@ -39,6 +50,11 @@ export default function SetupScreen({
   const [endType, setEndType] = useState("rounds");
   const [endValue, setEndValue] = useState(END_CONDITION_DEFAULTS.rounds);
   const [useRuleDie, setUseRuleDie] = useState(true);
+  const [selectedDeckIds, setSelectedDeckIds] = useState(() =>
+    decks.some((d) => d.id === BASE_DECK_ID)
+      ? [BASE_DECK_ID]
+      : decks.slice(0, 1).map((d) => d.id)
+  );
   const [error, setError] = useState(null);
 
   const activeMode = END_CONDITION_MODES.find((mode) => mode.type === endType);
@@ -107,17 +123,31 @@ export default function SetupScreen({
     setEndValue(END_CONDITION_DEFAULTS[nextType]);
   }
 
+  function handleToggleDeck(deckId) {
+    setError(null);
+    setSelectedDeckIds((current) =>
+      current.includes(deckId)
+        ? current.filter((id) => id !== deckId)
+        : [...current, deckId]
+    );
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     const config = {
       teams,
       roundDurationSeconds,
       useRuleDie,
+      selectedDeckIds,
       endCondition: { type: endType, value: endValue }
     };
     const result = validateSetupConfig(config);
     if (!result.valid) {
       setError(result.errors[0]);
+      return;
+    }
+    if (combineSelectedDeckCards(decks, selectedDeckIds).length === 0) {
+      setError("Selectează cel puțin un pachet cu cărți.");
       return;
     }
     onStartMatch(config);
@@ -233,6 +263,23 @@ export default function SetupScreen({
                 onClick={() => setEndValue(value)}
               >
                 {value} {activeMode.unit}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className={styles.section}>
+          <legend className={styles.legend}>Pachete</legend>
+          <div className={styles.chipRow} role="group" aria-label="Pachete">
+            {decks.map((deck) => (
+              <button
+                key={deck.id}
+                type="button"
+                className={styles.chip}
+                aria-pressed={selectedDeckIds.includes(deck.id)}
+                onClick={() => handleToggleDeck(deck.id)}
+              >
+                {deck.name} ({deck.cards.length})
               </button>
             ))}
           </div>

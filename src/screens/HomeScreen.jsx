@@ -2,6 +2,7 @@ import styles from "./HomeScreen.module.css";
 
 export default function HomeScreen({
   onStartNewGame,
+  onOpenDecks,
   hasSavedMatch = false,
   onResumeGame,
   updateAvailable = false,
@@ -32,6 +33,15 @@ export default function HomeScreen({
             onClick={onResumeGame}
           >
             Continuă jocul
+          </button>
+        ) : null}
+        {onOpenDecks ? (
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={onOpenDecks}
+          >
+            Pachete
           </button>
         ) : null}
         {updateAvailable ? (

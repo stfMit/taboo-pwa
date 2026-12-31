@@ -1,8 +1,11 @@
+import { BASE_DECK_ID, createBaseDeck } from "../engine/decks.js";
+
 export const SCHEMA_VERSION = 1;
 
 export const STORAGE_KEYS = Object.freeze({
   settings: "taboo.v1.settings",
-  activeMatch: "taboo.v1.activeMatch"
+  activeMatch: "taboo.v1.activeMatch",
+  decks: "taboo.v1.decks"
 });
 
 export const DEFAULT_SETTINGS = Object.freeze({
@@ -150,6 +153,75 @@ export function clearActiveMatch(storage) {
   }
   try {
     target.removeItem(STORAGE_KEYS.activeMatch);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isValidStoredCard(card) {
+  return (
+    isPlainObject(card) &&
+    typeof card.id === "string" &&
+    card.id.trim().length > 0 &&
+    typeof card.word === "string" &&
+    card.word.trim().length > 0 &&
+    Array.isArray(card.tabooWords) &&
+    card.tabooWords.every((w) => typeof w === "string")
+  );
+}
+
+function isValidStoredDeck(deck) {
+  return (
+    isPlainObject(deck) &&
+    typeof deck.id === "string" &&
+    deck.id.trim().length > 0 &&
+    typeof deck.name === "string" &&
+    deck.name.trim().length > 0 &&
+    typeof deck.isBase === "boolean" &&
+    Array.isArray(deck.cards) &&
+    deck.cards.every(isValidStoredCard)
+  );
+}
+
+export function loadDecks(bundledCards, storage) {
+  const fallback = [createBaseDeck(bundledCards)];
+  const target = resolveStorage(storage);
+  if (!target) {
+    return fallback;
+  }
+  try {
+    const raw = target.getItem(STORAGE_KEYS.decks);
+    if (!raw) {
+      return fallback;
+    }
+    const parsed = JSON.parse(raw);
+    if (
+      !isPlainObject(parsed) ||
+      parsed.schemaVersion !== SCHEMA_VERSION ||
+      !Array.isArray(parsed.decks)
+    ) {
+      return fallback;
+    }
+    const validDecks = parsed.decks.filter(isValidStoredDeck);
+    return validDecks.some((deck) => deck.id === BASE_DECK_ID)
+      ? validDecks
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveDecks(decks, storage) {
+  const target = resolveStorage(storage);
+  if (!target || !Array.isArray(decks)) {
+    return false;
+  }
+  try {
+    target.setItem(
+      STORAGE_KEYS.decks,
+      JSON.stringify({ schemaVersion: SCHEMA_VERSION, decks })
+    );
     return true;
   } catch {
     return false;

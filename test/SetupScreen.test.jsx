@@ -116,4 +116,21 @@ describe("Game setup screen and match start flow", () => {
     await user.click(screen.getByRole("button", { name: "Înapoi la început" }));
     expect(screen.getByRole("heading", { level: 1, name: "Taboo" })).toBeInTheDocument();
   });
+
+  it("blocks match start when no non-empty deck is selected in SetupScreen (T3, R6)", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: "Joc nou" }));
+
+    const baseDeckButton = screen.getByRole("button", { name: /Pachet de bază/i });
+    expect(baseDeckButton).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(baseDeckButton);
+    expect(baseDeckButton).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(screen.getByRole("button", { name: "Începe jocul" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/pachet cu cărți/i);
+    expect(loadActiveMatch()).toBeNull();
+  });
 });
