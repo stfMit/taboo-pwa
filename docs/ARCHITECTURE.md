@@ -23,6 +23,7 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 | Round gameplay engine | `src/engine/round.js` | Pure round transitions, tap-to-correct outcome cycling, equal-turn match-end detection, and winner calculation |
 | Rule-changer die engine | `src/engine/die.js` | Pure `DIE_FACES` (5 official Romanian faces), `getDieFace`, and `rollRuleDie(rng)` |
 | Storage adapter | `src/storage/storage.js` | Versioned `localStorage` persistence for `taboo.v1.settings` and `taboo.v1.activeMatch` with `try`/`catch` fallbacks |
+| PWA update helper & manifest | `src/pwa/registerPwa.js`, `vite.config.js`, `public/icons/*.png` | `vite-plugin-pwa` offline precaching, Romanian Web App Manifest, local PNG icons, and non-disruptive Home-only update prompt |
 
 Planned layering once increments begin:
 - `src/engine/` — pure JavaScript game rules (deck shuffling/drawing, match reducer, scoring, rule-changer die effects, timer calculations); zero React or browser-API imports.
@@ -68,3 +69,4 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D11 | Drift-corrected `setInterval(200)` + `Date.now()` countdown with no pause mechanic | Zero timer drift, clean `useEffect` teardown (`REACT-4`), deterministic Vitest fake-timer testing, and fast uninterrupted Taboo rounds | `core-round-gameplay` |
 | D12 | Optional rule-changer die toggle in setup and no-penalty per-team `+1` buttons on **Ambele echipe** | Lets players opt out of the die and makes multi-team guessing single-tap with zero accidental point deductions | `rule-changer-die` |
 | D13 | Direct score-delta recalculation on tap-to-correct and **Egalitate!** on tied final scores | Instant, exact score correction without event replay and clean match completion after equal turns | `round-summary-and-scoreboard` |
+| D14 | `vite-plugin-pwa` `generateSW` with `registerType: "prompt"` and local PNG icons | Complete offline gameplay after first load and non-disruptive updates shown only on `HomeScreen` (`PWA-1`–`PWA-5`) | `pwa-offline-support` |
