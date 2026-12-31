@@ -4,7 +4,7 @@ artifact: pr
 branch: game-setup
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/3
 ---
 
 # feat(game-setup): Romanian match setup screen and match initialization engine
