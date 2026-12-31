@@ -11,10 +11,15 @@ import GameOverScreen from "./screens/GameOverScreen.jsx";
 import cards from "./data/cards.ro.json";
 import {
   BASE_DECK_ID,
+  addCardToDeck,
   combineSelectedDeckCards,
+  copyCardsToDeck,
   createCustomDeck,
   deleteDeck,
-  resetBaseDeck
+  moveCardsToDeck,
+  removeCardsFromDeck,
+  resetBaseDeck,
+  updateCardInDeck
 } from "./engine/decks.js";
 import { rollRuleDie } from "./engine/die.js";
 import { createMatch } from "./engine/match.js";
@@ -88,6 +93,44 @@ export default function App() {
 
   function handleResetBaseDeck() {
     const nextDecks = resetBaseDeck(decks, cards);
+    setDecks(nextDecks);
+    saveDecks(nextDecks);
+  }
+
+  function handleAddCard(deckId, draft) {
+    const result = addCardToDeck(decks, deckId, draft);
+    if (result.error) {
+      return result.error;
+    }
+    setDecks(result.decks);
+    saveDecks(result.decks);
+    return null;
+  }
+
+  function handleUpdateCard(deckId, cardId, draft) {
+    const result = updateCardInDeck(decks, deckId, cardId, draft);
+    if (result.error) {
+      return result.error;
+    }
+    setDecks(result.decks);
+    saveDecks(result.decks);
+    return null;
+  }
+
+  function handleRemoveCards(deckId, cardIds) {
+    const nextDecks = removeCardsFromDeck(decks, deckId, cardIds);
+    setDecks(nextDecks);
+    saveDecks(nextDecks);
+  }
+
+  function handleCopyCards(sourceDeckId, targetDeckId, cardIds) {
+    const nextDecks = copyCardsToDeck(decks, sourceDeckId, targetDeckId, cardIds);
+    setDecks(nextDecks);
+    saveDecks(nextDecks);
+  }
+
+  function handleMoveCards(sourceDeckId, targetDeckId, cardIds) {
+    const nextDecks = moveCardsToDeck(decks, sourceDeckId, targetDeckId, cardIds);
     setDecks(nextDecks);
     saveDecks(nextDecks);
   }
@@ -211,10 +254,17 @@ export default function App() {
     }
     if (screen === "deckDetail") {
       const selectedDeck = decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
+      const otherDecks = decks.filter((deck) => deck.id !== selectedDeck.id);
       return (
         <DeckDetailScreen
           deck={selectedDeck}
+          otherDecks={otherDecks}
           onBack={() => setScreen("decks")}
+          onAddCard={handleAddCard}
+          onUpdateCard={handleUpdateCard}
+          onRemoveCards={handleRemoveCards}
+          onCopyCards={handleCopyCards}
+          onMoveCards={handleMoveCards}
         />
       );
     }
