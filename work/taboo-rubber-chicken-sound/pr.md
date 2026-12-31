@@ -4,7 +4,7 @@ artifact: pr
 branch: taboo-rubber-chicken-sound
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/9
 ---
 
 # feat(audio): play bundled rubber chicken sound on Tabu press
