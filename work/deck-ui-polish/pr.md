@@ -4,7 +4,7 @@ artifact: pr
 branch: deck-ui-polish
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/taboo-pwa/pull/14
 ---
 
 # feat(decks): modernize deck UI with inline SVG icons and smooth animations
