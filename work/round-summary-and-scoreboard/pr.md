@@ -4,7 +4,7 @@ artifact: pr
 branch: round-summary-and-scoreboard
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/6
 ---
 
 # feat(round-summary-and-scoreboard): post-round tap-to-correct review, live scoreboard, game over & resume
