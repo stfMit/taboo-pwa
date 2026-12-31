@@ -1,0 +1,103 @@
+.handoff {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.card {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.color_rosu {
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+}
+
+.color_albastru {
+  background-color: var(--color-deck-albastru);
+  color: var(--color-deck-albastru-text);
+}
+
+.color_verde {
+  background-color: var(--color-deck-verde);
+  color: var(--color-deck-verde-text);
+}
+
+.color_galben {
+  background-color: var(--color-deck-galben);
+  color: var(--color-deck-galben-text);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.notice {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.startButton {
+  min-height: var(--touch-target-lg);
+  padding: var(--space-4) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.startButton:hover {
+  background-color: var(--color-accent-primary-hover);
+}
+
+.backButton {
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
