@@ -10,7 +10,8 @@ export default defineConfig({
       includeAssets: [
         "icons/icon-192.png",
         "icons/icon-512.png",
-        "icons/icon-512-maskable.png"
+        "icons/icon-512-maskable.png",
+        "sounds/taboo-buzzer.wav"
       ],
       manifest: {
         name: "Taboo Pass & Play",
@@ -43,7 +44,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,png,svg,webmanifest}"]
+        globPatterns: ["**/*.{js,css,html,png,svg,webmanifest,wav}"]
       }
     })
   ],

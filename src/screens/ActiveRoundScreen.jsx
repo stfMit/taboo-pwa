@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { playTabooSound } from "../audio/tabooSound.js";
 import { getDieFace } from "../engine/die.js";
 import { formatTimer } from "../engine/round.js";
 import styles from "./ActiveRoundScreen.module.css";
@@ -95,6 +96,9 @@ export default function ActiveRoundScreen({
   }, [totalMs]);
 
   function handleOutcome(outcome, scoringTeamId = null) {
+    if (outcome === "taboo") {
+      playTabooSound();
+    }
     if (exitTimerRef.current) {
       clearTimeout(exitTimerRef.current);
     }
