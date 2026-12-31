@@ -4,7 +4,7 @@ artifact: pr
 branch: round-pause-menu
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/10
 ---
 
 # feat(round): add corner pause button and pause menu with restart and exit
