@@ -1,102 +1,2402 @@
 [
   {
-    "id": "ro-001",
-    "word": "Cafea",
-    "tabooWords": ["Dimineață", "Ceașcă", "Cofeină", "Espresso", "Băutură"]
+    "id": "ro-021",
+    "word": "Ceas",
+    "tabooWords": ["Timp", "Ore", "Minute", "Secunde", "Mecanism"]
   },
   {
-    "id": "ro-002",
-    "word": "Plajă",
-    "tabooWords": ["Mare", "Nisip", "Soare", "Valuri", "Vară"]
+    "id": "ro-022",
+    "word": "Telefon",
+    "tabooWords": ["Apel", "Mesaj", "Ecran", "Aplicație", "Număr"]
   },
   {
-    "id": "ro-003",
-    "word": "Bibliotecă",
-    "tabooWords": ["Cărți", "Citit", "Liniște", "Împrumut", "Rafturi"]
+    "id": "ro-023",
+    "word": "Calculator",
+    "tabooWords": ["Taste", "Ecran", "Program", "Date", "Mouse"]
   },
   {
-    "id": "ro-004",
-    "word": "Bicicletă",
-    "tabooWords": ["Pedale", "Roți", "Ghidon", "Cască", "Lanț"]
+    "id": "ro-024",
+    "word": "Pix",
+    "tabooWords": ["Scris", "Cerneală", "Hârtie", "Mină", "Desen"]
   },
   {
-    "id": "ro-005",
-    "word": "Umbrelă",
-    "tabooWords": ["Ploaie", "Ud", "Deschide", "Furtună", "Acoperiș"]
+    "id": "ro-025",
+    "word": "Carte",
+    "tabooWords": ["Pagini", "Autor", "Titlu", "Cititor", "Copertă"]
   },
   {
-    "id": "ro-006",
-    "word": "Chitară",
-    "tabooWords": ["Corzi", "Muzică", "Instrument", "Cântat", "Rock"]
+    "id": "ro-026",
+    "word": "Școală",
+    "tabooWords": ["Clasă", "Elevi", "Profesori", "Lecție", "Pauză"]
   },
   {
-    "id": "ro-007",
-    "word": "Pașaport",
-    "tabooWords": ["Călătorie", "Graniță", "Aeroport", "Act", "Viză"]
+    "id": "ro-027",
+    "word": "Elev",
+    "tabooWords": ["Școală", "Clasă", "Notă", "Temă", "Catalog"]
   },
   {
-    "id": "ro-008",
-    "word": "Mămăligă",
-    "tabooWords": ["Mălai", "Sarmale", "Brânză", "Smântână", "Ceaun"]
+    "id": "ro-028",
+    "word": "Profesor",
+    "tabooWords": ["Catedră", "Elevi", "Lecție", "Notă", "Tablă"]
   },
   {
-    "id": "ro-009",
-    "word": "Telescop",
-    "tabooWords": ["Stele", "Cer", "Planete", "Noapte", "Lentilă"]
+    "id": "ro-029",
+    "word": "Vacanță",
+    "tabooWords": ["Concediu", "Odihnă", "Călătorie", "Școală", "Relaxare"]
   },
   {
-    "id": "ro-010",
-    "word": "Semafor",
-    "tabooWords": ["Roșu", "Verde", "Galben", "Trafic", "Intersecție"]
+    "id": "ro-030",
+    "word": "Tren",
+    "tabooWords": ["Vagoane", "Șine", "Gară", "Bilet", "Locomotivă"]
   },
   {
-    "id": "ro-011",
-    "word": "Cojoc",
-    "tabooWords": ["Iarnă", "Frig", "Blană", "Haină", "Lână"]
+    "id": "ro-031",
+    "word": "Avion",
+    "tabooWords": ["Zbor", "Aripă", "Pilot", "Aeroport", "Bilet"]
   },
   {
-    "id": "ro-012",
-    "word": "Busolă",
-    "tabooWords": ["Nord", "Sud", "Orientare", "Hartă", "Ac"]
+    "id": "ro-032",
+    "word": "Gara",
+    "tabooWords": ["Tren", "Peron", "Bilet", "Stație", "Călători"]
   },
   {
-    "id": "ro-013",
-    "word": "Șah",
-    "tabooWords": ["Rege", "Regină", "Tablă", "Pion", "Mat"]
+    "id": "ro-033",
+    "word": "Autobuz",
+    "tabooWords": ["Stație", "Bilet", "Șofer", "Pasageri", "Traseu"]
   },
   {
-    "id": "ro-014",
-    "word": "Curcubeu",
-    "tabooWords": ["Culori", "Ploaie", "Soare", "Cer", "Arc"]
+    "id": "ro-034",
+    "word": "Mașină",
+    "tabooWords": ["Roți", "Motor", "Volan", "Șofer", "Benzină"]
   },
   {
-    "id": "ro-015",
-    "word": "Alpinist",
-    "tabooWords": ["Munte", "Vârf", "Coardă", "Stâncă", "Cățărare"]
+    "id": "ro-035",
+    "word": "Benzinărie",
+    "tabooWords": ["Combustibil", "Pompă", "Mașină", "Preț", "Rezervor"]
   },
   {
-    "id": "ro-016",
-    "word": "Oglindă",
-    "tabooWords": ["Reflexie", "Sticlă", "Imagine", "Baie", "Chip"]
+    "id": "ro-036",
+    "word": "Doctor",
+    "tabooWords": ["Consultație", "Pacient", "Rețetă", "Spital", "Tratament"]
   },
   {
-    "id": "ro-017",
-    "word": "Baterie",
-    "tabooWords": ["Energie", "Telefon", "Încărcător", "Procent", "Curent"]
+    "id": "ro-037",
+    "word": "Spital",
+    "tabooWords": ["Doctori", "Pacienți", "Saloane", "Urgențe", "Asistent"]
   },
   {
-    "id": "ro-018",
-    "word": "Teatru",
-    "tabooWords": ["Scenă", "Actori", "Piesă", "Cortină", "Aplauze"]
+    "id": "ro-038",
+    "word": "Farmacie",
+    "tabooWords": ["Medicamente", "Rețetă", "Pastile", "Sănătate", "Vânzător"]
   },
   {
-    "id": "ro-019",
-    "word": "Fântână",
-    "tabooWords": ["Apă", "Găleată", "Sat", "Izvor", "Sete"]
+    "id": "ro-039",
+    "word": "Medicament",
+    "tabooWords": ["Pastilă", "Rețetă", "Doză", "Farmacie", "Tratament"]
   },
   {
-    "id": "ro-020",
-    "word": "Lanternă",
-    "tabooWords": ["Lumină", "Întuneric", "Noapte", "Camping", "Fascicul"]
+    "id": "ro-040",
+    "word": "Bucătărie",
+    "tabooWords": ["Aragaz", "Tigaie", "Rețetă", "Mâncare", "Chiuvetă"]
+  },
+  {
+    "id": "ro-041",
+    "word": "Friptură",
+    "tabooWords": ["Carne", "Cuptor", "Farfurie", "Tigaie", "Mâncare"]
+  },
+  {
+    "id": "ro-042",
+    "word": "Pizza",
+    "tabooWords": ["Blat", "Brânză", "Cuptor", "Felie", "Comandă"]
+  },
+  {
+    "id": "ro-043",
+    "word": "Supă",
+    "tabooWords": ["Fierbinte", "Lingură", "Bol", "Legume", "Fierbere"]
+  },
+  {
+    "id": "ro-044",
+    "word": "Pâine",
+    "tabooWords": ["Făină", "Coajă", "Felie", "Cuptor", "Franzelă"]
+  },
+  {
+    "id": "ro-045",
+    "word": "Lapte",
+    "tabooWords": ["Vacă", "Sticlă", "Alb", "Băutură", "Lactoză"]
+  },
+  {
+    "id": "ro-046",
+    "word": "Ceai",
+    "tabooWords": ["Fierbinte", "Pliculeț", "Cană", "Frunze", "Băutură"]
+  },
+  {
+    "id": "ro-047",
+    "word": "Zahăr",
+    "tabooWords": ["Dulce", "Linguriță", "Cristale", "Zaharniță", "Calorii"]
+  },
+  {
+    "id": "ro-048",
+    "word": "Sare",
+    "tabooWords": ["Sărat", "Condiment", "Grăunte", "Solniță", "Gust"]
+  },
+  {
+    "id": "ro-049",
+    "word": "Fruct",
+    "tabooWords": ["Pom", "Suc", "Vitamină", "Copt", "Gustare"]
+  },
+  {
+    "id": "ro-050",
+    "word": "Măr",
+    "tabooWords": ["Pom", "Coajă", "Suc", "Sămânță", "Copt"]
+  },
+  {
+    "id": "ro-051",
+    "word": "Banană",
+    "tabooWords": ["Galben", "Coajă", "Fruct", "Tropical", "Copt"]
+  },
+  {
+    "id": "ro-052",
+    "word": "Portocală",
+    "tabooWords": ["Citric", "Suc", "Coajă", "Vitamină", "Fruct"]
+  },
+  {
+    "id": "ro-053",
+    "word": "Legumă",
+    "tabooWords": ["Grădină", "Salată", "Fiert", "Vitamină", "Rădăcină"]
+  },
+  {
+    "id": "ro-054",
+    "word": "Cartof",
+    "tabooWords": ["Tubercul", "Fiert", "Prăjit", "Coajă", "Cultură"]
+  },
+  {
+    "id": "ro-055",
+    "word": "Roșie",
+    "tabooWords": ["Salată", "Roșu", "Suc", "Legumă", "Felie"]
+  },
+  {
+    "id": "ro-056",
+    "word": "Castravete",
+    "tabooWords": ["Salată", "Murătură", "Verde", "Legumă", "Felie"]
+  },
+  {
+    "id": "ro-057",
+    "word": "Grădină",
+    "tabooWords": ["Flori", "Legume", "Iarbă", "Gard", "Sapă"]
+  },
+  {
+    "id": "ro-058",
+    "word": "Floare",
+    "tabooWords": ["Petale", "Miroase", "Vază", "Grădină", "Buchet"]
+  },
+  {
+    "id": "ro-059",
+    "word": "Trandafir",
+    "tabooWords": ["Spini", "Petale", "Roșu", "Parfum", "Buchet"]
+  },
+  {
+    "id": "ro-060",
+    "word": "Copac",
+    "tabooWords": ["Frunze", "Ramuri", "Trunchi", "Pădure", "Rădăcină"]
+  },
+  {
+    "id": "ro-061",
+    "word": "Pădure",
+    "tabooWords": ["Copaci", "Frunze", "Animale", "Potecă", "Lemn"]
+  },
+  {
+    "id": "ro-062",
+    "word": "Frunză",
+    "tabooWords": ["Copac", "Verde", "Toamnă", "Ramură", "Fotosinteză"]
+  },
+  {
+    "id": "ro-063",
+    "word": "Iarbă",
+    "tabooWords": ["Verde", "Gazon", "Cosit", "Grădină", "Pajiște"]
+  },
+  {
+    "id": "ro-064",
+    "word": "Câine",
+    "tabooWords": ["Lătrat", "Labă", "Coadă", "Zgardă", "Pază"]
+  },
+  {
+    "id": "ro-065",
+    "word": "Pisică",
+    "tabooWords": ["Miau", "Blănoasă", "Labe", "Coadă", "Gheare"]
+  },
+  {
+    "id": "ro-066",
+    "word": "Cal",
+    "tabooWords": ["Copite", "Șa", "Galop", "Grajd", "Călăreț"]
+  },
+  {
+    "id": "ro-067",
+    "word": "Vacă",
+    "tabooWords": ["Lapte", "Grajd", "Iarbă", "Mugit", "Fermă"]
+  },
+  {
+    "id": "ro-068",
+    "word": "Oaie",
+    "tabooWords": ["Lână", "Stână", "Cioban", "Mie", "Turmă"]
+  },
+  {
+    "id": "ro-069",
+    "word": "Pasăre",
+    "tabooWords": ["Aripi", "Cuib", "Zbor", "Pene", "Cântec"]
+  },
+  {
+    "id": "ro-070",
+    "word": "Pește",
+    "tabooWords": ["Apă", "Solzi", "Înot", "Acvariu", "Pescuit"]
+  },
+  {
+    "id": "ro-071",
+    "word": "Ureche",
+    "tabooWords": ["Auz", "Lob", "Cercel", "Sunet", "Cap"]
+  },
+  {
+    "id": "ro-072",
+    "word": "Ochi",
+    "tabooWords": ["Vedere", "Pleoapă", "Iris", "Lumină", "Ochelari"]
+  },
+  {
+    "id": "ro-073",
+    "word": "Nas",
+    "tabooWords": ["Miros", "Nară", "Respirație", "Față", "Strănut"]
+  },
+  {
+    "id": "ro-074",
+    "word": "Mână",
+    "tabooWords": ["Degete", "Palmă", "Unghii", "Braț", "Salut"]
+  },
+  {
+    "id": "ro-075",
+    "word": "Picior",
+    "tabooWords": ["Degete", "Pantof", "Mers", "Gambă", "Șosete"]
+  },
+  {
+    "id": "ro-076",
+    "word": "Cap",
+    "tabooWords": ["Păr", "Față", "Creier", "Gât", "Chip"]
+  },
+  {
+    "id": "ro-077",
+    "word": "Păr",
+    "tabooWords": ["Fir", "Perie", "Tunsoare", "Coafură", "Blond"]
+  },
+  {
+    "id": "ro-078",
+    "word": "Dinți",
+    "tabooWords": ["Gură", "Perie", "Mușcă", "Alb", "Zâmbet"]
+  },
+  {
+    "id": "ro-079",
+    "word": "Iarnă",
+    "tabooWords": ["Frig", "Zăpadă", "Brad", "Crăciun", "Haine"]
+  },
+  {
+    "id": "ro-080",
+    "word": "Primăvară",
+    "tabooWords": ["Flori", "Topire", "Martie", "Ghiocei", "Căldură"]
+  },
+  {
+    "id": "ro-081",
+    "word": "Toamnă",
+    "tabooWords": ["Frunze", "Recoltă", "Septembrie", "Ploaie", "Răcoare"]
+  },
+  {
+    "id": "ro-082",
+    "word": "Zăpadă",
+    "tabooWords": ["Alb", "Frig", "Om", "Ninge", "Strat"]
+  },
+  {
+    "id": "ro-083",
+    "word": "Ploaie",
+    "tabooWords": ["Picături", "Nor", "Umbrelă", "Ud", "Stropi"]
+  },
+  {
+    "id": "ro-084",
+    "word": "Vânt",
+    "tabooWords": ["Adiere", "Frunze", "Putere", "Direcție", "Vâjâit"]
+  },
+  {
+    "id": "ro-085",
+    "word": "Nor",
+    "tabooWords": ["Cer", "Ploaie", "Alb", "Cenușiu", "Formă"]
+  },
+  {
+    "id": "ro-086",
+    "word": "Lună",
+    "tabooWords": ["Noapte", "Cer", "Stele", "Rotund", "Satelit"]
+  },
+  {
+    "id": "ro-087",
+    "word": "Stea",
+    "tabooWords": ["Cer", "Noapte", "Lumină", "Strălucire", "Galaxie"]
+  },
+  {
+    "id": "ro-088",
+    "word": "Planetă",
+    "tabooWords": ["Soare", "Orbită", "Univers", "Terra", "Saturn"]
+  },
+  {
+    "id": "ro-089",
+    "word": "Univers",
+    "tabooWords": ["Galaxii", "Stele", "Spațiu", "Cosmos", "Infinit"]
+  },
+  {
+    "id": "ro-090",
+    "word": "Rachetă",
+    "tabooWords": ["Cosmos", "Lansare", "Combustibil", "Zbor", "NASA"]
+  },
+  {
+    "id": "ro-091",
+    "word": "Robot",
+    "tabooWords": ["Mașină", "Metal", "Program", "Electronic", "Automat"]
+  },
+  {
+    "id": "ro-092",
+    "word": "Laptop",
+    "tabooWords": ["Ecran", "Tastatură", "Baterie", "Program", "Portabil"]
+  },
+  {
+    "id": "ro-093",
+    "word": "Internet",
+    "tabooWords": ["Rețea", "Site", "Browser", "Conexiune", "Online"]
+  },
+  {
+    "id": "ro-094",
+    "word": "Parolă",
+    "tabooWords": ["Secret", "Cont", "Login", "Securitate", "Caractere"]
+  },
+  {
+    "id": "ro-095",
+    "word": "Cheie",
+    "tabooWords": ["Ușă", "Broască", "Metal", "Inel", "Deschidere"]
+  },
+  {
+    "id": "ro-096",
+    "word": "Ușă",
+    "tabooWords": ["Mâner", "Intrare", "Lemn", "Broască", "Prag"]
+  },
+  {
+    "id": "ro-097",
+    "word": "Fereastră",
+    "tabooWords": ["Sticlă", "Rama", "Perdea", "Vedere", "Deschidere"]
+  },
+  {
+    "id": "ro-098",
+    "word": "Masă",
+    "tabooWords": ["Scaun", "Lemn", "Farfurie", "Picioare", "Bucătărie"]
+  },
+  {
+    "id": "ro-099",
+    "word": "Scaun",
+    "tabooWords": ["Șezut", "Spătar", "Picioare", "Masă", "Lemn"]
+  },
+  {
+    "id": "ro-100",
+    "word": "Pat",
+    "tabooWords": ["Somn", "Pernă", "Pătură", "Saltea", "Dormitor"]
+  },
+  {
+    "id": "ro-101",
+    "word": "România",
+    "tabooWords": ["București", "Dunărea", "Carpați", "Steag", "Țară"]
+  },
+  {
+    "id": "ro-102",
+    "word": "București",
+    "tabooWords": ["Capitală", "România", "Dâmbovița", "Palat", "Oraș"]
+  },
+  {
+    "id": "ro-103",
+    "word": "Dunărea",
+    "tabooWords": ["Fluviu", "Delta", "Apă", "România", "Gură"]
+  },
+  {
+    "id": "ro-104",
+    "word": "Carpați",
+    "tabooWords": ["Munți", "România", "Stânci", "Păduri", "Vârfuri"]
+  },
+  {
+    "id": "ro-105",
+    "word": "Marea Neagră",
+    "tabooWords": ["Litoral", "Constanța", "Apă", "Valuri", "Port"]
+  },
+  {
+    "id": "ro-106",
+    "word": "Transilvania",
+    "tabooWords": ["Ardeal", "Cluj", "Munți", "Sibiu", "Brașov"]
+  },
+  {
+    "id": "ro-107",
+    "word": "Moldova",
+    "tabooWords": ["Iași", "Est", "România", "Prut", "Regiune"]
+  },
+  {
+    "id": "ro-108",
+    "word": "Muntenia",
+    "tabooWords": ["București", "Sud", "România", "Ploiești", "Regiune"]
+  },
+  {
+    "id": "ro-109",
+    "word": "Oltenia",
+    "tabooWords": ["Craiova", "Sud", "România", "Jiu", "Regiune"]
+  },
+  {
+    "id": "ro-110",
+    "word": "Banat",
+    "tabooWords": ["Timișoara", "Vest", "România", "Timiș", "Regiune"]
+  },
+  {
+    "id": "ro-111",
+    "word": "Dobrogea",
+    "tabooWords": ["Constanța", "Marea Neagră", "Litoral", "România", "Delta"]
+  },
+  {
+    "id": "ro-112",
+    "word": "Maramureș",
+    "tabooWords": ["Baia Mare", "Nord", "România", "Lemn", "Tradiții"]
+  },
+  {
+    "id": "ro-113",
+    "word": "Bucovina",
+    "tabooWords": ["Suceava", "Nord", "România", "Mănăstiri", "Picturi"]
+  },
+  {
+    "id": "ro-114",
+    "word": "Cluj-Napoca",
+    "tabooWords": ["Transilvania", "Oraș", "Universitate", "Someș", "Ardeal"]
+  },
+  {
+    "id": "ro-115",
+    "word": "Iași",
+    "tabooWords": ["Moldova", "Oraș", "Cultură", "Universitate", "Palat"]
+  },
+  {
+    "id": "ro-116",
+    "word": "Timișoara",
+    "tabooWords": ["Banat", "Oraș", "Tramvai", "Revoluție", "Bega"]
+  },
+  {
+    "id": "ro-117",
+    "word": "Constanța",
+    "tabooWords": ["Marea Neagră", "Litoral", "Port", "Oraș", "Dobrogea"]
+  },
+  {
+    "id": "ro-118",
+    "word": "Brașov",
+    "tabooWords": ["Munți", "Tâmpa", "Transilvania", "Oraș", "Castel"]
+  },
+  {
+    "id": "ro-119",
+    "word": "Sibiu",
+    "tabooWords": ["Transilvania", "Oraș", "Poduri", "Piața Mare", "Cultură"]
+  },
+  {
+    "id": "ro-120",
+    "word": "Craiova",
+    "tabooWords": ["Oltenia", "Oraș", "Jiu", "Universitate", "Sud"]
+  },
+  {
+    "id": "ro-121",
+    "word": "Europa",
+    "tabooWords": ["Continent", "Asia", "Uniunea Europeană", "România", "Paris"]
+  },
+  {
+    "id": "ro-122",
+    "word": "Asia",
+    "tabooWords": ["Continent", "China", "India", "Est", "Europa"]
+  },
+  {
+    "id": "ro-123",
+    "word": "Africa",
+    "tabooWords": ["Continent", "Deșert", "Egipt", "Sahara", "Savana"]
+  },
+  {
+    "id": "ro-124",
+    "word": "America",
+    "tabooWords": ["Continent", "SUA", "Nord", "Sud", "Ocean"]
+  },
+  {
+    "id": "ro-125",
+    "word": "Australia",
+    "tabooWords": ["Continent", "Cangur", "Insulă", "Sydney", "Ocean"]
+  },
+  {
+    "id": "ro-126",
+    "word": "Antarctica",
+    "tabooWords": ["Continent", "Gheață", "Pol Sud", "Frig", "Pinguini"]
+  },
+  {
+    "id": "ro-127",
+    "word": "Paris",
+    "tabooWords": ["Franța", "Turn", "Luvru", "Sena", "Capitală"]
+  },
+  {
+    "id": "ro-128",
+    "word": "Roma",
+    "tabooWords": ["Italia", "Colosseum", "Vatican", "Capitală", "Gladiatori"]
+  },
+  {
+    "id": "ro-129",
+    "word": "Londra",
+    "tabooWords": ["Anglia", "Big Ben", "Tames", "Capitală", "Regina"]
+  },
+  {
+    "id": "ro-130",
+    "word": "Berlin",
+    "tabooWords": ["Germania", "Zid", "Capitală", "Brandenburg", "Europa"]
+  },
+  {
+    "id": "ro-131",
+    "word": "Madrid",
+    "tabooWords": ["Spania", "Capitală", "Real", "Europa", "Prado"]
+  },
+  {
+    "id": "ro-132",
+    "word": "Viena",
+    "tabooWords": ["Austria", "Capitală", "Mozart", "Dunărea", "Palat"]
+  },
+  {
+    "id": "ro-133",
+    "word": "Atena",
+    "tabooWords": ["Grecia", "Acropole", "Capitală", "Olimp", "Filosofie"]
+  },
+  {
+    "id": "ro-134",
+    "word": "Istanbul",
+    "tabooWords": ["Turcia", "Bosfor", "Oraș", "Moschee", "Constantinopol"]
+  },
+  {
+    "id": "ro-135",
+    "word": "Moscova",
+    "tabooWords": ["Rusia", "Capitală", "Kremlin", "Roșu", "Vodka"]
+  },
+  {
+    "id": "ro-136",
+    "word": "Nil",
+    "tabooWords": ["Fluviu", "Egipt", "Africa", "Delta", "Apă"]
+  },
+  {
+    "id": "ro-137",
+    "word": "Amazon",
+    "tabooWords": ["Fluviu", "America de Sud", "Pădure", "Brazilia", "Apă"]
+  },
+  {
+    "id": "ro-138",
+    "word": "Himalaya",
+    "tabooWords": ["Munți", "Everest", "Asia", "Nepal", "Vârf"]
+  },
+  {
+    "id": "ro-139",
+    "word": "Sahara",
+    "tabooWords": ["Deșert", "Africa", "Nisip", "Căldură", "Cămile"]
+  },
+  {
+    "id": "ro-140",
+    "word": "Atlantic",
+    "tabooWords": ["Ocean", "America", "Europa", "Apă", "Valuri"]
+  },
+  {
+    "id": "ro-141",
+    "word": "Pacific",
+    "tabooWords": ["Ocean", "Asia", "America", "Insule", "Apă"]
+  },
+  {
+    "id": "ro-142",
+    "word": "Indian",
+    "tabooWords": ["Ocean", "Africa", "Asia", "Apă", "Insule"]
+  },
+  {
+    "id": "ro-143",
+    "word": "Arctic",
+    "tabooWords": ["Ocean", "Pol Nord", "Gheață", "Frig", "Urs"]
+  },
+  {
+    "id": "ro-144",
+    "word": "Antarctic",
+    "tabooWords": ["Ocean", "Pol Sud", "Gheață", "Frig", "Pinguini"]
+  },
+  {
+    "id": "ro-145",
+    "word": "Ecuator",
+    "tabooWords": ["Linie", "Zero", "Latitudine", "Glob", "Tropical"]
+  },
+  {
+    "id": "ro-146",
+    "word": "Pol Nord",
+    "tabooWords": ["Arctic", "Gheață", "Busolă", "Frig", "Urs"]
+  },
+  {
+    "id": "ro-147",
+    "word": "Pol Sud",
+    "tabooWords": ["Antarctic", "Gheață", "Pinguini", "Frig", "Continental"]
+  },
+  {
+    "id": "ro-148",
+    "word": "Vulcan",
+    "tabooWords": ["Lavă", "Munte", "Erupție", "Cenușă", "Crater"]
+  },
+  {
+    "id": "ro-149",
+    "word": "Cutremur",
+    "tabooWords": ["Seism", "Pământ", "Clădiri", "Magnitudine", "Undă"]
+  },
+  {
+    "id": "ro-150",
+    "word": "Tsunami",
+    "tabooWords": ["Val", "Ocean", "Cutremur", "Coastă", "Inundație"]
+  },
+  {
+    "id": "ro-151",
+    "word": "Decebal",
+    "tabooWords": ["Daci", "Rege", "Sarmizegetusa", "Traian", "Război"]
+  },
+  {
+    "id": "ro-152",
+    "word": "Burebista",
+    "tabooWords": ["Daci", "Rege", "Unire", "Sarmizegetusa", "Antichitate"]
+  },
+  {
+    "id": "ro-153",
+    "word": "Traian",
+    "tabooWords": ["Împărat", "Roma", "Dacia", "Coloană", "Cucerire"]
+  },
+  {
+    "id": "ro-154",
+    "word": "Dacia",
+    "tabooWords": ["Daci", "România", "Traian", "Antichitate", "Sarmizegetusa"]
+  },
+  {
+    "id": "ro-155",
+    "word": "Roma antică",
+    "tabooWords": ["Imperiu", "Gladiatori", "Cezar", "Latină", "Forum"]
+  },
+  {
+    "id": "ro-156",
+    "word": "Colosseum",
+    "tabooWords": ["Roma", "Amfiteatru", "Gladiatori", "Italia", "Antichitate"]
+  },
+  {
+    "id": "ro-157",
+    "word": "Iulius Cezar",
+    "tabooWords": ["Roma", "Împărat", "Senat", "Galii", "Dictator"]
+  },
+  {
+    "id": "ro-158",
+    "word": "Alexandru cel Mare",
+    "tabooWords": ["Macedonia", "Cucerire", "Persia", "Rege", "Antichitate"]
+  },
+  {
+    "id": "ro-159",
+    "word": "Napoleon",
+    "tabooWords": ["Franța", "Împărat", "Waterloo", "Cucerire", "Corsica"]
+  },
+  {
+    "id": "ro-160",
+    "word": "Cleopatra",
+    "tabooWords": ["Egipt", "Regina", "Nil", "Cezar", "Antichitate"]
+  },
+  {
+    "id": "ro-161",
+    "word": "Piramide",
+    "tabooWords": ["Egipt", "Gizeh", "Faraon", "Mormânt", "Antichitate"]
+  },
+  {
+    "id": "ro-162",
+    "word": "Egipt antic",
+    "tabooWords": ["Faraon", "Nil", "Piramide", "Hieroglife", "Cleopatra"]
+  },
+  {
+    "id": "ro-163",
+    "word": "Grecia antică",
+    "tabooWords": ["Atena", "Filosofi", "Olimp", "Democrație", "Mitologie"]
+  },
+  {
+    "id": "ro-164",
+    "word": "Olimp",
+    "tabooWords": ["Zeus", "Munte", "Grecia", "Zeii", "Antichitate"]
+  },
+  {
+    "id": "ro-165",
+    "word": "Zeus",
+    "tabooWords": ["Zeu", "Olimp", "Grecia", "Tunet", "Mitologie"]
+  },
+  {
+    "id": "ro-166",
+    "word": "Hercule",
+    "tabooWords": ["Erou", "Forță", "Grecia", "Mitologie", "Douăsprezece"]
+  },
+  {
+    "id": "ro-167",
+    "word": "Troia",
+    "tabooWords": ["Război", "Cal", "Helenă", "Asediu", "Mitologie"]
+  },
+  {
+    "id": "ro-168",
+    "word": "Războiul Troian",
+    "tabooWords": ["Cal", "Greci", "Helenă", "Asediu", "Mit"]
+  },
+  {
+    "id": "ro-169",
+    "word": "Mihai Viteazul",
+    "tabooWords": ["Unire", "Țara Românească", "Transilvania", "Moldova", "Domnitor"]
+  },
+  {
+    "id": "ro-170",
+    "word": "Ștefan cel Mare",
+    "tabooWords": ["Moldova", "Domnitor", "Bătălii", "Suceava", "Sfânt"]
+  },
+  {
+    "id": "ro-171",
+    "word": "Vlad Țepeș",
+    "tabooWords": ["Dracula", "Țara Românească", "Țeapă", "Domnitor", "Bram Stoker"]
+  },
+  {
+    "id": "ro-172",
+    "word": "Alexandru Ioan Cuza",
+    "tabooWords": ["Unire", "Domnitor", "Moldova", "Țara Românească", "Reformă"]
+  },
+  {
+    "id": "ro-173",
+    "word": "Carol I",
+    "tabooWords": ["Rege", "România", "Independență", "Hohenzollern", "Coroană"]
+  },
+  {
+    "id": "ro-174",
+    "word": "Independența României",
+    "tabooWords": ["1877", "Război", "Turcia", "Plevna", "Carol"]
+  },
+  {
+    "id": "ro-175",
+    "word": "Primul Război Mondial",
+    "tabooWords": ["1914", "1918", "Tranșee", "Aliați", "Imperii"]
+  },
+  {
+    "id": "ro-176",
+    "word": "Al Doilea Război Mondial",
+    "tabooWords": ["1939", "1945", "Hitler", "Nazi", "Aliați"]
+  },
+  {
+    "id": "ro-177",
+    "word": "Revoluția din 1989",
+    "tabooWords": ["Ceaușescu", "Decembrie", "Timișoara", "Comunism", "Libertate"]
+  },
+  {
+    "id": "ro-178",
+    "word": "Unirea din 1918",
+    "tabooWords": ["Alba Iulia", "Provincii", "Basarabia", "Transilvania", "România"]
+  },
+  {
+    "id": "ro-179",
+    "word": "Constituție",
+    "tabooWords": ["Lege", "Drepturi", "Articole", "Parlament", "Fundamentală"]
+  },
+  {
+    "id": "ro-180",
+    "word": "Parlament",
+    "tabooWords": ["Senat", "Camera Deputaților", "Legi", "Deputați", "Vot"]
+  },
+  {
+    "id": "ro-181",
+    "word": "Președinte",
+    "tabooWords": ["Alegere", "Mandat", "Cotroceni", "Șef", "Republică"]
+  },
+  {
+    "id": "ro-182",
+    "word": "Guvern",
+    "tabooWords": ["Miniștri", "Premier", "Decizii", "Executiv", "Palatul Victoria"]
+  },
+  {
+    "id": "ro-183",
+    "word": "Primar",
+    "tabooWords": ["Oraș", "Consiliu", "Alegeri", "Administrație", "Local"]
+  },
+  {
+    "id": "ro-184",
+    "word": "Steag",
+    "tabooWords": ["Tricolor", "Drapel", "Albastru", "Galben", "Roșu"]
+  },
+  {
+    "id": "ro-185",
+    "word": "Imn",
+    "tabooWords": ["Deșteaptă-te", "Muzică", "Versuri", "Simbol", "Național"]
+  },
+  {
+    "id": "ro-186",
+    "word": "Stemă",
+    "tabooWords": ["Vultur", "Scut", "Simbol", "Național", "Heraldică"]
+  },
+  {
+    "id": "ro-187",
+    "word": "Leonardo da Vinci",
+    "tabooWords": ["Mona Lisa", "Pictor", "Invenții", "Renaștere", "Italia"]
+  },
+  {
+    "id": "ro-188",
+    "word": "Mona Lisa",
+    "tabooWords": ["Leonardo", "Luvru", "Tablou", "Zâmbet", "Portret"]
+  },
+  {
+    "id": "ro-189",
+    "word": "Einstein",
+    "tabooWords": ["Fizică", "Relativitate", "Oppenheimer", "Geniu", "Germania"]
+  },
+  {
+    "id": "ro-190",
+    "word": "Newton",
+    "tabooWords": ["Gravitație", "Măr", "Fizică", "Lege", "Anglia"]
+  },
+  {
+    "id": "ro-191",
+    "word": "Edison",
+    "tabooWords": ["Bec", "Invenție", "Electricitate", "Laborator", "American"]
+  },
+  {
+    "id": "ro-192",
+    "word": "Tesla",
+    "tabooWords": ["Electricitate", "Bobine", "Invenții", "Sârb", "Curent"]
+  },
+  {
+    "id": "ro-193",
+    "word": "Shakespeare",
+    "tabooWords": ["Hamlet", "Romeo", "Teatru", "Sonete", "Anglia"]
+  },
+  {
+    "id": "ro-194",
+    "word": "Hamlet",
+    "tabooWords": ["Shakespeare", "Prinț", "Danemarca", "Teatru", "Monolog"]
+  },
+  {
+    "id": "ro-195",
+    "word": "Mozart",
+    "tabooWords": ["Muzică", "Compozitor", "Austria", "Simfonie", "Amadeus"]
+  },
+  {
+    "id": "ro-196",
+    "word": "Beethoven",
+    "tabooWords": ["Muzică", "Compozitor", "Surd", "Simfonie", "Germania"]
+  },
+  {
+    "id": "ro-197",
+    "word": "Titanic",
+    "tabooWords": ["Naufragiu", "Ocean", "Iceberg", "Vapor", "1912"]
+  },
+  {
+    "id": "ro-198",
+    "word": "Apollo 11",
+    "tabooWords": ["Lună", "NASA", "Armstrong", "Rachetă", "1969"]
+  },
+  {
+    "id": "ro-199",
+    "word": "Star Wars",
+    "tabooWords": ["Lucas", "Jedi", "Război", "Galaxie", "Darth Vader"]
+  },
+  {
+    "id": "ro-200",
+    "word": "Harry Potter",
+    "tabooWords": ["Hogwarts", "Vrăjitor", "Rowling", "Baghetă", "Hermione"]
+  },
+   {
+    "id": "ro-201",
+    "word": "Film",
+    "tabooWords": ["Ecran", "Actor", "Regizor", "Cinema", "Peliculă"]
+  },
+  {
+    "id": "ro-202",
+    "word": "Actor",
+    "tabooWords": ["Rol", "Scenă", "Film", "Teatru", "Cameră"]
+  },
+  {
+    "id": "ro-203",
+    "word": "Regizor",
+    "tabooWords": ["Film", "Scenă", "Actori", "Cameră", "Producție"]
+  },
+  {
+    "id": "ro-204",
+    "word": "Oscar",
+    "tabooWords": ["Statuie", "Film", "Premiu", "Hollywood", "Actor"]
+  },
+  {
+    "id": "ro-205",
+    "word": "Hollywood",
+    "tabooWords": ["Film", "Los Angeles", "Actori", "Oscar", "Studiou"]
+  },
+  {
+    "id": "ro-206",
+    "word": "Cinema",
+    "tabooWords": ["Film", "Ecran", "Popcorn", "Bilet", "Scaune"]
+  },
+  {
+    "id": "ro-207",
+    "word": "Serial",
+    "tabooWords": ["Episoade", "Televizor", "Sezon", "Personaje", "Film"]
+  },
+  {
+    "id": "ro-208",
+    "word": "Documentar",
+    "tabooWords": ["Film", "Realitate", "Interviu", "Informație", "Cameră"]
+  },
+  {
+    "id": "ro-209",
+    "word": "Desen animat",
+    "tabooWords": ["Copii", "Personaje", "Film", "Culoare", "Televizor"]
+  },
+  {
+    "id": "ro-210",
+    "word": "Muzică",
+    "tabooWords": ["Sunet", "Melodie", "Instrument", "Cântec", "Ritm"]
+  },
+  {
+    "id": "ro-211",
+    "word": "Cântăreț",
+    "tabooWords": ["Voce", "Microfon", "Scenă", "Melodie", "Concert"]
+  },
+  {
+    "id": "ro-212",
+    "word": "Chitară electrică",
+    "tabooWords": ["Corzi", "Amplificator", "Muzică", "Rock", "Scenă"]
+  },
+  {
+    "id": "ro-213",
+    "word": "Tobă",
+    "tabooWords": ["Bătaie", "Ritm", "Muzică", "Instrument", "Cică"]
+  },
+  {
+    "id": "ro-214",
+    "word": "Vioară",
+    "tabooWords": ["Arcuș", "Corzi", "Muzică", "Instrument", "Clasic"]
+  },
+  {
+    "id": "ro-215",
+    "word": "Pian",
+    "tabooWords": ["Clape", "Muzică", "Instrument", "Taste", "Melodie"]
+  },
+  {
+    "id": "ro-216",
+    "word": "Flaut",
+    "tabooWords": ["Suflat", "Muzică", "Instrument", "Găuri", "Melodie"]
+  },
+  {
+    "id": "ro-217",
+    "word": "Trompetă",
+    "tabooWords": ["Suflat", "Alăm", "Muzică", "Instrument", "Fanfară"]
+  },
+  {
+    "id": "ro-218",
+    "word": "Orchestră",
+    "tabooWords": ["Dirijor", "Instrumente", "Muzică", "Scenă", "Concert"]
+  },
+  {
+    "id": "ro-219",
+    "word": "Concert",
+    "tabooWords": ["Scenă", "Public", "Muzică", "Bilet", "Cântăreț"]
+  },
+  {
+    "id": "ro-220",
+    "word": "Festival",
+    "tabooWords": ["Muzică", "Public", "Scenă", "Vară", "Eveniment"]
+  },
+  {
+    "id": "ro-221",
+    "word": "Dans",
+    "tabooWords": ["Muzică", "Mișcare", "Ritm", "Pereche", "Scenă"]
+  },
+  {
+    "id": "ro-222",
+    "word": "Balet",
+    "tabooWords": ["Dans", "Tutu", "Scenă", "Muzică", "Balerină"]
+  },
+  {
+    "id": "ro-223",
+    "word": "Operă",
+    "tabooWords": ["Voce", "Scenă", "Muzică", "Teatru", "Arie"]
+  },
+  {
+    "id": "ro-224",
+    "word": "Pictură",
+    "tabooWords": ["Culoare", "Pânză", "Pensulă", "Tablou", "Artist"]
+  },
+  {
+    "id": "ro-225",
+    "word": "Tablou",
+    "tabooWords": ["Rama", "Pictură", "Perete", "Culoare", "Muzeu"]
+  },
+  {
+    "id": "ro-226",
+    "word": "Muzeu",
+    "tabooWords": ["Exponate", "Ghid", "Vizitatori", "Istorie", "Galerie"]
+  },
+  {
+    "id": "ro-227",
+    "word": "Galerie",
+    "tabooWords": ["Tablouri", "Artă", "Expoziție", "Perete", "Muzeu"]
+  },
+  {
+    "id": "ro-228",
+    "word": "Sculptură",
+    "tabooWords": ["Piatră", "Ciocan", "Statuie", "Artă", "Formă"]
+  },
+  {
+    "id": "ro-229",
+    "word": "Statuie",
+    "tabooWords": ["Piatră", "Bronz", "Sculptură", "Piedestal", "Monument"]
+  },
+  {
+    "id": "ro-230",
+    "word": "Fotografie",
+    "tabooWords": ["Aparat", "Imagine", "Poză", "Alb-negru", "Album"]
+  },
+  {
+    "id": "ro-231",
+    "word": "Cameră foto",
+    "tabooWords": ["Obiectiv", "Declanșator", "Poză", "Flash", "Zoom"]
+  },
+  {
+    "id": "ro-232",
+    "word": "Film de animație",
+    "tabooWords": ["Desen", "Personaje", "Copii", "Culoare", "Ecran"]
+  },
+  {
+    "id": "ro-233",
+    "word": "Supererou",
+    "tabooWords": ["Capă", "Putere", "Costum", "Salvator", "Comics"]
+  },
+  {
+    "id": "ro-234",
+    "word": "Batman",
+    "tabooWords": ["Gotham", "Liliac", "Costum", "Robin", "Joker"]
+  },
+  {
+    "id": "ro-235",
+    "word": "Superman",
+    "tabooWords": ["Krypton", "Capă", "Zbor", "Clark Kent", "Lois"]
+  },
+  {
+    "id": "ro-236",
+    "word": "Spider-Man",
+    "tabooWords": ["Păianjen", "New York", "Mască", "Pânză", "Peter Parker"]
+  },
+  {
+    "id": "ro-237",
+    "word": "Iron Man",
+    "tabooWords": ["Armură", "Tony Stark", "Reactor", "Zbor", "Avengers"]
+  },
+  {
+    "id": "ro-238",
+    "word": "Captain America",
+    "tabooWords": ["Scut", "Steve Rogers", "Soldat", "Avengers", "Stele"]
+  },
+  {
+    "id": "ro-239",
+    "word": "Hulk",
+    "tabooWords": ["Verde", "Forță", "Bruce Banner", "Furie", "Avengers"]
+  },
+  {
+    "id": "ro-240",
+    "word": "Thor",
+    "tabooWords": ["Ciocan", "Asgard", "Tunet", "Loki", "Avengers"]
+  },
+  {
+    "id": "ro-241",
+    "word": "Avengers",
+    "tabooWords": ["Supereroi", "Echipa", "Thanos", "Marvel", "Luptă"]
+  },
+  {
+    "id": "ro-242",
+    "word": "Disney",
+    "tabooWords": ["Castel", "Mickey", "Desene", "Prințese", "Pixar"]
+  },
+  {
+    "id": "ro-243",
+    "word": "Mickey Mouse",
+    "tabooWords": ["Șoarece", "Disney", "Urechi", "Desen", "Minney"]
+  },
+  {
+    "id": "ro-244",
+    "word": "Donald Duck",
+    "tabooWords": ["Rață", "Disney", "Matroș", "Marinari", "Gâgâit"]
+  },
+  {
+    "id": "ro-245",
+    "word": "Pixar",
+    "tabooWords": ["Animație", "Disney", "Toy Story", "Lampă", "Film"]
+  },
+  {
+    "id": "ro-246",
+    "word": "Toy Story",
+    "tabooWords": ["Woody", "Buzz", "Jucării", "Pixar", "Andy"]
+  },
+  {
+    "id": "ro-247",
+    "word": "Frozen",
+    "tabooWords": ["Elsa", "Ana", "Zăpadă", "Disney", "Regat"]
+  },
+  {
+    "id": "ro-248",
+    "word": "Regele Leu",
+    "tabooWords": ["Simba", "Leu", "Disney", "Savana", "Mufasa"]
+  },
+  {
+    "id": "ro-249",
+    "word": "Simba",
+    "tabooWords": ["Leu", "Regele Leu", "Africa", "Mufasa", "Scar"]
+  },
+  {
+    "id": "ro-250",
+    "word": "Darth Vader",
+    "tabooWords": ["Star Wars", "Mască", "Respirație", "Sith", "Luke"]
+  },
+  {
+    "id": "ro-251",
+    "word": "Yoda",
+    "tabooWords": ["Star Wars", "Jedi", "Verde", "Urechi", "Forță"]
+  },
+  {
+    "id": "ro-252",
+    "word": "Jedi",
+    "tabooWords": ["Star Wars", "Sabie", "Forță", "Cavaler", "Yoda"]
+  },
+  {
+    "id": "ro-253",
+    "word": "Lightsaber",
+    "tabooWords": ["Star Wars", "Sabie", "Laser", "Jedi", "Mâner"]
+  },
+  {
+    "id": "ro-254",
+    "word": "Matrix",
+    "tabooWords": ["Neo", "Pilula", "Realitate", "Cod", "Ochelari"]
+  },
+  {
+    "id": "ro-255",
+    "word": "Neo",
+    "tabooWords": ["Matrix", "Pilula", "Ales", "Costum", "Morpheus"]
+  },
+  {
+    "id": "ro-256",
+    "word": "Terminator",
+    "tabooWords": ["Robot", "Arnold", "Cyberdyne", "Viitor", "Laser"]
+  },
+  {
+    "id": "ro-257",
+    "word": "Rocky",
+    "tabooWords": ["Box", "Stallone", "Scări", "Antrenament", "Ring"]
+  },
+  {
+    "id": "ro-258",
+    "word": "Avatar",
+    "tabooWords": ["Pandora", "Albastru", "Na'vi", "Cameron", "3D"]
+  },
+  {
+    "id": "ro-259",
+    "word": "Jurassic Park",
+    "tabooWords": ["Dinozaur", "Insulă", "Parc", "Spielberg", "T-Rex"]
+  },
+  {
+    "id": "ro-260",
+    "word": "Dinozaur",
+    "tabooWords": ["Fosilă", "Reptilă", "T-Rex", "Jurassic", "Preistoric"]
+  },
+  {
+    "id": "ro-261",
+    "word": "T-Rex",
+    "tabooWords": ["Dinozaur", "Colți", "Jurassic", "Prădător", "Fosilă"]
+  },
+  {
+    "id": "ro-262",
+    "word": "Meteorit",
+    "tabooWords": ["Spațiu", "Crater", "Piatră", "Dinozauri", "Cer"]
+  },
+  {
+    "id": "ro-263",
+    "word": "Extraterestru",
+    "tabooWords": ["OZN", "Spațiu", "Planetă", "Alien", "Verde"]
+  },
+  {
+    "id": "ro-264",
+    "word": "OZN",
+    "tabooWords": ["Farfurie", "Zbor", "Spațiu", "Extraterestru", "Lumină"]
+  },
+  {
+    "id": "ro-265",
+    "word": "Alien",
+    "tabooWords": ["Extraterestru", "Spațiu", "Ripley", "Ou", "Monstru"]
+  },
+  {
+    "id": "ro-266",
+    "word": "Cyborg",
+    "tabooWords": ["Robot", "Om", "Metal", "Terminator", "Implant"]
+  },
+  {
+    "id": "ro-267",
+    "word": "Joc video",
+    "tabooWords": ["Consolă", "Ecran", "Controller", "Nivel", "Player"]
+  },
+  {
+    "id": "ro-268",
+    "word": "Minecraft",
+    "tabooWords": ["Blocuri", "Creeper", "Construcție", "Joc", "Pixeli"]
+  },
+  {
+    "id": "ro-269",
+    "word": "Fortnite",
+    "tabooWords": ["Battle Royale", "Construcție", "Joc", "Skin", "Dans"]
+  },
+  {
+    "id": "ro-270",
+    "word": "Mario",
+    "tabooWords": ["Nintendo", "Căciulă", "Țevi", "Luigi", "Joc"]
+  },
+  {
+    "id": "ro-271",
+    "word": "Sonic",
+    "tabooWords": ["Arici", "Viteză", "Sega", "Pantofi", "Joc"]
+  },
+  {
+    "id": "ro-272",
+    "word": "Tetris",
+    "tabooWords": ["Blocuri", "Pătrate", "Joc", "Nivel", "Scor"]
+  },
+  {
+    "id": "ro-273",
+    "word": "Joc de table",
+    "tabooWords": ["Zar", "Piese", "Tablă", "Noroc", "Mutare"]
+  },
+  {
+    "id": "ro-274",
+    "word": "Cărți de joc",
+    "tabooWords": ["Pachet", "As", "Pici", "Poker", "Mână"]
+  },
+  {
+    "id": "ro-275",
+    "word": "Poker",
+    "tabooWords": ["Cărți", "Miză", "Bluff", "Mână", "As"]
+  },
+  {
+    "id": "ro-276",
+    "word": "Fotbal",
+    "tabooWords": ["Minge", "Gol", "Echipă", "Teren", "Arbitru"]
+  },
+  {
+    "id": "ro-277",
+    "word": "Messi",
+    "tabooWords": ["Argentina", "Fotbal", "Barcelona", "Minge", "Gol"]
+  },
+  {
+    "id": "ro-278",
+    "word": "Ronaldo",
+    "tabooWords": ["Portugalia", "Fotbal", "Gol", "Juventus", "Minge"]
+  },
+  {
+    "id": "ro-279",
+    "word": "Maradona",
+    "tabooWords": ["Argentina", "Fotbal", "Mână", "Napoli", "Gol"]
+  },
+  {
+    "id": "ro-280",
+    "word": "Cupa Mondială",
+    "tabooWords": ["Fotbal", "Trofeu", "Națională", "Finală", "FIFA"]
+  },
+  {
+    "id": "ro-281",
+    "word": "Olimpiadă",
+    "tabooWords": ["Sport", "Medalie", "Inel", "Competiție", "Atlet"]
+  },
+  {
+    "id": "ro-282",
+    "word": "Medalie",
+    "tabooWords": ["Aur", "Argint", "Bronz", "Sport", "Premiu"]
+  },
+  {
+    "id": "ro-283",
+    "word": "Campion",
+    "tabooWords": ["Trofeu", "Sport", "Victorie", "Titlu", "Medalie"]
+  },
+  {
+    "id": "ro-284",
+    "word": "Stadion",
+    "tabooWords": ["Teren", "Tribune", "Public", "Sport", "Gol"]
+  },
+  {
+    "id": "ro-285",
+    "word": "Antrenor",
+    "tabooWords": ["Echipă", "Sport", "Strategie", "Jucători", "Bancă"]
+  },
+  {
+    "id": "ro-286",
+    "word": "Arbitru",
+    "tabooWords": ["Fluier", "Cartonaș", "Sport", "Regulă", "Meci"]
+  },
+  {
+    "id": "ro-287",
+    "word": "Tenis",
+    "tabooWords": ["Rachetă", "Minge", "Fileu", "Set", "Serviciu"]
+  },
+  {
+    "id": "ro-288",
+    "word": "Baschet",
+    "tabooWords": ["Minge", "Coș", "Teren", "Echipă", "Aruncare"]
+  },
+  {
+    "id": "ro-289",
+    "word": "Handbal",
+    "tabooWords": ["Minge", "Poartă", "Echipă", "Aruncare", "Teren"]
+  },
+  {
+    "id": "ro-290",
+    "word": "Volei",
+    "tabooWords": ["Minge", "Fileu", "Echipă", "Serviciu", "Teren"]
+  },
+  {
+    "id": "ro-291",
+    "word": "Înot",
+    "tabooWords": ["Bazin", "Apă", "Bras", "Lungime", "Costum"]
+  },
+  {
+    "id": "ro-292",
+    "word": "Atletism",
+    "tabooWords": ["Alergare", "Pistă", "Săritură", "Sport", "Stadion"]
+  },
+  {
+    "id": "ro-293",
+    "word": "Maraton",
+    "tabooWords": ["Alergare", "Kilometri", "42", "Pistă", "Finis"]
+  },
+  {
+    "id": "ro-294",
+    "word": "Schi",
+    "tabooWords": ["Zăpadă", "Pârtie", "Bețe", "Munte", "Iarnă"]
+  },
+  {
+    "id": "ro-295",
+    "word": "Patinaj",
+    "tabooWords": ["Gheață", "Patine", "Pistă", "Iarnă", "Alunecare"]
+  },
+  {
+    "id": "ro-296",
+    "word": "Box",
+    "tabooWords": ["Ring", "Mănuși", "Lovitură", "Knockout", "Sport"]
+  },
+  {
+    "id": "ro-297",
+    "word": "Judo",
+    "tabooWords": ["Kimono", "Centură", "Aruncare", "Sport", "Saltea"]
+  },
+  {
+    "id": "ro-298",
+    "word": "Karate",
+    "tabooWords": ["Lovitură", "Kimono", "Centură", "Dojo", "Sport"]
+  },
+  {
+    "id": "ro-299",
+    "word": "Ciclism",
+    "tabooWords": ["Bicicletă", "Pedale", "Cursă", "Cască", "Drum"]
+  },
+  {
+    "id": "ro-300",
+    "word": "Formula 1",
+    "tabooWords": ["Bolid", "Circuit", "Pilot", "Cursă", "Viteză"]
+  },
+  {
+    "id": "ro-301",
+    "word": "Ferrari",
+    "tabooWords": ["Mașină", "Roșu", "Italia", "Formula 1", "Cal"]
+  },
+  {
+    "id": "ro-302",
+    "word": "Bolid",
+    "tabooWords": ["Cursă", "Formula 1", "Pilot", "Viteză", "Circuit"]
+  },
+  {
+    "id": "ro-303",
+    "word": "Circuit",
+    "tabooWords": ["Cursă", "Bolid", "Tur", "Viteză", "Pistă"]
+  },
+  {
+    "id": "ro-304",
+    "word": "Șofer",
+    "tabooWords": ["Volan", "Mașină", "Permis", "Drum", "Pasager"]
+  },
+  {
+    "id": "ro-305",
+    "word": "Motocicletă",
+    "tabooWords": ["Roți", "Motor", "Cască", "Ghidon", "Viteză"]
+  },
+  {
+    "id": "ro-306",
+    "word": "Scuter",
+    "tabooWords": ["Roți", "Ghidon", "Oraș", "Motor", "Cască"]
+  },
+  {
+    "id": "ro-307",
+    "word": "Barcă",
+    "tabooWords": ["Apă", "Vâsle", "Lac", "Mal", "Înot"]
+  },
+  {
+    "id": "ro-308",
+    "word": "Vapor",
+    "tabooWords": ["Port", "Apă", "Căpitan", "Ocean", "Punte"]
+  },
+  {
+    "id": "ro-309",
+    "word": "Port",
+    "tabooWords": ["Vapor", "Chei", "Marea", "Nave", "Marinari"]
+  },
+  {
+    "id": "ro-310",
+    "word": "Far",
+    "tabooWords": ["Lumină", "Coastă", "Turn", "Nave", "Noapte"]
+  },
+  {
+    "id": "ro-311",
+    "word": "Insulă",
+    "tabooWords": ["Apă", "Coastă", "Ocean", "Palmieri", "Țărm"]
+  },
+  {
+    "id": "ro-312",
+    "word": "Peninsulă",
+    "tabooWords": ["Țărm", "Apă", "Trei părți", "Golf", "UsCat"]
+  },
+  {
+    "id": "ro-313",
+    "word": "Golf",
+    "tabooWords": ["Apă", "Coastă", "Intrare", "Marea", "Port"]
+  },
+  {
+    "id": "ro-314",
+    "word": "Strâmtoare",
+    "tabooWords": ["Apă", "Două", "UsCat", "Legătură", "Îngust"]
+  },
+  {
+    "id": "ro-315",
+    "word": "Canal",
+    "tabooWords": ["Apă", "Legătură", "Nave", "Săpat", "Îngust"]
+  },
+  {
+    "id": "ro-316",
+    "word": "Pod",
+    "tabooWords": ["Râu", "Traversare", "Picioare", "Drum", "Arc"]
+  },
+  {
+    "id": "ro-317",
+    "word": "Tunel",
+    "tabooWords": ["Subteran", "Munte", "Intrare", "Drum", "Întuneric"]
+  },
+  {
+    "id": "ro-318",
+    "word": "Autostradă",
+    "tabooWords": ["Drum", "Viteză", "Benzină", "Mașină", "Bandă"]
+  },
+  {
+    "id": "ro-319",
+    "word": "Drum",
+    "tabooWords": ["Asfalt", "Mașină", "Călătorie", "Hartă", "Kilometru"]
+  },
+  {
+    "id": "ro-320",
+    "word": "Hartă",
+    "tabooWords": ["Țară", "Oraș", "Nord", "Busolă", "Hârtie"]
+  },
+  {
+    "id": "ro-321",
+    "word": "Glob",
+    "tabooWords": ["Pământ", "Hartă", "Continent", "Sferă", "Rotire"]
+  },
+  {
+    "id": "ro-322",
+    "word": "Atlas",
+    "tabooWords": ["Hărți", "Carte", "Țări", "Geografie", "Pagini"]
+  },
+  {
+    "id": "ro-323",
+    "word": "Compas",
+    "tabooWords": ["Ac", "Nord", "Orientare", "Cerc", "Busolă"]
+  },
+  {
+    "id": "ro-324",
+    "word": "Orient",
+    "tabooWords": ["Est", "Vest", "Nord", "Sud", "Direcție"]
+  },
+  {
+    "id": "ro-325",
+    "word": "Meridian",
+    "tabooWords": ["Longitudine", "Greenwich", "Linie", "Pol", "Glob"]
+  },
+  {
+    "id": "ro-326",
+    "word": "Paralelă",
+    "tabooWords": ["Latitudine", "Ecuator", "Linie", "Glob", "Nord"]
+  },
+  {
+    "id": "ro-327",
+    "word": "Latitudine",
+    "tabooWords": ["Ecuator", "Nord", "Sud", "Paralelă", "Grade"]
+  },
+  {
+    "id": "ro-328",
+    "word": "Longitudine",
+    "tabooWords": ["Meridian", "Est", "Vest", "Grade", "Greenwich"]
+  },
+  {
+    "id": "ro-329",
+    "word": "Capitală",
+    "tabooWords": ["Oraș", "Guvern", "Țară", "București", "Paris"]
+  },
+  {
+    "id": "ro-330",
+    "word": "Stat",
+    "tabooWords": ["Țară", "Graniță", "Guvern", "Populație", "Teritoriu"]
+  },
+  {
+    "id": "ro-331",
+    "word": "Republică",
+    "tabooWords": ["Președinte", "Constituție", "Stat", "Vot", "Democrație"]
+  },
+  {
+    "id": "ro-332",
+    "word": "Monarhie",
+    "tabooWords": ["Rege", "Regină", "Coroană", "Tron", "Dinastie"]
+  },
+  {
+    "id": "ro-333",
+    "word": "Democrație",
+    "tabooWords": ["Vot", "Popor", "Libertate", "Alegeri", "Parlament"]
+  },
+  {
+    "id": "ro-334",
+    "word": "Dictatură",
+    "tabooWords": ["Dictator", "Forță", "Libertate", "Regim", "Cenzură"]
+  },
+  {
+    "id": "ro-335",
+    "word": "Imperiu",
+    "tabooWords": ["Împărat", "Cucerire", "Teritoriu", "Roma", "Colonii"]
+  },
+  {
+    "id": "ro-336",
+    "word": "Colonie",
+    "tabooWords": ["Metropolă", "Imperiu", "Teritoriu", "Stăpânire", "Independență"]
+  },
+  {
+    "id": "ro-337",
+    "word": "Revoluție",
+    "tabooWords": ["Schimbare", "Popor", "Regim", "Libertate", "Luptă"]
+  },
+  {
+    "id": "ro-338",
+    "word": "Război",
+    "tabooWords": ["Armată", "Luptă", "Pace", "Soldat", "Armă"]
+  },
+  {
+    "id": "ro-339",
+    "word": "Pace",
+    "tabooWords": ["Război", "Armistițiu", "Liniște", "Tratat", "Porumbel"]
+  },
+  {
+    "id": "ro-340",
+    "word": "Tratat",
+    "tabooWords": ["Semnătură", "Pace", "Țări", "Acord", "Document"]
+  },
+  {
+    "id": "ro-341",
+    "word": "Alianță",
+    "tabooWords": ["Țări", "Acord", "Ajutor", "NATO", "Parteneriat"]
+  },
+  {
+    "id": "ro-342",
+    "word": "NATO",
+    "tabooWords": ["Alianță", "Militar", "Țări", "Apărare", "Atlantic"]
+  },
+  {
+    "id": "ro-343",
+    "word": "Uniunea Europeană",
+    "tabooWords": ["Bruxelles", "Țări", "Euro", "Parlament", "Tratat"]
+  },
+  {
+    "id": "ro-344",
+    "word": "ONU",
+    "tabooWords": ["Națiuni", "Pace", "New York", "Consiliu", "State"]
+  },
+  {
+    "id": "ro-345",
+    "word": "Drapel",
+    "tabooWords": ["Tricolor", "Țară", "Catarg", "Simbol", "Pânză"]
+  },
+  {
+    "id": "ro-346",
+    "word": "Monedă",
+    "tabooWords": ["Bani", "Metal", "Valoare", "Leu", "Euro"]
+  },
+  {
+    "id": "ro-347",
+    "word": "Leu",
+    "tabooWords": ["Monedă", "România", "Bani", "Bancnotă", "Valută"]
+  },
+  {
+    "id": "ro-348",
+    "word": "Euro",
+    "tabooWords": ["Monedă", "Europa", "Bancnotă", "Uniunea Europeană", "Bani"]
+  },
+  {
+    "id": "ro-349",
+    "word": "Dolar",
+    "tabooWords": ["SUA", "Monedă", "Bancnotă", "Verde", "Bani"]
+  },
+  {
+    "id": "ro-350",
+    "word": "Bancă",
+    "tabooWords": ["Bani", "Cont", "Credit", "Casier", "Sucursală"]
+  },
+  {
+    "id": "ro-351",
+    "word": "Credit",
+    "tabooWords": ["Bancă", "Dobândă", "Bani", "Împrumut", "Rată"]
+  },
+  {
+    "id": "ro-352",
+    "word": "Buget",
+    "tabooWords": ["Bani", "Cheltuieli", "Venituri", "Plan", "Economii"]
+  },
+  {
+    "id": "ro-353",
+    "word": "Taxă",
+    "tabooWords": ["Bani", "Stat", "Plată", "Impozit", "Chitanță"]
+  },
+  {
+    "id": "ro-354",
+    "word": "Economie",
+    "tabooWords": ["Bani", "Piață", "Producție", "Consum", "Creștere"]
+  },
+  {
+    "id": "ro-355",
+    "word": "Piață",
+    "tabooWords": ["Vânzare", "Cumpărare", "Preț", "Comerț", "Tarabe"]
+  },
+  {
+    "id": "ro-356",
+    "word": "Comerț",
+    "tabooWords": ["Vânzare", "Cumpărare", "Magazin", "Marfă", "Bani"]
+  },
+  {
+    "id": "ro-357",
+    "word": "Export",
+    "tabooWords": ["Vânzare", "Țară", "Marfă", "Graniță", "Comerț"]
+  },
+  {
+    "id": "ro-358",
+    "word": "Import",
+    "tabooWords": ["Cumpărare", "Țară", "Marfă", "Graniță", "Comerț"]
+  },
+  {
+    "id": "ro-359",
+    "word": "Fabrică",
+    "tabooWords": ["Hale", "Muncitori", "Mașini", "Producție", "Coș"]
+  },
+  {
+    "id": "ro-360",
+    "word": "Industrie",
+    "tabooWords": ["Fabrică", "Producție", "Mașini", "Muncitori", "Fabricație"]
+  },
+  {
+    "id": "ro-361",
+    "word": "Agricultură",
+    "tabooWords": ["Câmp", "Recoltă", "Țăran", "Tractor", "Semănat"]
+  },
+  {
+    "id": "ro-362",
+    "word": "Fermă",
+    "tabooWords": ["Animale", "Grajd", "Câmp", "Țăran", "Lactate"]
+  },
+  {
+    "id": "ro-363",
+    "word": "Țăran",
+    "tabooWords": ["Câmp", "Sapă", "Recoltă", "Sat", "Agricultură"]
+  },
+  {
+    "id": "ro-364",
+    "word": "Cioban",
+    "tabooWords": ["Oaie", "Stână", "Câine", "Fluier", "Lână"]
+  },
+  {
+    "id": "ro-365",
+    "word": "Pescărie",
+    "tabooWords": ["Pește", "Năvod", "Lac", "Pescari", "Apă"]
+  },
+  {
+    "id": "ro-366",
+    "word": "Moară",
+    "tabooWords": ["Grâu", "Făină", "Roată", "Vânt", "Apă"]
+  },
+  {
+    "id": "ro-367",
+    "word": "Făină",
+    "tabooWords": ["Grâu", "Alb", "Sac", "Pâine", "Moară"]
+  },
+  {
+    "id": "ro-368",
+    "word": "Brutărie",
+    "tabooWords": ["Pâine", "Cuptor", "Aluat", "Făină", "Franzelă"]
+  },
+  {
+    "id": "ro-369",
+    "word": "Cofetărie",
+    "tabooWords": ["Tort", "Prăjituri", "Dulce", "Vitrină", "Ciocolată"]
+  },
+  {
+    "id": "ro-370",
+    "word": "Ciocolată",
+    "tabooWords": ["Dulce", "Cacao", "Tablă", "Bomboană", "Lapte"]
+  },
+  {
+    "id": "ro-371",
+    "word": "Bomboană",
+    "tabooWords": ["Dulce", "Zahăr", "Hârtie", "Ciocolată", "Suc"]
+  },
+  {
+    "id": "ro-372",
+    "word": "Înghețată",
+    "tabooWords": ["Rece", "Cone", "Dulce", "Vanilie", "Frig"]
+  },
+  {
+    "id": "ro-373",
+    "word": "Prăjitură",
+    "tabooWords": ["Cuptor", "Dulce", "Tort", "Felie", "Cofetărie"]
+  },
+  {
+    "id": "ro-374",
+    "word": "Tort",
+    "tabooWords": ["Lumânări", "Aniversare", "Dulce", "Felie", "Cofetărie"]
+  },
+  {
+    "id": "ro-375",
+    "word": "Biscuit",
+    "tabooWords": ["Copt", "Dulce", "Ceai", "Pachet", "Firimitură"]
+  },
+  {
+    "id": "ro-376",
+    "word": "Miere",
+    "tabooWords": ["Albine", "Dulce", "Borcan", "Fagure", "Zahăr"]
+  },
+  {
+    "id": "ro-377",
+    "word": "Dulceață",
+    "tabooWords": ["Borcan", "Fruct", "Zahăr", "Fierbere", "Miere"]
+  },
+  {
+    "id": "ro-378",
+    "word": "Gem",
+    "tabooWords": ["Borcan", "Fruct", "Dulce", "Pâine", "Zahăr"]
+  },
+  {
+    "id": "ro-379",
+    "word": "Ou",
+    "tabooWords": ["Găină", "Coajă", "Gălbenuș", "Alb", "Omletă"]
+  },
+  {
+    "id": "ro-380",
+    "word": "Brânză",
+    "tabooWords": ["Lapte", "Cașcaval", "Mămăligă", "Sărat", "Fermă"]
+  },
+  {
+    "id": "ro-381",
+    "word": "Cașcaval",
+    "tabooWords": ["Brânză", "Găuri", "Felie", "Lapte", "Sandviș"]
+  },
+  {
+    "id": "ro-382",
+    "word": "Unt",
+    "tabooWords": ["Lapte", "Grăsime", "Pâine", "Frigider", "Tartină"]
+  },
+  {
+    "id": "ro-383",
+    "word": "Smântână",
+    "tabooWords": ["Lapte", "Ciorbă", "Alb", "Grăsime", "Frigider"]
+  },
+  {
+    "id": "ro-384",
+    "word": "Iaurt",
+    "tabooWords": ["Lapte", "Probiotic", "Căpșuni", "Frigider", "Dulce"]
+  },
+  {
+    "id": "ro-385",
+    "word": "Bucătar",
+    "tabooWords": ["Șorț", "Rețetă", "Bucătărie", "Tigaie", "Mâncare"]
+  },
+  {
+    "id": "ro-386",
+    "word": "Restaurant",
+    "tabooWords": ["Meniu", "Ospătar", "Mese", "Mâncare", "Notă"]
+  },
+  {
+    "id": "ro-387",
+    "word": "Meniu",
+    "tabooWords": ["Listă", "Preț", "Feluri", "Restaurant", "Comandă"]
+  },
+  {
+    "id": "ro-388",
+    "word": "Ospătar",
+    "tabooWords": ["Comandă", "Tavă", "Restaurant", "Notă", "Meniu"]
+  },
+  {
+    "id": "ro-389",
+    "word": "Farfurie",
+    "tabooWords": ["Mâncare", "Masă", "Porțelan", "Fel", "Vas"]
+  },
+  {
+    "id": "ro-390",
+    "word": "Furculiță",
+    "tabooWords": ["Mâncare", "Dinți", "Masă", "Lingură", "Cuțit"]
+  },
+  {
+    "id": "ro-391",
+    "word": "Cuțit",
+    "tabooWords": ["Tăiere", "Lamă", "Mâncare", "Furculiță", "Ascuțit"]
+  },
+  {
+    "id": "ro-392",
+    "word": "Lingură",
+    "tabooWords": ["Supă", "Mâncare", "Masă", "Furculiță", "Bol"]
+  },
+  {
+    "id": "ro-393",
+    "word": "Pahar",
+    "tabooWords": ["Apă", "Băutură", "Sticlă", "Cioc", "Masă"]
+  },
+  {
+    "id": "ro-394",
+    "word": "Cană",
+    "tabooWords": ["Apă", "Mâner", "Băutură", "Ceai", "Masă"]
+  },
+  {
+    "id": "ro-395",
+    "word": "Bol",
+    "tabooWords": ["Supă", "Cereal", "Adânc", "Lingură", "Vas"]
+  },
+  {
+    "id": "ro-396",
+    "word": "Tigaie",
+    "tabooWords": ["Prăji", "Mâncare", "Mâner", "Bucătărie", "Friptură"]
+  },
+  {
+    "id": "ro-397",
+    "word": "Oală",
+    "tabooWords": ["Fierbere", "Supă", "Capac", "Bucătărie", "Vas"]
+  },
+  {
+    "id": "ro-398",
+    "word": "Cuptor",
+    "tabooWords": ["Copt", "Friptură", "Tort", "Căldură", "Bucătărie"]
+  },
+  {
+    "id": "ro-399",
+    "word": "Frigider",
+    "tabooWords": ["Rece", "Lapte", "Ușă", "Bucătărie", "Congelator"]
+  },
+  {
+    "id": "ro-400",
+    "word": "Congelator",
+    "tabooWords": ["Gheață", "Rece", "Frigider", "Carne", "Înghețată"]
+  },
+  {
+    "id": "ro-401",
+    "word": "Aspirator",
+    "tabooWords": ["Praf", "Curățenie", "Furtun", "Zgomot", "Covor"]
+  },
+  {
+    "id": "ro-402",
+    "word": "Mașină de spălat",
+    "tabooWords": ["Rufe", "Apă", "Săpun", "Tambur", "Curățenie"]
+  },
+  {
+    "id": "ro-403",
+    "word": "Fier de călcat",
+    "tabooWords": ["Rufe", "Abur", "Căldură", "Neted", "Priza"]
+  },
+  {
+    "id": "ro-404",
+    "word": "Perie",
+    "tabooWords": ["Păr", "Dinți", "Fire", "Curățenie", "Mâner"]
+  },
+  {
+    "id": "ro-405",
+    "word": "Pieptene",
+    "tabooWords": ["Păr", "Dinți", "Coafură", "Perie", "Buzunar"]
+  },
+  {
+    "id": "ro-406",
+    "word": "Săpun",
+    "tabooWords": ["Spumă", "Apă", "Mâini", "Baie", "Curățenie"]
+  },
+  {
+    "id": "ro-407",
+    "word": "Șampon",
+    "tabooWords": ["Păr", "Spumă", "Baie", "Flacon", "Spălare"]
+  },
+  {
+    "id": "ro-408",
+    "word": "Prosop",
+    "tabooWords": ["Uscare", "Baie", "Apă", "Bumbac", "Perete"]
+  },
+  {
+    "id": "ro-409",
+    "word": "Baie",
+    "tabooWords": ["Cadă", "Duș", "Oglindă", "Faianță", "Săpun"]
+  },
+  {
+    "id": "ro-410",
+    "word": "Duș",
+    "tabooWords": ["Apă", "Cap", "Baie", "Săpun", "Jet"]
+  },
+  {
+    "id": "ro-411",
+    "word": "Chiuvetă",
+    "tabooWords": ["Apă", "Robinet", "Baie", "Săpun", "Scurgere"]
+  },
+  {
+    "id": "ro-412",
+    "word": "Toaletă",
+    "tabooWords": ["Baie", "Apă", "Hârtie", "Vas", "Igienă"]
+  },
+  {
+    "id": "ro-413",
+    "word": "Periuță",
+    "tabooWords": ["Dinți", "Pastă", "Baie", "Periere", "Mâner"]
+  },
+  {
+    "id": "ro-414",
+    "word": "Pastă de dinți",
+    "tabooWords": ["Periuță", "Mentă", "Tub", "Spumă", "Baie"]
+  },
+  {
+    "id": "ro-415",
+    "word": "Ochelari",
+    "tabooWords": ["Lentile", "Ramă", "Vedere", "Ochi", "Nas"]
+  },
+  {
+    "id": "ro-416",
+    "word": "Lentile",
+    "tabooWords": ["Ochi", "Vedere", "Ochelari", "Transparent", "Curbă"]
+  },
+  {
+    "id": "ro-417",
+    "word": "Binoclu",
+    "tabooWords": ["Vedere", "Departe", "Ochi", "Lentile", "Munte"]
+  },
+  {
+    "id": "ro-418",
+    "word": "Lupă",
+    "tabooWords": ["Mărire", "Sticlă", "Detaliu", "Mână", "Lentilă"]
+  },
+  {
+    "id": "ro-419",
+    "word": "Microscop",
+    "tabooWords": ["Celule", "Lentile", "Laborator", "Mărire", "Microb"]
+  },
+  {
+    "id": "ro-420",
+    "word": "Laborator",
+    "tabooWords": ["Experiment", "Eprubetă", "Chimie", "Halate", "Microscop"]
+  },
+  {
+    "id": "ro-421",
+    "word": "Chimie",
+    "tabooWords": ["Substanțe", "Reacție", "Laborator", "Atom", "Moleculă"]
+  },
+  {
+    "id": "ro-422",
+    "word": "Fizică",
+    "tabooWords": ["Forță", "Energie", "Lege", "Experiment", "Mișcare"]
+  },
+  {
+    "id": "ro-423",
+    "word": "Biologie",
+    "tabooWords": ["Celulă", "Organism", "Viață", "Plantă", "Animal"]
+  },
+  {
+    "id": "ro-424",
+    "word": "Matematică",
+    "tabooWords": ["Numere", "Calcule", "Ecuație", "Formulă", "Problemă"]
+  },
+  {
+    "id": "ro-425",
+    "word": "Geometrie",
+    "tabooWords": ["Forme", "Unghi", "Linie", "Triunghi", "Cerc"]
+  },
+  {
+    "id": "ro-426",
+    "word": "Algebră",
+    "tabooWords": ["Litere", "Ecuație", "Numere", "X", "Formulă"]
+  },
+  {
+    "id": "ro-427",
+    "word": "Ecuație",
+    "tabooWords": ["Egal", "Necunoscută", "Matematică", "Rezolvare", "X"]
+  },
+  {
+    "id": "ro-428",
+    "word": "Număr",
+    "tabooWords": ["Cifră", "Socoteală", "Matematică", "Unu", "Zece"]
+  },
+  {
+    "id": "ro-429",
+    "word": "Pi",
+    "tabooWords": ["3,14", "Cerc", "Matematică", "Grecesc", "Constantă"]
+  },
+  {
+    "id": "ro-430",
+    "word": "Triunghi",
+    "tabooWords": ["Trei", "Laturi", "Unghi", "Geometrie", "Formă"]
+  },
+  {
+    "id": "ro-431",
+    "word": "Cerc",
+    "tabooWords": ["Rotund", "Rază", "Geometrie", "Pi", "Formă"]
+  },
+  {
+    "id": "ro-432",
+    "word": "Pătrat",
+    "tabooWords": ["Patru", "Laturi", "Egal", "Geometrie", "Formă"]
+  },
+  {
+    "id": "ro-433",
+    "word": "Dreptunghi",
+    "tabooWords": ["Patru", "Laturi", "Unghi", "Geometrie", "Formă"]
+  },
+  {
+    "id": "ro-434",
+    "word": "Cilindru",
+    "tabooWords": ["Bază", "Cerc", "Volum", "Formă", "Tub"]
+  },
+  {
+    "id": "ro-435",
+    "word": "Cub",
+    "tabooWords": ["Șase", "Fețe", "Pătrat", "Volum", "Zar"]
+  },
+  {
+    "id": "ro-436",
+    "word": "Sferă",
+    "tabooWords": ["Rotund", "Glob", "Volum", "Cerc", "Minge"]
+  },
+  {
+    "id": "ro-437",
+    "word": "Piramidă",
+    "tabooWords": ["Egipt", "Vârf", "Bază", "Triunghi", "Faraon"]
+  },
+  {
+    "id": "ro-438",
+    "word": "Con",
+    "tabooWords": ["Vârf", "Bază", "Cerc", "Înghețată", "Formă"]
+  },
+  {
+    "id": "ro-439",
+    "word": "Linie",
+    "tabooWords": ["Dreaptă", "Punct", "Desen", "Geometrie", "Trasare"]
+  },
+  {
+    "id": "ro-440",
+    "word": "Punct",
+    "tabooWords": ["Linie", "Desen", "Geometrie", "Capăt", "Punctaj"]
+  },
+  {
+    "id": "ro-441",
+    "word": "Unghi",
+    "tabooWords": ["Grade", "Linii", "Vârf", "Geometrie", "Drept"]
+  },
+  {
+    "id": "ro-442",
+    "word": "Grad",
+    "tabooWords": ["Unghi", "Temperatură", "Termometru", "Unitate", "Măsură"]
+  },
+  {
+    "id": "ro-443",
+    "word": "Termometru",
+    "tabooWords": ["Temperatură", "Grad", "Mercur", "Febră", "Doctor"]
+  },
+  {
+    "id": "ro-444",
+    "word": "Barometru",
+    "tabooWords": ["Presiune", "Timp", "Aer", "Meteo", "Indicator"]
+  },
+  {
+    "id": "ro-445",
+    "word": "Altimetru",
+    "tabooWords": ["Altitudine", "Munte", "Aparat", "Măsură", "Vârf"]
+  },
+  {
+    "id": "ro-446",
+    "word": "Magnet",
+    "tabooWords": ["Fier", "Atracție", "Nord", "Sud", "Metal"]
+  },
+  {
+    "id": "ro-447",
+    "word": "Electricitate",
+    "tabooWords": ["Curent", "Bec", "Priza", "Fir", "Șoc"]
+  },
+  {
+    "id": "ro-448",
+    "word": "Rezistor",
+    "tabooWords": ["Circuit", "Curent", "Electronică", "Culori", "Ohm"]
+  },
+  {
+    "id": "ro-449",
+    "word": "Bec",
+    "tabooWords": ["Lumină", "Electricitate", "Filament", "Dulie", "Aprins"]
+  },
+  {
+    "id": "ro-450",
+    "word": "Siguranță",
+    "tabooWords": ["Electricitate", "Priza", "Protecție", "Fir", "Scurtcircuit"]
+  },
+  {
+    "id": "ro-451",
+    "word": "Priză",
+    "tabooWords": ["Curent", "Ștecher", "Perete", "Electricitate", "Găuri"]
+  },
+  {
+    "id": "ro-452",
+    "word": "Ștecher",
+    "tabooWords": ["Priză", "Cablu", "Curent", "Pin", "Electricitate"]
+  },
+  {
+    "id": "ro-453",
+    "word": "Cablu",
+    "tabooWords": ["Fir", "Electricitate", "Conectare", "Ștecher", "Rolă"]
+  },
+  {
+    "id": "ro-454",
+    "word": "Antenă",
+    "tabooWords": ["Semnal", "Televizor", "Radio", "Acoperiș", "Frecvență"]
+  },
+  {
+    "id": "ro-455",
+    "word": "Radio",
+    "tabooWords": ["Sunet", "Frecvență", "Antenă", "Post", "Muzică"]
+  },
+  {
+    "id": "ro-456",
+    "word": "Televizor",
+    "tabooWords": ["Ecran", "Telecomandă", "Canale", "Film", "Sunet"]
+  },
+  {
+    "id": "ro-457",
+    "word": "Telecomandă",
+    "tabooWords": ["Butoane", "Televizor", "Baterie", "Canale", "Volum"]
+  },
+  {
+    "id": "ro-458",
+    "word": "Difuzor",
+    "tabooWords": ["Sunet", "Boxă", "Muzică", "Volum", "Membrană"]
+  },
+  {
+    "id": "ro-459",
+    "word": "Căști",
+    "tabooWords": ["Urechi", "Sunet", "Muzică", "Cablu", "Volum"]
+  },
+  {
+    "id": "ro-460",
+    "word": "Microfon",
+    "tabooWords": ["Voce", "Sunet", "Cântăreț", "Scenă", "Înregistrare"]
+  },
+  {
+    "id": "ro-461",
+    "word": "Boxă",
+    "tabooWords": ["Sunet", "Difuzor", "Muzică", "Volum", "Perete"]
+  },
+  {
+    "id": "ro-462",
+    "word": "Ecran",
+    "tabooWords": ["Imagine", "Televizor", "Telefon", "Lumină", "Pixel"]
+  },
+  {
+    "id": "ro-463",
+    "word": "Tastatură",
+    "tabooWords": ["Taste", "Litere", "Calculator", "Scris", "Mouse"]
+  },
+  {
+    "id": "ro-464",
+    "word": "Mouse",
+    "tabooWords": ["Click", "Cursor", "Calculator", "Tastatură", "Covoraș"]
+  },
+  {
+    "id": "ro-465",
+    "word": "Imprimantă",
+    "tabooWords": ["Hârtie", "Cerneală", "Tipărire", "Document", "Calculator"]
+  },
+  {
+    "id": "ro-466",
+    "word": "Scanner",
+    "tabooWords": ["Document", "Copie", "Lumină", "Calculator", "Hârtie"]
+  },
+  {
+    "id": "ro-467",
+    "word": "USB",
+    "tabooWords": ["Memorie", "Port", "Calculator", "Fișier", "Stick"]
+  },
+  {
+    "id": "ro-468",
+    "word": "Fișier",
+    "tabooWords": ["Document", "Calculator", "Folder", "Salvare", "Nume"]
+  },
+  {
+    "id": "ro-469",
+    "word": "Folder",
+    "tabooWords": ["Fișiere", "Calculator", "Dosar", "Nume", "Organizare"]
+  },
+  {
+    "id": "ro-470",
+    "word": "Email",
+    "tabooWords": ["Mesaj", "Adresă", "Internet", "Trimite", "Inbox"]
+  },
+  {
+    "id": "ro-471",
+    "word": "Site",
+    "tabooWords": ["Internet", "Pagină", "Browser", "Link", "Domeniu"]
+  },
+  {
+    "id": "ro-472",
+    "word": "Blog",
+    "tabooWords": ["Articole", "Internet", "Autor", "Postare", "Site"]
+  },
+  {
+    "id": "ro-473",
+    "word": "Vlog",
+    "tabooWords": ["Video", "Internet", "Cameră", "Blog", "Abonați"]
+  },
+  {
+    "id": "ro-474",
+    "word": "YouTube",
+    "tabooWords": ["Video", "Buton", "Abonare", "Internet", "Canal"]
+  },
+  {
+    "id": "ro-475",
+    "word": "TikTok",
+    "tabooWords": ["Video", "Dans", "Aplicație", "Like", "Internet"]
+  },
+  {
+    "id": "ro-476",
+    "word": "Instagram",
+    "tabooWords": ["Poză", "Like", "Story", "Aplicație", "Filtru"]
+  },
+  {
+    "id": "ro-477",
+    "word": "Facebook",
+    "tabooWords": ["Prieteni", "Like", "Postare", "Aplicație", "Rețea"]
+  },
+  {
+    "id": "ro-478",
+    "word": "WhatsApp",
+    "tabooWords": ["Mesaj", "Telefon", "Aplicație", "Grup", "Internet"]
+  },
+  {
+    "id": "ro-479",
+    "word": "Emoji",
+    "tabooWords": ["Față", "Simbol", "Mesaj", "Zâmbet", "Telefon"]
+  },
+  {
+    "id": "ro-480",
+    "word": "Meme",
+    "tabooWords": ["Imagine", "Umor", "Internet", "Text", "Distribuire"]
+  },
+  {
+    "id": "ro-481",
+    "word": "GIF",
+    "tabooWords": ["Imagine", "Mișcare", "Internet", "Animare", "Mesaj"]
+  },
+  {
+    "id": "ro-482",
+    "word": "Hashtag",
+    "tabooWords": ["Diez", "Cuvânt", "Internet", "Postare", "Căutare"]
+  },
+  {
+    "id": "ro-483",
+    "word": "Like",
+    "tabooWords": ["Apreciere", "Inimă", "Postare", "Buton", "Internet"]
+  },
+  {
+    "id": "ro-484",
+    "word": "Abonat",
+    "tabooWords": ["Canal", "YouTube", "Like", "Public", "Urmărire"]
+  },
+  {
+    "id": "ro-485",
+    "word": "Streaming",
+    "tabooWords": ["Video", "Internet", "Film", "Platformă", "Live"]
+  },
+  {
+    "id": "ro-486",
+    "word": "Podcast",
+    "tabooWords": ["Audio", "Microfon", "Episod", "Voce", "Internet"]
+  },
+  {
+    "id": "ro-487",
+    "word": "Playlist",
+    "tabooWords": ["Muzică", "Listă", "Piese", "Ascultare", "Album"]
+  },
+  {
+    "id": "ro-488",
+    "word": "Album",
+    "tabooWords": ["Piese", "Muzică", "Copertă", "Artist", "Discuri"]
+  },
+  {
+    "id": "ro-489",
+    "word": "Single",
+    "tabooWords": ["Piesă", "Muzică", "Hit", "Album", "Lansare"]
+  },
+  {
+    "id": "ro-490",
+    "word": "Hit",
+    "tabooWords": ["Piesă", "Succes", "Muzică", "Top", "Popular"]
+  },
+  {
+    "id": "ro-491",
+    "word": "Turneu",
+    "tabooWords": ["Concert", "Orașe", "Cântăreț", "Scenă", "Bilete"]
+  },
+  {
+    "id": "ro-492",
+    "word": "Spectacol",
+    "tabooWords": ["Scenă", "Public", "Actori", "Bilete", "Aplauze"]
+  },
+  {
+    "id": "ro-493",
+    "word": "Premieră",
+    "tabooWords": ["Film", "Prima", "Spectacol", "Public", "Scenă"]
+  },
+  {
+    "id": "ro-494",
+    "word": "Bilet",
+    "tabooWords": ["Intrare", "Cinema", "Tren", "Plată", "Loc"]
+  },
+  {
+    "id": "ro-495",
+    "word": "Scenă",
+    "tabooWords": ["Actori", "Cortină", "Teatru", "Spectacol", "Public"]
+  },
+  {
+    "id": "ro-496",
+    "word": "Cortină",
+    "tabooWords": ["Scenă", "Teatru", "Deschidere", "Roșu", "Spectacol"]
+  },
+  {
+    "id": "ro-497",
+    "word": "Aplauze",
+    "tabooWords": ["Mâini", "Public", "Spectacol", "Scenă", "Actori"]
+  },
+  {
+    "id": "ro-498",
+    "word": "Cameraman",
+    "tabooWords": ["Cameră", "Film", "Scenă", "Regizor", "Imagine"]
+  },
+  {
+    "id": "ro-499",
+    "word": "Proiector",
+    "tabooWords": ["Film", "Lumină", "Ecran", "Cinema", "Imagine"]
+  },
+  {
+    "id": "ro-500",
+    "word": "Reflector",
+    "tabooWords": ["Lumină", "Scenă", "Teatru", "Spot", "Film"]
   }
 ]

@@ -10,8 +10,8 @@ const SAMPLE_DECK = [
 ];
 
 describe("cards.ro.json starter deck", () => {
-  it("contains 20 valid Romanian cards with unique IDs and 5 distinct taboo words", () => {
-    expect(starterCards).toHaveLength(20);
+  it("contains valid Romanian cards with unique IDs and 5 distinct taboo words", () => {
+    expect(starterCards.length).toBeGreaterThanOrEqual(20);
     const result = validateDeck(starterCards);
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
