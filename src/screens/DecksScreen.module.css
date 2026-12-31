@@ -1,0 +1,181 @@
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.backButton,
+.secondaryAction,
+.dangerAction,
+.primaryButton {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.backButton {
+  border: 1px solid var(--color-accent-secondary);
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+}
+
+.primaryButton {
+  border: none;
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+}
+
+.secondaryAction,
+.dangerAction {
+  border: 1px solid var(--color-accent-secondary);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.createForm {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+  font-weight: 600;
+}
+
+.deckList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.deckItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+}
+
+.deckOpenButton {
+  flex: 1 1 160px;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2);
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.deckName {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.deckCount {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.emptyState {
+  margin: 0;
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.cardGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.gridCard {
+  padding: var(--space-3);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardWord {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-accent-primary);
+  word-break: break-word;
+}
+
+.tabooList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.tabooItem {
+  word-break: break-word;
+}
