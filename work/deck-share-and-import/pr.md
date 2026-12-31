@@ -4,7 +4,7 @@ artifact: pr
 branch: deck-share-and-import
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/taboo-pwa/pull/15
 ---
 
 # feat(decks): add offline deck share and JSON import
