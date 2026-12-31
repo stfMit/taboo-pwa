@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CheckIcon, CloseIcon } from "./DeckIcons.jsx";
 import styles from "../screens/DecksScreen.module.css";
 
 const EMPTY_TABOO = ["", "", "", "", ""];
@@ -37,21 +38,30 @@ export default function CardEditorModal({ initialCard, title, onSave, onClose })
       aria-label={title}
     >
       <form className={styles.modalCard} onSubmit={handleSubmit} noValidate>
-        <h2 className={styles.modalTitle}>{title}</h2>
+        <div className={styles.modalHeader}>
+          <h2 className={styles.modalTitle}>{title}</h2>
+          <button
+            type="button"
+            className={styles.iconButton}
+            aria-label="Anulează"
+            title="Anulează"
+            onClick={onClose}
+          >
+            <CloseIcon />
+          </button>
+        </div>
 
-        <label className={styles.fieldLabel}>
-          Cuvânt țintă
-          <input
-            type="text"
-            className={styles.modalWordInput}
-            value={word}
-            aria-label="Cuvânt țintă"
-            onChange={(event) => {
-              setError(null);
-              setWord(event.target.value);
-            }}
-          />
-        </label>
+        <input
+          type="text"
+          className={styles.modalWordInput}
+          value={word}
+          placeholder="Cuvânt țintă"
+          aria-label="Cuvânt țintă"
+          onChange={(event) => {
+            setError(null);
+            setWord(event.target.value);
+          }}
+        />
 
         <div className={styles.tabooFields}>
           {tabooWords.map((taboo, index) => (
@@ -75,14 +85,11 @@ export default function CardEditorModal({ initialCard, title, onSave, onClose })
 
         <div className={styles.modalActions}>
           <button
-            type="button"
-            className={styles.backButton}
-            onClick={onClose}
+            type="submit"
+            className={`${styles.pillAction} ${styles.pillActionPrimary} ${styles.modalSaveButton}`}
           >
-            Anulează
-          </button>
-          <button type="submit" className={styles.primaryButton}>
-            Salvează
+            <CheckIcon />
+            <span>Salvează</span>
           </button>
         </div>
       </form>

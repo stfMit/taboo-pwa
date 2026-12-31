@@ -1,4 +1,10 @@
 import { useState } from "react";
+import {
+  BackIcon,
+  PlusIcon,
+  ResetIcon,
+  TrashIcon
+} from "../components/DeckIcons.jsx";
 import styles from "./DecksScreen.module.css";
 
 export default function DecksScreen({
@@ -26,8 +32,14 @@ export default function DecksScreen({
   return (
     <section className={styles.screen}>
       <header className={styles.header}>
-        <button type="button" className={styles.backButton} onClick={onBack}>
-          Înapoi
+        <button
+          type="button"
+          className={styles.iconButton}
+          aria-label="Înapoi"
+          title="Înapoi"
+          onClick={onBack}
+        >
+          <BackIcon />
         </button>
         <h1 className={styles.title}>Pachete</h1>
       </header>
@@ -37,15 +49,20 @@ export default function DecksScreen({
           type="text"
           className={styles.input}
           value={newName}
-          placeholder="Nume pachet nou..."
+          placeholder="Pachet nou..."
           aria-label="Nume pachet nou"
           onChange={(event) => {
             setError(null);
             setNewName(event.target.value);
           }}
         />
-        <button type="submit" className={styles.primaryButton}>
-          Adaugă
+        <button
+          type="submit"
+          className={`${styles.iconButton} ${styles.iconButtonPrimary}`}
+          aria-label="Adaugă"
+          title="Adaugă"
+        >
+          <PlusIcon />
         </button>
       </form>
 
@@ -64,24 +81,29 @@ export default function DecksScreen({
               onClick={() => onOpenDeck(deck.id)}
             >
               <span className={styles.deckName}>{deck.name}</span>
-              <span className={styles.deckCount}>{deck.cards.length} cărți</span>
+              <span className={styles.countPill}>
+                <span aria-hidden="true">🃏</span> {deck.cards.length}
+              </span>
             </button>
             {deck.isBase ? (
               <button
                 type="button"
-                className={styles.secondaryAction}
+                className={styles.iconButton}
+                aria-label="Resetează la implicit"
+                title="Resetează la implicit"
                 onClick={onResetBaseDeck}
               >
-                Resetează la implicit
+                <ResetIcon />
               </button>
             ) : (
               <button
                 type="button"
-                className={styles.dangerAction}
+                className={`${styles.iconButton} ${styles.iconButtonDanger}`}
                 aria-label={`Șterge ${deck.name}`}
+                title={`Șterge ${deck.name}`}
                 onClick={() => onDeleteDeck(deck.id)}
               >
-                Șterge
+                <TrashIcon />
               </button>
             )}
           </li>
