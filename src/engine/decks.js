@@ -224,3 +224,90 @@ export function moveCardsToDeck(
   );
   return removeCardsFromDeck(copied, sourceDeckId, cardIds);
 }
+
+export const DECK_EXPORT_FORMAT = "taboo-deck";
+export const DECK_EXPORT_VERSION = 1;
+
+function makeUniqueDeckName(baseName, existingDecks) {
+  const existing = new Set(existingDecks.map((deck) => normalizeRo(deck.name)));
+  if (!existing.has(normalizeRo(baseName))) {
+    return baseName;
+  }
+  let suffix = 2;
+  while (existing.has(normalizeRo(`${baseName} (${suffix})`))) {
+    suffix += 1;
+  }
+  return `${baseName} (${suffix})`;
+}
+
+export function serializeDeckForExport(deck) {
+  const payload = {
+    format: DECK_EXPORT_FORMAT,
+    schemaVersion: DECK_EXPORT_VERSION,
+    name: deck.name,
+    cards: deck.cards.map((card) => ({
+      word: card.word,
+      tabooWords: [...card.tabooWords]
+    }))
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function parseImportedDeck(
+  rawJson,
+  existingDecks,
+  idGenerator = defaultCardId
+) {
+  let parsed;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return { decks: existingDecks, deck: null, error: "Fișierul nu este un JSON valid." };
+  }
+
+  if (
+    parsed === null ||
+    typeof parsed !== "object" ||
+    Array.isArray(parsed) ||
+    typeof parsed.name !== "string" ||
+    parsed.name.trim().length === 0 ||
+    !Array.isArray(parsed.cards)
+  ) {
+    return {
+      decks: existingDecks,
+      deck: null,
+      error: "Structura pachetului este invalidă."
+    };
+  }
+
+  const importedCards = [];
+  for (let i = 0; i < parsed.cards.length; i += 1) {
+    const rawCard = parsed.cards[i];
+    const cardError = validateCardDraft(rawCard);
+    if (cardError) {
+      return {
+        decks: existingDecks,
+        deck: null,
+        error: `Cartea #${i + 1} este invalidă: ${cardError}`
+      };
+    }
+    importedCards.push({
+      id: idGenerator(),
+      word: rawCard.word.trim(),
+      tabooWords: rawCard.tabooWords.map((w) => w.trim())
+    });
+  }
+
+  const uniqueName = makeUniqueDeckName(parsed.name.trim(), existingDecks);
+  const nextDeck = {
+    id: `deck-${idGenerator()}`,
+    name: uniqueName,
+    isBase: false,
+    cards: importedCards
+  };
+  return {
+    decks: [...existingDecks, nextDeck],
+    deck: nextDeck,
+    error: null
+  };
+}
