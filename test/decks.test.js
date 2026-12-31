@@ -2,12 +2,18 @@ import { beforeEach, describe, it, expect } from "vitest";
 import {
   BASE_DECK_ID,
   BASE_DECK_NAME,
+  addCardToDeck,
   combineSelectedDeckCards,
+  copyCardsToDeck,
   createBaseDeck,
   createCustomDeck,
   deleteDeck,
   filterCardsByWord,
-  resetBaseDeck
+  moveCardsToDeck,
+  removeCardsFromDeck,
+  resetBaseDeck,
+  updateCardInDeck,
+  validateCardDraft
 } from "../src/engine/decks.js";
 import { createMatch } from "../src/engine/match.js";
 import {
@@ -97,5 +103,42 @@ describe("Deck library engine and storage (T1)", () => {
       combined
     );
     expect(match.config.selectedDeckIds).toEqual([BASE_DECK_ID, "deck-1"]);
+  });
+
+  it("validates, adds, updates, removes, copies, and moves cards across decks (R1)", () => {
+    expect(validateCardDraft({ word: "", tabooWords: ["1", "2", "3", "4", "5"] })).toMatch(/țintă/i);
+    expect(validateCardDraft({ word: "Ceas", tabooWords: ["ceas", "2", "3", "4", "5"] })).toMatch(/coincide/i);
+    expect(validateCardDraft({ word: "Ceas", tabooWords: ["A", "a", "3", "4", "5"] })).toMatch(/unice/i);
+
+    const decks = [
+      createBaseDeck(SAMPLE_CARDS),
+      { id: "deck-1", name: "Prieteni", isBase: false, cards: [] }
+    ];
+
+    const added = addCardToDeck(
+      decks,
+      "deck-1",
+      { word: "Cafea", tabooWords: ["Boabe", "Ceașcă", "Dimineață", "Zahăr", "Lapte"] },
+      () => "c-new"
+    );
+    expect(added.error).toBeNull();
+    expect(added.decks[1].cards[0].word).toBe("Cafea");
+
+    const updated = updateCardInDeck(added.decks, "deck-1", "c-new", {
+      word: "Espresso",
+      tabooWords: ["Boabe", "Ceașcă", "Dimineață", "Zahăr", "Lapte"]
+    });
+    expect(updated.decks[1].cards[0].word).toBe("Espresso");
+
+    const copied = copyCardsToDeck(updated.decks, BASE_DECK_ID, "deck-1", ["c-1"], () => "c-copy");
+    expect(copied[0].cards).toHaveLength(2);
+    expect(copied[1].cards.map((c) => c.word)).toContain("Ceas");
+
+    const moved = moveCardsToDeck(copied, BASE_DECK_ID, "deck-1", ["c-2"], () => "c-move");
+    expect(moved[0].cards.map((c) => c.id)).toEqual(["c-1"]);
+    expect(moved[1].cards.map((c) => c.word)).toContain("Școală");
+
+    const removed = removeCardsFromDeck(moved, "deck-1", ["c-new"]);
+    expect(removed[1].cards.map((c) => c.id)).not.toContain("c-new");
   });
 });
