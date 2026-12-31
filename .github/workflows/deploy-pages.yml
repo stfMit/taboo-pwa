@@ -32,7 +32,7 @@ jobs:
         run: npm ci
       - name: Build for GitHub Pages
         env:
-          VITE_BASE: /task-api/
+          VITE_BASE: /taboo-pwa/
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
