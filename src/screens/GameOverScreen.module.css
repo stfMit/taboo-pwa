@@ -1,0 +1,127 @@
+.gameOver {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.card {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.leaderboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-canvas);
+}
+
+.rank {
+  font-weight: 700;
+  color: var(--color-accent-primary);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.color_rosu {
+  background-color: var(--color-deck-rosu);
+}
+
+.color_albastru {
+  background-color: var(--color-deck-albastru);
+}
+
+.color_verde {
+  background-color: var(--color-deck-verde);
+}
+
+.color_galben {
+  background-color: var(--color-deck-galben);
+}
+
+.name {
+  flex: 1;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.primaryButton {
+  min-height: var(--touch-target-lg);
+  padding: var(--space-4) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.secondaryButton {
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
