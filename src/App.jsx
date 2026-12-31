@@ -15,6 +15,7 @@ import {
   cycleRoundEventOutcome,
   finishRound,
   getRoundDurationSeconds,
+  restartCurrentRound,
   setActiveDieRule,
   startRound
 } from "./engine/round.js";
@@ -95,6 +96,24 @@ export default function App() {
     setActiveMatch((current) => (current ? finishRound(current) : current));
   }
 
+  function handleRestartRound() {
+    if (!activeMatch) {
+      return;
+    }
+    const nextMatch = restartCurrentRound(activeMatch);
+    saveActiveMatch(nextMatch);
+    setActiveMatch(nextMatch);
+  }
+
+  function handleExitFromRound() {
+    if (activeMatch) {
+      const nextMatch = restartCurrentRound(activeMatch);
+      saveActiveMatch(nextMatch);
+      setActiveMatch(nextMatch);
+    }
+    setScreen("home");
+  }
+
   function handleCycleOutcome(eventId) {
     setActiveMatch((current) =>
       current ? cycleRoundEventOutcome(current, eventId) : current
@@ -145,6 +164,8 @@ export default function App() {
           activeDieRule={activeMatch.activeDieRule}
           onOutcome={handleOutcome}
           onTimeUp={handleTimeUp}
+          onRestartRound={handleRestartRound}
+          onExitToHome={handleExitFromRound}
         />
       );
     }
