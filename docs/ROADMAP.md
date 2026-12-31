@@ -13,6 +13,7 @@ Each item is one increment, developed as a task (see `AGENTS.md`). Status: plann
 | 7 | round-summary-and-scoreboard | Post-round card review with tap-to-correct outcomes before finalizing, live team scoreboard, match-end detection and winner screen, plus resumable active match persistence in `localStorage` | done | [#6](https://github.com/stfMit/task-api/pull/6) |
 | 8 | in-app-rules-and-full-deck | In-app Romanian Taboo rulebook screen (explaining rules, buzzer rules and all 5 die faces) and expanded curated Romanian Taboo card library across all 4 deck colors | skipped | |
 | 9 | pwa-offline-support | Web App Manifest, mobile app icons (192x192, 512x512), Service Worker offline precaching via `vite-plugin-pwa`, non-disruptive update handling and mobile/offline installability checklist | done | [#7](https://github.com/stfMit/task-api/pull/7) |
+| 10 | card-3d-and-swipe-animations | 3D playing-card deck styling on `ActiveRoundScreen` and directional swipe-away animations (**Tabu** left, **Pas** up, **Corect** right) with `prefers-reduced-motion` support | done | [#8](https://github.com/stfMit/task-api/pull/8) |
 
 ## Follow-ups
 
