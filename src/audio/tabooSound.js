@@ -6,7 +6,8 @@ export function playTabooSound(AudioCtor = globalThis.Audio) {
   }
   try {
     if (!cachedAudio || !(cachedAudio instanceof AudioCtor)) {
-      cachedAudio = new AudioCtor("/sounds/taboo-buzzer.wav");
+      const base = import.meta.env?.BASE_URL ?? "/";
+      cachedAudio = new AudioCtor(`${base}sounds/taboo-buzzer.wav`);
     }
     cachedAudio.currentTime = 0;
     const result = cachedAudio.play?.();
