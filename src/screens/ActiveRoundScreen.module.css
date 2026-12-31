@@ -1,0 +1,146 @@
+.round {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.topBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.teamBadge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.color_rosu {
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+}
+
+.color_albastru {
+  background-color: var(--color-deck-albastru);
+  color: var(--color-deck-albastru-text);
+}
+
+.color_verde {
+  background-color: var(--color-deck-verde);
+  color: var(--color-deck-verde-text);
+}
+
+.color_galben {
+  background-color: var(--color-deck-galben);
+  color: var(--color-deck-galben-text);
+}
+
+.timer {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerWarning {
+  color: var(--color-accent-primary);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-surface);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--color-accent-primary);
+  transition: width 150ms linear;
+}
+
+.progressWarning {
+  background-color: var(--color-deck-rosu);
+}
+
+.tabooCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 2px solid var(--color-accent-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-surface);
+  text-align: center;
+}
+
+.targetWord {
+  margin: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-accent-secondary);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.tabooList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tabooWord {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.actionButton {
+  min-height: var(--touch-target-lg);
+  padding: var(--space-3) var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.tabooButton {
+  background-color: var(--color-deck-rosu);
+  color: var(--color-deck-rosu-text);
+}
+
+.passButton {
+  background-color: var(--color-accent-secondary-strong);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-accent-secondary);
+}
+
+.correctButton {
+  background-color: var(--color-deck-verde);
+  color: var(--color-deck-verde-text);
+}
