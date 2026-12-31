@@ -19,6 +19,7 @@ Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules 
 | Round summary, scoreboard & resume | `RoundSummaryScreen` (tap-to-correct outcomes + live scoreboard), `GameOverScreen` (winner or **Egalitate!**), live scoreboard on `HandoffScreen`, and **"Continuă jocul"** on `HomeScreen` | `round-summary-and-scoreboard` |
 | Offline PWA & installability | `vite-plugin-pwa` manifest (`lang: "ro"`), local `192×192` & `512×512` PNG icons, Workbox offline precaching, and non-disruptive Home-only update banner (`src/pwa/registerPwa.js`) | `pwa-offline-support` |
 | 3D playing cards & swipe animations | 3D layered playing-card deck on `ActiveRoundScreen` with directional swipe-away animations (**Tabu** left, **Pas** up, **Corect** right) and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
+| Local deck library & match deck selection | **Pachete** menu (`DecksScreen`), searchable 2-column card grid (`DeckDetailScreen`), versioned `taboo.v1.decks` storage with **Pachet de bază** reset, and multi-deck selection in `SetupScreen` | `deck-library-and-selection` |
 
 ## Requirements
 
