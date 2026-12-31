@@ -8,12 +8,17 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
-| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"`) and temporary `SetupPlaceholder` (`TD-app-foundation-1`) |
+| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"` \| `"match"`), `activeMatch` state, and temporary `RoundEndPlaceholder` (`TD-core-round-gameplay-1`) |
 | `AppShell` | `src/components/AppShell.jsx` | Mobile-first `100dvh` layout shell with `env(safe-area-inset-*)` padding and centered `480px` semantic `<main>` |
 | `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, intro copy and **"Joc nou"** primary CTA |
+| `SetupScreen` | `src/screens/SetupScreen.jsx` | Romanian match setup screen (2–4 teams with unique colors, duration & end-condition presets, validation) |
+| `HandoffScreen` | `src/screens/HandoffScreen.jsx` | Card-hiding pass-the-phone handoff screen (`REACT-9`) announcing the active team and **"Începe runda"** |
+| `ActiveRoundScreen` | `src/screens/ActiveRoundScreen.jsx` | Timed Taboo round screen with drift-corrected `MM:SS` timer, warning bar, card display, and **Corect**/**Pas**/**Tabu** controls |
 | Design tokens & base styles | `src/styles/tokens.css`, `src/styles/global.css` | Custom palette (`#231F44`, `#DEAAA5`, `#7870AA`), WCAG AA pairs, 4 deck colors, scales, reset and focus ring |
 | Romanian starter deck & validator | `src/data/cards.ro.json`, `src/data/validateDeck.js` | 20 curated Romanian Taboo cards (`TD-card-deck-and-storage-1`) and pure `ro-RO` schema validator |
 | Deck engine | `src/engine/deck.js` | Pure Fisher-Yates `shuffleDeck` and non-repeating `drawNextCard` with safe recycle/reshuffle |
+| Match setup engine | `src/engine/match.js` | Pure `validateSetupConfig` and `createMatch` returning initial `MatchState` (`phase: "handoff"`) |
+| Round gameplay engine | `src/engine/round.js` | Pure `startRound`, `applyCardOutcome`, `finishRound`, `advanceToNextTeam`, `formatTimer`, and `summarizeRoundEvents` |
 | Storage adapter | `src/storage/storage.js` | Versioned `localStorage` persistence for `taboo.v1.settings` and `taboo.v1.activeMatch` with `try`/`catch` fallbacks |
 
 Planned layering once increments begin:
@@ -30,7 +35,7 @@ Planned layering once increments begin:
 | --- | --- | --- |
 | `Card` | `id`, `word`, `tabooWords` (5 distinct Romanian strings) | `src/data/cards.ro.json` (static JSON) |
 | `Settings` | `schemaVersion`, `soundEnabled`, `vibrationEnabled`, `defaultRoundSeconds` | `localStorage` (`taboo.v1.settings`) |
-| `ActiveMatch` | `schemaVersion`, `match` (resumable match snapshot object) | `localStorage` (`taboo.v1.activeMatch`) |
+| `ActiveMatch` | `schemaVersion`, `match` (`phase`, `teams`, `activeTeamIndex`, `roundNumber`, `config`, `deckOrder`, `usedCardIds`, `currentRound`, `matchElapsedMs`) | `localStorage` (`taboo.v1.activeMatch`) |
 
 Planned entities:
 - `Card`: `id`, `deckColor`, `word`, `tabooWords` (5 strings) — static JSON in `src/data/`.
@@ -56,3 +61,5 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D7 | Romanian player-facing UI and cards; English code, docs and commits | Matches the Romanian Taboo rulebook while staying aligned with the English workflow skills (`UI-3`) | before the first task |
 | D8 | In-memory React state screen switcher in `App` (no URL router) | Zero extra runtime dependencies and prevents accidental browser back/URL jumps during pass-and-play rounds | `app-foundation` |
 | D9 | Single unified Romanian card deck without `deckColor` | Digital pass-and-play on one phone does not need physical 4-color card splits; keeps schema and deck draw simpler | `card-deck-and-storage` |
+| D10 | Native React 19 controlled state (`useState`) for `SetupScreen` with 2–4 teams and preset chips | Zero extra runtime dependencies, fast mobile tap setup, and automatic color swapping keeps team colors unique | `game-setup` |
+| D11 | Drift-corrected `setInterval(200)` + `Date.now()` countdown with no pause mechanic | Zero timer drift, clean `useEffect` teardown (`REACT-4`), deterministic Vitest fake-timer testing, and fast uninterrupted Taboo rounds | `core-round-gameplay` |
