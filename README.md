@@ -17,6 +17,7 @@ Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules 
 | Pass-the-phone handoff & active round | `HandoffScreen` (card-hiding), `ActiveRoundScreen` (`MM:SS` timer, warning progress bar, Taboo card, **Corect** `+1` / **Pas** `0` / **Tabu** `-1`) + pure `src/engine/round.js` | `core-round-gameplay` |
 | Optional rule-changer die | **Aruncă zarul** on `HandoffScreen`, all 5 official faces (`src/engine/die.js`), active-rule banner, 2× timer, and per-team `+1` controls on **Ambele echipe** | `rule-changer-die` |
 | Round summary, scoreboard & resume | `RoundSummaryScreen` (tap-to-correct outcomes + live scoreboard), `GameOverScreen` (winner or **Egalitate!**), live scoreboard on `HandoffScreen`, and **"Continuă jocul"** on `HomeScreen` | `round-summary-and-scoreboard` |
+| Offline PWA & installability | `vite-plugin-pwa` manifest (`lang: "ro"`), local `192×192` & `512×512` PNG icons, Workbox offline precaching, and non-disruptive Home-only update banner (`src/pwa/registerPwa.js`) | `pwa-offline-support` |
 
 ## Requirements
 
@@ -39,6 +40,7 @@ npm run lint     # run ESLint (--max-warnings 0)
 
 1. Run `npm run build && npm run preview` and open the local URL in Chrome/Edge.
 2. Check both desktop and DevTools mobile portrait (`390x844`) viewports: verify `100dvh` layout, `480px` centered column, readable contrast, proper Romanian diacritics, **"Joc nou"** → `Pregătire joc` → `HandoffScreen` → `ActiveRoundScreen` → `RoundSummaryScreen` (tap-to-correct + live scoreboard) → `GameOverScreen`, and **"Continuă jocul"** on Home.
+3. Verify PWA offline installability: open DevTools → Application → Manifest & Service Workers, confirm `manifest.webmanifest` and `sw.js` are active, then switch DevTools Network → Offline and reload to play a full match offline.
 
 ## Development workflow
 

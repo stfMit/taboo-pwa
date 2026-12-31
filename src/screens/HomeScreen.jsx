@@ -3,7 +3,9 @@ import styles from "./HomeScreen.module.css";
 export default function HomeScreen({
   onStartNewGame,
   hasSavedMatch = false,
-  onResumeGame
+  onResumeGame,
+  updateAvailable = false,
+  onApplyUpdate
 }) {
   return (
     <section className={styles.home}>
@@ -31,6 +33,18 @@ export default function HomeScreen({
           >
             Continuă jocul
           </button>
+        ) : null}
+        {updateAvailable ? (
+          <div className={styles.updateBanner} role="status">
+            <span>Actualizare disponibilă</span>
+            <button
+              type="button"
+              className={styles.updateButton}
+              onClick={onApplyUpdate}
+            >
+              Reîncarcă
+            </button>
+          </div>
         ) : null}
       </div>
     </section>
