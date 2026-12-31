@@ -4,6 +4,49 @@ import { formatTimer } from "../engine/round.js";
 import styles from "./ActiveRoundScreen.module.css";
 
 const WARNING_THRESHOLD_MS = 10_000;
+const EXIT_DURATION_MS = 230;
+const OUTCOME_DIRECTION = Object.freeze({
+  taboo: "left",
+  pass: "up",
+  correct: "right"
+});
+
+function CardFace({ card, teamColor, isActive = true }) {
+  return (
+    <>
+      <div className={`${styles.cardHeader} ${styles[`color_${teamColor}`]}`}>
+        <span className={styles.cornerIndex} aria-hidden="true">
+          T
+        </span>
+        {isActive ? (
+          <h1 className={styles.targetWord}>{card.word}</h1>
+        ) : (
+          <p className={styles.targetWord}>{card.word}</p>
+        )}
+        <span className={styles.cornerIndex} aria-hidden="true">
+          T
+        </span>
+      </div>
+      <div className={styles.cardBody}>
+        <ul
+          className={styles.tabooList}
+          aria-label={isActive ? "Cuvinte tabu" : undefined}
+        >
+          {card.tabooWords.map((word) => (
+            <li key={word} className={styles.tabooWord}>
+              {word}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={styles.cardFooter} aria-hidden="true">
+        <span className={styles.cornerFooter}>T</span>
+        <span className={styles.cardBrand}>TABOO</span>
+        <span className={styles.cornerFooter}>T</span>
+      </div>
+    </>
+  );
+}
 
 export default function ActiveRoundScreen({
   team,
@@ -16,12 +59,23 @@ export default function ActiveRoundScreen({
 }) {
   const totalMs = durationSeconds * 1000;
   const [remainingMs, setRemainingMs] = useState(totalMs);
+  const [outgoing, setOutgoing] = useState(null);
   const finishedRef = useRef(false);
   const onTimeUpRef = useRef(onTimeUp);
+  const exitTimerRef = useRef(null);
+  const animKeyRef = useRef(0);
 
   useEffect(() => {
     onTimeUpRef.current = onTimeUp;
   }, [onTimeUp]);
+
+  useEffect(() => {
+    return () => {
+      if (exitTimerRef.current) {
+        clearTimeout(exitTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     finishedRef.current = false;
@@ -39,6 +93,23 @@ export default function ActiveRoundScreen({
 
     return () => clearInterval(id);
   }, [totalMs]);
+
+  function handleOutcome(outcome, scoringTeamId = null) {
+    if (exitTimerRef.current) {
+      clearTimeout(exitTimerRef.current);
+    }
+    animKeyRef.current += 1;
+    setOutgoing({
+      key: animKeyRef.current,
+      card,
+      direction: OUTCOME_DIRECTION[outcome] ?? "right"
+    });
+    exitTimerRef.current = setTimeout(() => {
+      setOutgoing(null);
+      exitTimerRef.current = null;
+    }, EXIT_DURATION_MS);
+    onOutcome(outcome, scoringTeamId);
+  }
 
   const progressPercent = totalMs > 0 ? Math.round((remainingMs / totalMs) * 100) : 0;
   const isWarning = remainingMs <= WARNING_THRESHOLD_MS;
@@ -79,16 +150,25 @@ export default function ActiveRoundScreen({
         ) : null}
       </header>
 
-      <article className={styles.tabooCard}>
-        <h1 className={styles.targetWord}>{card.word}</h1>
-        <ul className={styles.tabooList} aria-label="Cuvinte tabu">
-          {card.tabooWords.map((word) => (
-            <li key={word} className={styles.tabooWord}>
-              {word}
-            </li>
-          ))}
-        </ul>
-      </article>
+      <div className={styles.cardStage}>
+        <div className={styles.deckLayerBack} aria-hidden="true" />
+        <div className={styles.deckLayerMid} aria-hidden="true" />
+
+        <article key={card.id} className={styles.tabooCard}>
+          <CardFace card={card} teamColor={team.color} isActive />
+        </article>
+
+        {outgoing ? (
+          <div
+            key={outgoing.key}
+            className={`${styles.tabooCard} ${styles.outgoingCard} ${styles[`swipe_${outgoing.direction}`]}`}
+            data-swipe-direction={outgoing.direction}
+            aria-hidden="true"
+          >
+            <CardFace card={outgoing.card} teamColor={team.color} isActive={false} />
+          </div>
+        ) : null}
+      </div>
 
       {isBothTeams ? (
         <div className={styles.bothTeamsControls}>
@@ -98,7 +178,7 @@ export default function ActiveRoundScreen({
                 key={item.id}
                 type="button"
                 className={`${styles.actionButton} ${styles[`color_${item.color}`]}`}
-                onClick={() => onOutcome("correct", item.id)}
+                onClick={() => handleOutcome("correct", item.id)}
               >
                 {item.name} (+1)
               </button>
@@ -108,14 +188,14 @@ export default function ActiveRoundScreen({
             <button
               type="button"
               className={`${styles.actionButton} ${styles.tabooButton}`}
-              onClick={() => onOutcome("taboo")}
+              onClick={() => handleOutcome("taboo")}
             >
               Tabu (-1)
             </button>
             <button
               type="button"
               className={`${styles.actionButton} ${styles.passButton}`}
-              onClick={() => onOutcome("pass")}
+              onClick={() => handleOutcome("pass")}
             >
               Pas (0)
             </button>
@@ -126,21 +206,21 @@ export default function ActiveRoundScreen({
           <button
             type="button"
             className={`${styles.actionButton} ${styles.tabooButton}`}
-            onClick={() => onOutcome("taboo")}
+            onClick={() => handleOutcome("taboo")}
           >
             Tabu (-1)
           </button>
           <button
             type="button"
             className={`${styles.actionButton} ${styles.passButton}`}
-            onClick={() => onOutcome("pass")}
+            onClick={() => handleOutcome("pass")}
           >
             Pas (0)
           </button>
           <button
             type="button"
             className={`${styles.actionButton} ${styles.correctButton}`}
-            onClick={() => onOutcome("correct")}
+            onClick={() => handleOutcome("correct")}
           >
             Corect (+1)
           </button>
