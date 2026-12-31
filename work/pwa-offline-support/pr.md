@@ -4,7 +4,7 @@ artifact: pr
 branch: pwa-offline-support
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/7
 ---
 
 # feat(pwa-offline-support): Web App Manifest, mobile icons, Workbox offline precaching & non-disruptive updates
