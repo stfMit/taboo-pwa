@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AppShell from "./components/AppShell.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import SetupScreen from "./screens/SetupScreen.jsx";
@@ -18,6 +18,7 @@ import {
   setActiveDieRule,
   startRound
 } from "./engine/round.js";
+import { registerPwaUpdate } from "./pwa/registerPwa.js";
 import {
   clearActiveMatch,
   loadActiveMatch,
@@ -29,6 +30,24 @@ import {
 export default function App() {
   const [screen, setScreen] = useState("home");
   const [activeMatch, setActiveMatch] = useState(null);
+  const [updateAvailable, setUpdateAvailable] = useState(false);
+  const updateSwRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    registerPwaUpdate(() => {
+      if (active) {
+        setUpdateAvailable(true);
+      }
+    }).then((updateFn) => {
+      if (active) {
+        updateSwRef.current = updateFn;
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const savedMatch = screen === "home" ? loadActiveMatch() : null;
   const hasSavedMatch = Boolean(savedMatch && savedMatch.phase !== "gameover");
@@ -102,6 +121,8 @@ export default function App() {
           onStartNewGame={() => setScreen("setup")}
           hasSavedMatch={hasSavedMatch}
           onResumeGame={handleResumeGame}
+          updateAvailable={updateAvailable}
+          onApplyUpdate={() => updateSwRef.current?.(true)}
         />
       );
     }
