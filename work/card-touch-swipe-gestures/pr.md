@@ -4,7 +4,7 @@ artifact: pr
 branch: card-touch-swipe-gestures
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/taboo-pwa/pull/11
 ---
 
 # feat(ui): add direct touch/pointer swipe gestures on Taboo cards
