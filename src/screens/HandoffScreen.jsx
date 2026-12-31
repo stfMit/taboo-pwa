@@ -27,6 +27,15 @@ export default function HandoffScreen({
         <p className={styles.meta}>
           Durata rundei: {roundSeconds}s
         </p>
+        <ul className={styles.scoreboard} aria-label="Clasament">
+          {match.teams.map((team) => (
+            <li key={team.id} className={styles.scoreRow}>
+              <span className={`${styles.dot} ${styles[`color_${team.color}`]}`} />
+              <span className={styles.teamName}>{team.name}</span>
+              <strong className={styles.teamScore}>{team.score} pct</strong>
+            </li>
+          ))}
+        </ul>
         {match.config.useRuleDie ? (
           <div className={styles.dieBox}>
             <p className={styles.dieLabel}>Zar: {dieFace.label}</p>
