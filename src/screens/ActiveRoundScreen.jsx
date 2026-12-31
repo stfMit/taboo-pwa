@@ -56,11 +56,15 @@ export default function ActiveRoundScreen({
   durationSeconds,
   activeDieRule = "standard",
   onOutcome,
-  onTimeUp
+  onTimeUp,
+  onRestartRound,
+  onExitToHome
 }) {
   const totalMs = durationSeconds * 1000;
   const [remainingMs, setRemainingMs] = useState(totalMs);
+  const [isPaused, setIsPaused] = useState(false);
   const [outgoing, setOutgoing] = useState(null);
+  const remainingMsRef = useRef(totalMs);
   const finishedRef = useRef(false);
   const onTimeUpRef = useRef(onTimeUp);
   const exitTimerRef = useRef(null);
@@ -79,11 +83,14 @@ export default function ActiveRoundScreen({
   }, []);
 
   useEffect(() => {
-    finishedRef.current = false;
-    const endTime = Date.now() + totalMs;
+    if (isPaused || finishedRef.current) {
+      return undefined;
+    }
+    const endTime = Date.now() + remainingMsRef.current;
 
     const id = setInterval(() => {
       const nextRemaining = Math.max(0, endTime - Date.now());
+      remainingMsRef.current = nextRemaining;
       setRemainingMs(nextRemaining);
       if (nextRemaining <= 0 && !finishedRef.current) {
         finishedRef.current = true;
@@ -93,7 +100,7 @@ export default function ActiveRoundScreen({
     }, 200);
 
     return () => clearInterval(id);
-  }, [totalMs]);
+  }, [isPaused]);
 
   function handleOutcome(outcome, scoringTeamId = null) {
     if (outcome === "taboo") {
@@ -127,12 +134,22 @@ export default function ActiveRoundScreen({
           <span className={`${styles.teamBadge} ${styles[`color_${team.color}`]}`}>
             {team.name}
           </span>
-          <span
-            className={`${styles.timer} ${isWarning ? styles.timerWarning : ""}`}
-            aria-label="Timp rămas"
-          >
-            {formatTimer(remainingMs)}
-          </span>
+          <div className={styles.topRight}>
+            <span
+              className={`${styles.timer} ${isWarning ? styles.timerWarning : ""}`}
+              aria-label="Timp rămas"
+            >
+              {formatTimer(remainingMs)}
+            </span>
+            <button
+              type="button"
+              className={styles.pauseButton}
+              aria-label="Pauză"
+              onClick={() => setIsPaused(true)}
+            >
+              ⏸
+            </button>
+          </div>
         </div>
         <div
           className={styles.progressTrack}
@@ -154,81 +171,120 @@ export default function ActiveRoundScreen({
         ) : null}
       </header>
 
-      <div className={styles.cardStage}>
-        <div className={styles.deckLayerBack} aria-hidden="true" />
-        <div className={styles.deckLayerMid} aria-hidden="true" />
-
-        <article key={card.id} className={styles.tabooCard}>
-          <CardFace card={card} teamColor={team.color} isActive />
-        </article>
-
-        {outgoing ? (
-          <div
-            key={outgoing.key}
-            className={`${styles.tabooCard} ${styles.outgoingCard} ${styles[`swipe_${outgoing.direction}`]}`}
-            data-swipe-direction={outgoing.direction}
-            aria-hidden="true"
-          >
-            <CardFace card={outgoing.card} teamColor={team.color} isActive={false} />
-          </div>
-        ) : null}
-      </div>
-
-      {isBothTeams ? (
-        <div className={styles.bothTeamsControls}>
-          <div className={styles.teamButtons}>
-            {teams.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`${styles.actionButton} ${styles[`color_${item.color}`]}`}
-                onClick={() => handleOutcome("correct", item.id)}
-              >
-                {item.name} (+1)
-              </button>
-            ))}
-          </div>
-          <div className={styles.secondaryControls}>
+      {isPaused ? (
+        <div
+          className={styles.pauseMenu}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Joc în pauză"
+        >
+          <h2 className={styles.pauseTitle}>Pauză</h2>
+          <p className={styles.pauseHint}>
+            Cronometrul este oprit, iar cartonașul este ascuns.
+          </p>
+          <div className={styles.pauseActions}>
             <button
               type="button"
-              className={`${styles.actionButton} ${styles.tabooButton}`}
-              onClick={() => handleOutcome("taboo")}
+              className={styles.resumeButton}
+              onClick={() => setIsPaused(false)}
             >
-              Tabu (-1)
+              Continuă runda
             </button>
             <button
               type="button"
-              className={`${styles.actionButton} ${styles.passButton}`}
-              onClick={() => handleOutcome("pass")}
+              className={styles.restartButton}
+              onClick={onRestartRound}
             >
-              Pas (0)
+              Reia runda de la început
+            </button>
+            <button
+              type="button"
+              className={styles.exitButton}
+              onClick={onExitToHome}
+            >
+              Meniu principal
             </button>
           </div>
         </div>
       ) : (
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={`${styles.actionButton} ${styles.tabooButton}`}
-            onClick={() => handleOutcome("taboo")}
-          >
-            Tabu (-1)
-          </button>
-          <button
-            type="button"
-            className={`${styles.actionButton} ${styles.passButton}`}
-            onClick={() => handleOutcome("pass")}
-          >
-            Pas (0)
-          </button>
-          <button
-            type="button"
-            className={`${styles.actionButton} ${styles.correctButton}`}
-            onClick={() => handleOutcome("correct")}
-          >
-            Corect (+1)
-          </button>
-        </div>
+        <>
+          <div className={styles.cardStage}>
+            <div className={styles.deckLayerBack} aria-hidden="true" />
+            <div className={styles.deckLayerMid} aria-hidden="true" />
+
+            <article key={card.id} className={styles.tabooCard}>
+              <CardFace card={card} teamColor={team.color} isActive />
+            </article>
+
+            {outgoing ? (
+              <div
+                key={outgoing.key}
+                className={`${styles.tabooCard} ${styles.outgoingCard} ${styles[`swipe_${outgoing.direction}`]}`}
+                data-swipe-direction={outgoing.direction}
+                aria-hidden="true"
+              >
+                <CardFace card={outgoing.card} teamColor={team.color} isActive={false} />
+              </div>
+            ) : null}
+          </div>
+
+          {isBothTeams ? (
+            <div className={styles.bothTeamsControls}>
+              <div className={styles.teamButtons}>
+                {teams.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`${styles.actionButton} ${styles[`color_${item.color}`]}`}
+                    onClick={() => handleOutcome("correct", item.id)}
+                  >
+                    {item.name} (+1)
+                  </button>
+                ))}
+              </div>
+              <div className={styles.secondaryControls}>
+                <button
+                  type="button"
+                  className={`${styles.actionButton} ${styles.tabooButton}`}
+                  onClick={() => handleOutcome("taboo")}
+                >
+                  Tabu (-1)
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.actionButton} ${styles.passButton}`}
+                  onClick={() => handleOutcome("pass")}
+                >
+                  Pas (0)
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.controls}>
+              <button
+                type="button"
+                className={`${styles.actionButton} ${styles.tabooButton}`}
+                onClick={() => handleOutcome("taboo")}
+              >
+                Tabu (-1)
+              </button>
+              <button
+                type="button"
+                className={`${styles.actionButton} ${styles.passButton}`}
+                onClick={() => handleOutcome("pass")}
+              >
+                Pas (0)
+              </button>
+              <button
+                type="button"
+                className={`${styles.actionButton} ${styles.correctButton}`}
+                onClick={() => handleOutcome("correct")}
+              >
+                Corect (+1)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

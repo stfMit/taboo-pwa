@@ -229,6 +229,38 @@ export function getMatchWinners(teams = []) {
   };
 }
 
+export function restartCurrentRound(match) {
+  if (!match || match.phase !== "round") {
+    return match;
+  }
+
+  const activeTeam = match.teams[match.activeTeamIndex];
+  const events = match.currentRound?.events ?? [];
+  const deltasByTeam = new Map();
+
+  for (const event of events) {
+    const delta = OUTCOME_DELTAS[event.outcome] ?? 0;
+    if (delta === 0) {
+      continue;
+    }
+    const targetId =
+      event.outcome === "correct"
+        ? event.scoringTeamId ?? activeTeam.id
+        : activeTeam.id;
+    deltasByTeam.set(targetId, (deltasByTeam.get(targetId) ?? 0) + delta);
+  }
+
+  return {
+    ...match,
+    phase: "handoff",
+    teams: match.teams.map((team) => {
+      const revert = deltasByTeam.get(team.id) ?? 0;
+      return revert === 0 ? team : { ...team, score: team.score - revert };
+    }),
+    currentRound: null
+  };
+}
+
 export function advanceToNextTeam(match) {
   const nextIndex = (match.activeTeamIndex + 1) % match.teams.length;
   const nextRoundNumber = nextIndex === 0 ? match.roundNumber + 1 : match.roundNumber;
