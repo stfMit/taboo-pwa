@@ -17,6 +17,7 @@ import {
   createCustomDeck,
   deleteDeck,
   moveCardsToDeck,
+  parseImportedDeck,
   removeCardsFromDeck,
   resetBaseDeck,
   updateCardInDeck
@@ -95,6 +96,16 @@ export default function App() {
     const nextDecks = resetBaseDeck(decks, cards);
     setDecks(nextDecks);
     saveDecks(nextDecks);
+  }
+
+  function handleImportDeck(rawJson) {
+    const result = parseImportedDeck(rawJson, decks);
+    if (result.error) {
+      return { error: result.error, deck: null };
+    }
+    setDecks(result.decks);
+    saveDecks(result.decks);
+    return { error: null, deck: result.deck };
   }
 
   function handleAddCard(deckId, draft) {
@@ -249,6 +260,7 @@ export default function App() {
           onCreateDeck={handleCreateDeck}
           onDeleteDeck={handleDeleteDeck}
           onResetBaseDeck={handleResetBaseDeck}
+          onImportDeck={handleImportDeck}
         />
       );
     }

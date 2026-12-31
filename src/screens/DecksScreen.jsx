@@ -1,11 +1,26 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   BackIcon,
+  ImportIcon,
   PlusIcon,
   ResetIcon,
+  ShareIcon,
   TrashIcon
 } from "../components/DeckIcons.jsx";
+import { shareOrDownloadDeck } from "../storage/deckTransfer.js";
 import styles from "./DecksScreen.module.css";
+
+async function readFileText(file) {
+  if (typeof file.text === "function") {
+    return file.text();
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(new Error("read failed"));
+    reader.readAsText(file);
+  });
+}
 
 export default function DecksScreen({
   decks,
@@ -13,13 +28,17 @@ export default function DecksScreen({
   onOpenDeck,
   onCreateDeck,
   onDeleteDeck,
-  onResetBaseDeck
+  onResetBaseDeck,
+  onImportDeck
 }) {
   const [newName, setNewName] = useState("");
   const [error, setError] = useState(null);
+  const [status, setStatus] = useState(null);
+  const fileInputRef = useRef(null);
 
   function handleSubmit(event) {
     event.preventDefault();
+    setStatus(null);
     const nextError = onCreateDeck(newName);
     if (nextError) {
       setError(nextError);
@@ -27,6 +46,43 @@ export default function DecksScreen({
     }
     setNewName("");
     setError(null);
+  }
+
+  async function handleShare(deck) {
+    setError(null);
+    try {
+      const outcome = await shareOrDownloadDeck(deck);
+      if (outcome === "shared") {
+        setStatus(`Pachetul „${deck.name}“ a fost distribuit.`);
+      } else if (outcome === "downloaded") {
+        setStatus(`Pachetul „${deck.name}“ a fost descărcat.`);
+      }
+    } catch {
+      setError("Nu am putut distribui pachetul.");
+    }
+  }
+
+  async function handleFileChange(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !onImportDeck) {
+      return;
+    }
+    setError(null);
+    setStatus(null);
+    try {
+      const rawText = await readFileText(file);
+      const result = onImportDeck(rawText);
+      if (result?.error) {
+        setError(result.error);
+        return;
+      }
+      if (result?.deck) {
+        setStatus(`Pachetul „${result.deck.name}“ a fost importat.`);
+      }
+    } catch {
+      setError("Nu am putut citi fișierul selectat.");
+    }
   }
 
   return (
@@ -42,6 +98,28 @@ export default function DecksScreen({
           <BackIcon />
         </button>
         <h1 className={styles.title}>Pachete</h1>
+        {onImportDeck ? (
+          <>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              style={{ display: "none" }}
+              aria-label="Fișier pachet JSON"
+              onChange={handleFileChange}
+            />
+            <button
+              type="button"
+              className={styles.iconButton}
+              style={{ marginLeft: "auto" }}
+              aria-label="Importă pachet"
+              title="Importă pachet"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <ImportIcon />
+            </button>
+          </>
+        ) : null}
       </header>
 
       <form className={styles.createForm} onSubmit={handleSubmit} noValidate>
@@ -72,6 +150,12 @@ export default function DecksScreen({
         </p>
       ) : null}
 
+      {status ? (
+        <p className={styles.subtitle} role="status">
+          {status}
+        </p>
+      ) : null}
+
       <ul className={styles.deckList}>
         {decks.map((deck) => (
           <li key={deck.id} className={styles.deckItem}>
@@ -84,6 +168,15 @@ export default function DecksScreen({
               <span className={styles.countPill}>
                 <span aria-hidden="true">🃏</span> {deck.cards.length}
               </span>
+            </button>
+            <button
+              type="button"
+              className={styles.iconButton}
+              aria-label="Distribuie"
+              title={`Distribuie ${deck.name}`}
+              onClick={() => handleShare(deck)}
+            >
+              <ShareIcon />
             </button>
             {deck.isBase ? (
               <button

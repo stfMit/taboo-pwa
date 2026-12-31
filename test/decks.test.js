@@ -10,8 +10,10 @@ import {
   deleteDeck,
   filterCardsByWord,
   moveCardsToDeck,
+  parseImportedDeck,
   removeCardsFromDeck,
   resetBaseDeck,
+  serializeDeckForExport,
   updateCardInDeck,
   validateCardDraft
 } from "../src/engine/decks.js";
@@ -140,5 +142,28 @@ describe("Deck library engine and storage (T1)", () => {
 
     const removed = removeCardsFromDeck(moved, "deck-1", ["c-new"]);
     expect(removed[1].cards.map((c) => c.id)).not.toContain("c-new");
+  });
+
+  it("serializes and imports decks with ro-RO collision renaming and validation (R1)", () => {
+    const existing = [
+      createBaseDeck(SAMPLE_CARDS),
+      { id: "deck-1", name: "Prieteni", isBase: false, cards: SAMPLE_CARDS }
+    ];
+
+    const exported = serializeDeckForExport(existing[1]);
+    let seq = 0;
+    const imported = parseImportedDeck(exported, existing, () => `imp-${++seq}`);
+    expect(imported.error).toBeNull();
+    expect(imported.deck.name).toBe("Prieteni (2)");
+    expect(imported.deck.cards).toHaveLength(2);
+    expect(imported.decks).toHaveLength(3);
+
+    expect(parseImportedDeck("{bad", existing).error).toMatch(/JSON/i);
+    expect(
+      parseImportedDeck(
+        JSON.stringify({ name: "Test", cards: [{ word: "", tabooWords: ["1", "2", "3", "4", "5"] }] }),
+        existing
+      ).error
+    ).toMatch(/invalidă/i);
   });
 });
