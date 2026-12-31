@@ -38,6 +38,7 @@ export default function SetupScreen({
   );
   const [endType, setEndType] = useState("rounds");
   const [endValue, setEndValue] = useState(END_CONDITION_DEFAULTS.rounds);
+  const [useRuleDie, setUseRuleDie] = useState(true);
   const [error, setError] = useState(null);
 
   const activeMode = END_CONDITION_MODES.find((mode) => mode.type === endType);
@@ -111,6 +112,7 @@ export default function SetupScreen({
     const config = {
       teams,
       roundDurationSeconds,
+      useRuleDie,
       endCondition: { type: endType, value: endValue }
     };
     const result = validateSetupConfig(config);
@@ -233,6 +235,28 @@ export default function SetupScreen({
                 {value} {activeMode.unit}
               </button>
             ))}
+          </div>
+        </fieldset>
+
+        <fieldset className={styles.section}>
+          <legend className={styles.legend}>Zar reguli</legend>
+          <div className={styles.chipRow} role="group" aria-label="Zar reguli">
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={useRuleDie}
+              onClick={() => setUseRuleDie(true)}
+            >
+              Activat
+            </button>
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={!useRuleDie}
+              onClick={() => setUseRuleDie(false)}
+            >
+              Dezactivat
+            </button>
           </div>
         </fieldset>
 

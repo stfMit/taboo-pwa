@@ -36,6 +36,22 @@ export function summarizeRoundEvents(events = []) {
   };
 }
 
+export function setActiveDieRule(match, dieRuleId) {
+  if (match.phase !== "handoff") {
+    return match;
+  }
+  return {
+    ...match,
+    activeDieRule: dieRuleId
+  };
+}
+
+export function getRoundDurationSeconds(match) {
+  return match.activeDieRule === "double_time"
+    ? match.config.roundDurationSeconds * 2
+    : match.config.roundDurationSeconds;
+}
+
 export function startRound(match, cards, { rng = Math.random } = {}) {
   const draw = drawNextCard(cards, match.usedCardIds, { rng });
 
@@ -51,7 +67,12 @@ export function startRound(match, cards, { rng = Math.random } = {}) {
   };
 }
 
-export function applyCardOutcome(match, outcome, cards, { rng = Math.random } = {}) {
+export function applyCardOutcome(
+  match,
+  outcome,
+  cards,
+  { scoringTeamId = null, rng = Math.random } = {}
+) {
   if (match.phase !== "round" || !match.currentRound?.card) {
     return match;
   }
@@ -62,6 +83,8 @@ export function applyCardOutcome(match, outcome, cards, { rng = Math.random } = 
   }
 
   const activeTeam = match.teams[match.activeTeamIndex];
+  const targetTeamId =
+    outcome === "correct" && scoringTeamId ? scoringTeamId : activeTeam.id;
   const currentCard = match.currentRound.card;
   const draw = drawNextCard(cards, match.usedCardIds, {
     lastCardId: currentCard.id,
@@ -72,13 +95,14 @@ export function applyCardOutcome(match, outcome, cards, { rng = Math.random } = 
     id: `${match.roundNumber}-${match.activeTeamIndex}-${match.currentRound.events.length + 1}`,
     cardId: currentCard.id,
     word: currentCard.word,
-    outcome
+    outcome,
+    scoringTeamId: outcome === "correct" ? targetTeamId : null
   };
 
   return {
     ...match,
     teams: match.teams.map((team) =>
-      team.id === activeTeam.id ? { ...team, score: team.score + delta } : team
+      team.id === targetTeamId ? { ...team, score: team.score + delta } : team
     ),
     usedCardIds: draw.usedIds,
     currentRound: {
@@ -112,6 +136,7 @@ export function advanceToNextTeam(match) {
     phase: "handoff",
     activeTeamIndex: nextIndex,
     roundNumber: nextRoundNumber,
+    activeDieRule: "standard",
     currentRound: null
   };
 }
