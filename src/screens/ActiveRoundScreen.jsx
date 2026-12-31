@@ -6,6 +6,8 @@ import styles from "./ActiveRoundScreen.module.css";
 
 const WARNING_THRESHOLD_MS = 10_000;
 const EXIT_DURATION_MS = 230;
+const SWIPE_X_THRESHOLD = 80;
+const SWIPE_UP_THRESHOLD = 70;
 const OUTCOME_DIRECTION = Object.freeze({
   taboo: "left",
   pass: "up",
@@ -64,11 +66,13 @@ export default function ActiveRoundScreen({
   const [remainingMs, setRemainingMs] = useState(totalMs);
   const [isPaused, setIsPaused] = useState(false);
   const [outgoing, setOutgoing] = useState(null);
+  const [drag, setDrag] = useState({ dx: 0, dy: 0, active: false });
   const remainingMsRef = useRef(totalMs);
   const finishedRef = useRef(false);
   const onTimeUpRef = useRef(onTimeUp);
   const exitTimerRef = useRef(null);
   const animKeyRef = useRef(0);
+  const pointerStartRef = useRef(null);
 
   useEffect(() => {
     onTimeUpRef.current = onTimeUp;
@@ -120,6 +124,54 @@ export default function ActiveRoundScreen({
       exitTimerRef.current = null;
     }, EXIT_DURATION_MS);
     onOutcome(outcome, scoringTeamId);
+  }
+
+  function handlePointerDown(event) {
+    pointerStartRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    setDrag({ dx: 0, dy: 0, active: true });
+  }
+
+  function handlePointerMove(event) {
+    const start = pointerStartRef.current;
+    if (!start || event.pointerId !== start.id) {
+      return;
+    }
+    setDrag({
+      dx: event.clientX - start.x,
+      dy: event.clientY - start.y,
+      active: true
+    });
+  }
+
+  function handlePointerEnd(event) {
+    const start = pointerStartRef.current;
+    if (!start || event.pointerId !== start.id) {
+      return;
+    }
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    pointerStartRef.current = null;
+    setDrag({ dx: 0, dy: 0, active: false });
+
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      if (dx <= -SWIPE_X_THRESHOLD) {
+        handleOutcome("taboo");
+      } else if (dx >= SWIPE_X_THRESHOLD && !isBothTeams) {
+        handleOutcome("correct");
+      }
+    } else if (dy <= -SWIPE_UP_THRESHOLD) {
+      handleOutcome("pass");
+    }
+  }
+
+  function handlePointerCancel() {
+    pointerStartRef.current = null;
+    setDrag({ dx: 0, dy: 0, active: false });
   }
 
   const progressPercent = totalMs > 0 ? Math.round((remainingMs / totalMs) * 100) : 0;
@@ -212,7 +264,21 @@ export default function ActiveRoundScreen({
             <div className={styles.deckLayerBack} aria-hidden="true" />
             <div className={styles.deckLayerMid} aria-hidden="true" />
 
-            <article key={card.id} className={styles.tabooCard}>
+            <article
+              key={card.id}
+              className={`${styles.tabooCard} ${drag.active ? styles.dragging : ""}`}
+              style={
+                drag.active
+                  ? {
+                      transform: `translate3d(${drag.dx}px, ${drag.dy}px, 0) rotate(${drag.dx * 0.04}deg)`
+                    }
+                  : undefined
+              }
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerCancel}
+            >
               <CardFace card={card} teamColor={team.color} isActive />
             </article>
 
