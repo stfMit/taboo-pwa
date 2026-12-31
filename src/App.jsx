@@ -5,11 +5,14 @@ import SetupScreen from "./screens/SetupScreen.jsx";
 import HandoffScreen from "./screens/HandoffScreen.jsx";
 import ActiveRoundScreen from "./screens/ActiveRoundScreen.jsx";
 import cards from "./data/cards.ro.json";
+import { rollRuleDie } from "./engine/die.js";
 import { createMatch } from "./engine/match.js";
 import {
   advanceToNextTeam,
   applyCardOutcome,
   finishRound,
+  getRoundDurationSeconds,
+  setActiveDieRule,
   startRound,
   summarizeRoundEvents
 } from "./engine/round.js";
@@ -59,13 +62,21 @@ export default function App() {
     setScreen("match");
   }
 
+  function handleRollDie() {
+    setActiveMatch((current) =>
+      current ? setActiveDieRule(current, rollRuleDie().id) : current
+    );
+  }
+
   function handleStartRound() {
     setActiveMatch((current) => (current ? startRound(current, cards) : current));
   }
 
-  function handleOutcome(outcome) {
+  function handleOutcome(outcome, scoringTeamId = null) {
     setActiveMatch((current) =>
-      current ? applyCardOutcome(current, outcome, cards) : current
+      current
+        ? applyCardOutcome(current, outcome, cards, { scoringTeamId })
+        : current
     );
   }
 
@@ -99,8 +110,10 @@ export default function App() {
       return (
         <ActiveRoundScreen
           team={activeMatch.teams[activeMatch.activeTeamIndex]}
+          teams={activeMatch.teams}
           card={activeMatch.currentRound.card}
-          durationSeconds={activeMatch.config.roundDurationSeconds}
+          durationSeconds={getRoundDurationSeconds(activeMatch)}
+          activeDieRule={activeMatch.activeDieRule}
           onOutcome={handleOutcome}
           onTimeUp={handleTimeUp}
         />
@@ -117,6 +130,7 @@ export default function App() {
     return (
       <HandoffScreen
         match={activeMatch}
+        onRollDie={handleRollDie}
         onStartRound={handleStartRound}
         onBackHome={() => setScreen("home")}
       />

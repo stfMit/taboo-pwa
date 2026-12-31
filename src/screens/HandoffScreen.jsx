@@ -1,8 +1,17 @@
 import { TEAM_COLOR_LABELS } from "../engine/match.js";
+import { getDieFace } from "../engine/die.js";
+import { getRoundDurationSeconds } from "../engine/round.js";
 import styles from "./HandoffScreen.module.css";
 
-export default function HandoffScreen({ match, onStartRound, onBackHome }) {
+export default function HandoffScreen({
+  match,
+  onRollDie,
+  onStartRound,
+  onBackHome
+}) {
   const activeTeam = match.teams[match.activeTeamIndex];
+  const dieFace = getDieFace(match.activeDieRule);
+  const roundSeconds = getRoundDurationSeconds(match);
 
   return (
     <section className={styles.handoff}>
@@ -16,8 +25,21 @@ export default function HandoffScreen({ match, onStartRound, onBackHome }) {
           supraveghea cuvintele tabu.
         </p>
         <p className={styles.meta}>
-          Durata rundei: {match.config.roundDurationSeconds}s
+          Durata rundei: {roundSeconds}s
         </p>
+        {match.config.useRuleDie ? (
+          <div className={styles.dieBox}>
+            <p className={styles.dieLabel}>Zar: {dieFace.label}</p>
+            <p className={styles.dieDesc}>{dieFace.description}</p>
+            <button
+              type="button"
+              className={styles.dieButton}
+              onClick={onRollDie}
+            >
+              Aruncă zarul
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <div className={styles.actions}>

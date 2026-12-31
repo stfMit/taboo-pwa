@@ -74,6 +74,34 @@
   background-color: var(--color-deck-rosu);
 }
 
+.ruleBanner {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.bothTeamsControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.teamButtons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.secondaryControls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
 .tabooCard {
   flex: 1;
   display: flex;
