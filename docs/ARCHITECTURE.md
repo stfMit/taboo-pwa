@@ -8,12 +8,20 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
-| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"`) and temporary `SetupPlaceholder` (`TD-app-foundation-1`) |
+| `App` | `src/App.jsx` | Root component holding in-memory `screen` state (`"home"` \| `"setup"` \| `"match"`) and `activeMatch` state with `localStorage` persistence |
 | `AppShell` | `src/components/AppShell.jsx` | Mobile-first `100dvh` layout shell with `env(safe-area-inset-*)` padding and centered `480px` semantic `<main>` |
-| `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, intro copy and **"Joc nou"** primary CTA |
+| `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, **"Joc nou"** primary CTA, and **"Continuă jocul"** when a saved match exists |
+| `SetupScreen` | `src/screens/SetupScreen.jsx` | Romanian match setup screen (2–4 teams with unique colors, duration & end-condition presets, **Zar reguli** toggle, validation) |
+| `HandoffScreen` | `src/screens/HandoffScreen.jsx` | Card-hiding pass-the-phone handoff screen (`REACT-9`) with live scoreboard, optional **Aruncă zarul**, and **"Începe runda"** |
+| `ActiveRoundScreen` | `src/screens/ActiveRoundScreen.jsx` | Timed Taboo round screen with drift-corrected `MM:SS` timer, warning bar, active-rule banner, card display, and **Corect**/**Pas**/**Tabu** or per-team `+1` controls |
+| `RoundSummaryScreen` | `src/screens/RoundSummaryScreen.jsx` | Post-round review with tap-to-correct outcome pills, live scoreboard, and next-team / finish action |
+| `GameOverScreen` | `src/screens/GameOverScreen.jsx` | Final sorted leaderboard with winner (**Câștigător**) or **Egalitate!** and **"Joc nou"** / **"Înapoi la început"** |
 | Design tokens & base styles | `src/styles/tokens.css`, `src/styles/global.css` | Custom palette (`#231F44`, `#DEAAA5`, `#7870AA`), WCAG AA pairs, 4 deck colors, scales, reset and focus ring |
 | Romanian starter deck & validator | `src/data/cards.ro.json`, `src/data/validateDeck.js` | 20 curated Romanian Taboo cards (`TD-card-deck-and-storage-1`) and pure `ro-RO` schema validator |
 | Deck engine | `src/engine/deck.js` | Pure Fisher-Yates `shuffleDeck` and non-repeating `drawNextCard` with safe recycle/reshuffle |
+| Match setup engine | `src/engine/match.js` | Pure `validateSetupConfig` and `createMatch` returning initial `MatchState` (`phase: "handoff"`) |
+| Round gameplay engine | `src/engine/round.js` | Pure round transitions, tap-to-correct outcome cycling, equal-turn match-end detection, and winner calculation |
+| Rule-changer die engine | `src/engine/die.js` | Pure `DIE_FACES` (5 official Romanian faces), `getDieFace`, and `rollRuleDie(rng)` |
 | Storage adapter | `src/storage/storage.js` | Versioned `localStorage` persistence for `taboo.v1.settings` and `taboo.v1.activeMatch` with `try`/`catch` fallbacks |
 
 Planned layering once increments begin:
@@ -56,3 +64,7 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D7 | Romanian player-facing UI and cards; English code, docs and commits | Matches the Romanian Taboo rulebook while staying aligned with the English workflow skills (`UI-3`) | before the first task |
 | D8 | In-memory React state screen switcher in `App` (no URL router) | Zero extra runtime dependencies and prevents accidental browser back/URL jumps during pass-and-play rounds | `app-foundation` |
 | D9 | Single unified Romanian card deck without `deckColor` | Digital pass-and-play on one phone does not need physical 4-color card splits; keeps schema and deck draw simpler | `card-deck-and-storage` |
+| D10 | Native React 19 controlled state (`useState`) for `SetupScreen` with 2–4 teams and preset chips | Zero extra runtime dependencies, fast mobile tap setup, and automatic color swapping keeps team colors unique | `game-setup` |
+| D11 | Drift-corrected `setInterval(200)` + `Date.now()` countdown with no pause mechanic | Zero timer drift, clean `useEffect` teardown (`REACT-4`), deterministic Vitest fake-timer testing, and fast uninterrupted Taboo rounds | `core-round-gameplay` |
+| D12 | Optional rule-changer die toggle in setup and no-penalty per-team `+1` buttons on **Ambele echipe** | Lets players opt out of the die and makes multi-team guessing single-tap with zero accidental point deductions | `rule-changer-die` |
+| D13 | Direct score-delta recalculation on tap-to-correct and **Egalitate!** on tied final scores | Instant, exact score correction without event replay and clean match completion after equal turns | `round-summary-and-scoreboard` |
