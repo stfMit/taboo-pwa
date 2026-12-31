@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import CardEditorModal from "../components/CardEditorModal.jsx";
+import {
+  BackIcon,
+  CloseIcon,
+  PlusIcon,
+  SearchIcon,
+  TransferIcon,
+  TrashIcon
+} from "../components/DeckIcons.jsx";
 import { filterCardsByWord } from "../engine/decks.js";
 import styles from "./DecksScreen.module.css";
 
@@ -91,30 +99,43 @@ export default function DeckDetailScreen({
         >
           <button
             type="button"
-            className={styles.backButton}
+            className={styles.iconButton}
+            aria-label="Anulează"
+            title="Anulează"
             onClick={exitSelection}
           >
-            Anulează
+            <CloseIcon />
           </button>
           <button
             type="button"
-            className={styles.primaryButton}
+            className={`${styles.iconButton} ${styles.iconButtonPrimary} ${styles.iconBadgeButton}`}
+            aria-label={`Mută / Copiază (${selectedIds.length})`}
+            title="Mută / Copiază"
             onClick={() => setShowTransferPicker((open) => !open)}
           >
-            Mută / Copiază ({selectedIds.length})
+            <TransferIcon />
+            <span className={styles.badgeCount}>{selectedIds.length}</span>
           </button>
           <button
             type="button"
-            className={styles.dangerAction}
+            className={`${styles.iconButton} ${styles.iconButtonDanger}`}
+            aria-label="Șterge"
+            title="Șterge"
             onClick={handleDeleteSelected}
           >
-            Șterge
+            <TrashIcon />
           </button>
         </div>
       ) : (
         <header className={styles.header}>
-          <button type="button" className={styles.backButton} onClick={onBack}>
-            Înapoi
+          <button
+            type="button"
+            className={styles.iconButton}
+            aria-label="Înapoi"
+            title="Înapoi"
+            onClick={onBack}
+          >
+            <BackIcon />
           </button>
           <div className={styles.headerText}>
             <h1 className={styles.title}>{deck.name}</h1>
@@ -127,17 +148,23 @@ export default function DeckDetailScreen({
           {onAddCard ? (
             <button
               type="button"
-              className={styles.primaryButton}
+              className={`${styles.iconButton} ${styles.iconButtonPrimary}`}
+              aria-label="+ Carte nouă"
+              title="Carte nouă"
               onClick={() => setIsAddingCard(true)}
             >
-              + Carte nouă
+              <PlusIcon />
             </button>
           ) : null}
         </header>
       )}
 
       {isSelecting && showTransferPicker ? (
-        <div className={styles.transferPanel} role="region" aria-label="Alege pachetul destinație">
+        <div
+          className={styles.transferPanel}
+          role="region"
+          aria-label="Alege pachetul destinație"
+        >
           {otherDecks.length === 0 ? (
             <p className={styles.emptyState}>Creează mai întâi un alt pachet.</p>
           ) : (
@@ -148,7 +175,7 @@ export default function DeckDetailScreen({
                   <div className={styles.transferActions}>
                     <button
                       type="button"
-                      className={styles.secondaryAction}
+                      className={styles.pillAction}
                       aria-label={`Copiază în ${target.name}`}
                       onClick={() => handleTransfer(target.id, "copy")}
                     >
@@ -156,7 +183,7 @@ export default function DeckDetailScreen({
                     </button>
                     <button
                       type="button"
-                      className={styles.primaryButton}
+                      className={`${styles.pillAction} ${styles.pillActionPrimary}`}
                       aria-label={`Mută în ${target.name}`}
                       onClick={() => handleTransfer(target.id, "move")}
                     >
@@ -170,20 +197,25 @@ export default function DeckDetailScreen({
         </div>
       ) : null}
 
-      <input
-        type="search"
-        className={styles.input}
-        value={query}
-        placeholder="Caută cuvânt..."
-        aria-label="Caută cuvânt"
-        onChange={(event) => setQuery(event.target.value)}
-      />
+      <div className={styles.searchWrap}>
+        <span className={styles.searchIcon}>
+          <SearchIcon />
+        </span>
+        <input
+          type="search"
+          className={styles.searchInput}
+          value={query}
+          placeholder="Caută..."
+          aria-label="Caută cuvânt"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
 
       {visibleCards.length === 0 ? (
         <p className={styles.emptyState}>
           {deck.cards.length === 0
-            ? "Acest pachet nu are încă nicio carte."
-            : "Nicio carte nu corespunde căutării."}
+            ? "Nicio carte încă."
+            : "Niciun rezultat."}
         </p>
       ) : (
         <ul className={styles.cardGrid}>
