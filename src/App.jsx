@@ -2,8 +2,17 @@ import { useState } from "react";
 import AppShell from "./components/AppShell.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import SetupScreen from "./screens/SetupScreen.jsx";
+import HandoffScreen from "./screens/HandoffScreen.jsx";
+import ActiveRoundScreen from "./screens/ActiveRoundScreen.jsx";
 import cards from "./data/cards.ro.json";
-import { createMatch, TEAM_COLOR_LABELS } from "./engine/match.js";
+import { createMatch } from "./engine/match.js";
+import {
+  advanceToNextTeam,
+  applyCardOutcome,
+  finishRound,
+  startRound,
+  summarizeRoundEvents
+} from "./engine/round.js";
 import {
   loadSettings,
   saveActiveMatch,
@@ -11,40 +20,24 @@ import {
 } from "./storage/storage.js";
 import styles from "./App.module.css";
 
-function formatEndCondition(endCondition) {
-  if (endCondition.type === "rounds") {
-    return `${endCondition.value} runde / echipă`;
-  }
-  if (endCondition.type === "score") {
-    return `Scor țintă: ${endCondition.value} puncte`;
-  }
-  return `Timp total: ${endCondition.value} min`;
-}
-
-// TODO(TD-game-setup-1): replace with HandoffScreen in core-round-gameplay
-function HandoffPlaceholder({ match, onBackHome }) {
+// TODO(TD-core-round-gameplay-1): replace with RoundSummaryScreen in round-summary-and-scoreboard
+function RoundEndPlaceholder({ match, onNextTeam }) {
   const activeTeam = match.teams[match.activeTeamIndex];
+  const summary = summarizeRoundEvents(match.currentRound?.events);
 
   return (
     <section className={styles.placeholder}>
-      <h1 className={styles.title}>Urmează: {activeTeam.name}</h1>
+      <h1 className={styles.title}>Timpul a expirat!</h1>
       <p className={styles.notice}>
-        Jocul a fost pregătit. Runda activă va fi disponibilă în următoarea
-        versiune.
+        {activeTeam.name} · Scor rundă: {summary.netPoints >= 0 ? `+${summary.netPoints}` : summary.netPoints}
       </p>
       <ul className={styles.summaryList}>
-        {match.teams.map((team) => (
-          <li key={team.id}>
-            {team.name} ({TEAM_COLOR_LABELS[team.color]})
-          </li>
-        ))}
+        <li>Corect: {summary.correct}</li>
+        <li>Pas: {summary.pass}</li>
+        <li>Tabu: {summary.taboo}</li>
       </ul>
-      <p className={styles.notice}>
-        Durata rundei: {match.config.roundDurationSeconds}s ·{" "}
-        {formatEndCondition(match.config.endCondition)}
-      </p>
-      <button type="button" className={styles.backButton} onClick={onBackHome}>
-        Înapoi la început
+      <button type="button" className={styles.backButton} onClick={onNextTeam}>
+        Următoarea echipă
       </button>
     </section>
   );
@@ -63,25 +56,72 @@ export default function App() {
       defaultRoundSeconds: config.roundDurationSeconds
     });
     setActiveMatch(match);
-    setScreen("handoff");
+    setScreen("match");
   }
 
-  return (
-    <AppShell>
-      {screen === "home" ? (
-        <HomeScreen onStartNewGame={() => setScreen("setup")} />
-      ) : screen === "setup" ? (
+  function handleStartRound() {
+    setActiveMatch((current) => (current ? startRound(current, cards) : current));
+  }
+
+  function handleOutcome(outcome) {
+    setActiveMatch((current) =>
+      current ? applyCardOutcome(current, outcome, cards) : current
+    );
+  }
+
+  function handleTimeUp() {
+    setActiveMatch((current) => (current ? finishRound(current) : current));
+  }
+
+  function handleNextTeam() {
+    if (!activeMatch) {
+      return;
+    }
+    const nextMatch = advanceToNextTeam(activeMatch);
+    saveActiveMatch(nextMatch);
+    setActiveMatch(nextMatch);
+  }
+
+  function renderScreen() {
+    if (screen === "home") {
+      return <HomeScreen onStartNewGame={() => setScreen("setup")} />;
+    }
+    if (screen === "setup") {
+      return (
         <SetupScreen
           initialRoundSeconds={loadSettings().defaultRoundSeconds}
           onBack={() => setScreen("home")}
           onStartMatch={handleStartMatch}
         />
-      ) : (
-        <HandoffPlaceholder
-          match={activeMatch}
-          onBackHome={() => setScreen("home")}
+      );
+    }
+    if (activeMatch?.phase === "round" && activeMatch.currentRound?.card) {
+      return (
+        <ActiveRoundScreen
+          team={activeMatch.teams[activeMatch.activeTeamIndex]}
+          card={activeMatch.currentRound.card}
+          durationSeconds={activeMatch.config.roundDurationSeconds}
+          onOutcome={handleOutcome}
+          onTimeUp={handleTimeUp}
         />
-      )}
-    </AppShell>
-  );
+      );
+    }
+    if (activeMatch?.phase === "summary") {
+      return (
+        <RoundEndPlaceholder
+          match={activeMatch}
+          onNextTeam={handleNextTeam}
+        />
+      );
+    }
+    return (
+      <HandoffScreen
+        match={activeMatch}
+        onStartRound={handleStartRound}
+        onBackHome={() => setScreen("home")}
+      />
+    );
+  }
+
+  return <AppShell>{renderScreen()}</AppShell>;
 }
