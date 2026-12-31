@@ -30,8 +30,10 @@ describe("match setup engine", () => {
       roundNumber: 1,
       config: {
         roundDurationSeconds: 60,
+        useRuleDie: true,
         endCondition: { type: "rounds", value: 5 }
       },
+      activeDieRule: "standard",
       deckOrder: ["c2", "c3", "c1"],
       usedCardIds: [],
       currentRound: null,

@@ -101,11 +101,13 @@ export function createMatch(config, cards, { rng = Math.random } = {}) {
     roundNumber: 1,
     config: {
       roundDurationSeconds: config.roundDurationSeconds,
+      useRuleDie: config.useRuleDie ?? true,
       endCondition: {
         type: config.endCondition.type,
         value: config.endCondition.value
       }
     },
+    activeDieRule: "standard",
     deckOrder,
     usedCardIds: [],
     currentRound: null,
