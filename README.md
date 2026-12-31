@@ -19,6 +19,7 @@ Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules 
 | Round summary, scoreboard & resume | `RoundSummaryScreen` (tap-to-correct outcomes + live scoreboard), `GameOverScreen` (winner or **Egalitate!**), live scoreboard on `HandoffScreen`, and **"Continuă jocul"** on `HomeScreen` | `round-summary-and-scoreboard` |
 | Offline PWA & installability | `vite-plugin-pwa` manifest (`lang: "ro"`), local `192×192` & `512×512` PNG icons, Workbox offline precaching, and non-disruptive Home-only update banner (`src/pwa/registerPwa.js`) | `pwa-offline-support` |
 | 3D playing cards & swipe animations | 3D layered playing-card deck on `ActiveRoundScreen` with directional swipe-away animations (**Tabu** left, **Pas** up, **Corect** right) and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
+| Deck card editor & multi-select transfer | Tap-to-zoom inline card editor (`CardEditorModal`), **+ Carte nouă**, and press-and-hold multi-select with corner checkboxes and top-left **Anulează** / **Mută / Copiază** / **Șterge** actions | `deck-card-editor` |
 
 ## Requirements
 
