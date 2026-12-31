@@ -31,6 +31,7 @@ describe("match setup engine", () => {
       config: {
         roundDurationSeconds: 60,
         useRuleDie: true,
+        selectedDeckIds: ["base"],
         endCondition: { type: "rounds", value: 5 }
       },
       activeDieRule: "standard",

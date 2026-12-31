@@ -102,6 +102,10 @@ export function createMatch(config, cards, { rng = Math.random } = {}) {
     config: {
       roundDurationSeconds: config.roundDurationSeconds,
       useRuleDie: config.useRuleDie ?? true,
+      selectedDeckIds:
+        Array.isArray(config.selectedDeckIds) && config.selectedDeckIds.length > 0
+          ? [...config.selectedDeckIds]
+          : ["base"],
       endCondition: {
         type: config.endCondition.type,
         value: config.endCondition.value
