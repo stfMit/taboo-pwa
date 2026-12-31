@@ -19,6 +19,9 @@ Planned increments are listed in `docs/ROADMAP.md`, and the complete game rules 
 | Round summary, scoreboard & resume | `RoundSummaryScreen` (tap-to-correct outcomes + live scoreboard), `GameOverScreen` (winner or **Egalitate!**), live scoreboard on `HandoffScreen`, and **"Continuă jocul"** on `HomeScreen` | `round-summary-and-scoreboard` |
 | Offline PWA & installability | `vite-plugin-pwa` manifest (`lang: "ro"`), local `192×192` & `512×512` PNG icons, Workbox offline precaching, and non-disruptive Home-only update banner (`src/pwa/registerPwa.js`) | `pwa-offline-support` |
 | 3D playing cards & swipe animations | 3D layered playing-card deck on `ActiveRoundScreen` with directional swipe-away animations (**Tabu** left, **Pas** up, **Corect** right) and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
+| Tabu rubber chicken buzzer | Bundled local `public/sounds/taboo-buzzer.wav` precached for offline play and triggered via `src/audio/tabooSound.js` on **Tabu (`-1`)** press | `taboo-rubber-chicken-sound` |
+| Active round pause menu | Corner **Pauză** button (`⏸`) freezing countdown, hiding card (`REACT-9`), with **Continuă runda**, **Reia runda de la început**, and **Meniu principal** | `round-pause-menu` |
+| Direct card swipe gestures | Pointer Event drag-and-swipe on the active Taboo card (**Tabu** left, **Pas** up, **Corect** right) alongside existing buttons | `card-touch-swipe-gestures` |
 
 ## Requirements
 
