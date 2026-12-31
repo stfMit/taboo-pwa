@@ -4,7 +4,7 @@ artifact: pr
 branch: deck-library-and-selection
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/taboo-pwa/pull/12
 ---
 
 # feat(decks): add local deck library, Pachete menu and match deck selection
