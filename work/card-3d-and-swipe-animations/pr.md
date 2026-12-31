@@ -4,7 +4,7 @@ artifact: pr
 branch: card-3d-and-swipe-animations
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/8
 ---
 
 # feat(ui): 3D playing-card deck styling and directional swipe animations
