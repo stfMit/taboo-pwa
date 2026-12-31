@@ -4,51 +4,34 @@ import HomeScreen from "./screens/HomeScreen.jsx";
 import SetupScreen from "./screens/SetupScreen.jsx";
 import HandoffScreen from "./screens/HandoffScreen.jsx";
 import ActiveRoundScreen from "./screens/ActiveRoundScreen.jsx";
+import RoundSummaryScreen from "./screens/RoundSummaryScreen.jsx";
+import GameOverScreen from "./screens/GameOverScreen.jsx";
 import cards from "./data/cards.ro.json";
 import { rollRuleDie } from "./engine/die.js";
 import { createMatch } from "./engine/match.js";
 import {
-  advanceToNextTeam,
   applyCardOutcome,
+  completeRoundSummary,
+  cycleRoundEventOutcome,
   finishRound,
   getRoundDurationSeconds,
   setActiveDieRule,
-  startRound,
-  summarizeRoundEvents
+  startRound
 } from "./engine/round.js";
 import {
+  clearActiveMatch,
+  loadActiveMatch,
   loadSettings,
   saveActiveMatch,
   saveSettings
 } from "./storage/storage.js";
-import styles from "./App.module.css";
-
-// TODO(TD-core-round-gameplay-1): replace with RoundSummaryScreen in round-summary-and-scoreboard
-function RoundEndPlaceholder({ match, onNextTeam }) {
-  const activeTeam = match.teams[match.activeTeamIndex];
-  const summary = summarizeRoundEvents(match.currentRound?.events);
-
-  return (
-    <section className={styles.placeholder}>
-      <h1 className={styles.title}>Timpul a expirat!</h1>
-      <p className={styles.notice}>
-        {activeTeam.name} · Scor rundă: {summary.netPoints >= 0 ? `+${summary.netPoints}` : summary.netPoints}
-      </p>
-      <ul className={styles.summaryList}>
-        <li>Corect: {summary.correct}</li>
-        <li>Pas: {summary.pass}</li>
-        <li>Tabu: {summary.taboo}</li>
-      </ul>
-      <button type="button" className={styles.backButton} onClick={onNextTeam}>
-        Următoarea echipă
-      </button>
-    </section>
-  );
-}
 
 export default function App() {
   const [screen, setScreen] = useState("home");
   const [activeMatch, setActiveMatch] = useState(null);
+
+  const savedMatch = screen === "home" ? loadActiveMatch() : null;
+  const hasSavedMatch = Boolean(savedMatch && savedMatch.phase !== "gameover");
 
   function handleStartMatch(config) {
     const match = createMatch(config, cards);
@@ -59,6 +42,15 @@ export default function App() {
       defaultRoundSeconds: config.roundDurationSeconds
     });
     setActiveMatch(match);
+    setScreen("match");
+  }
+
+  function handleResumeGame() {
+    const saved = loadActiveMatch();
+    if (!saved || saved.phase === "gameover") {
+      return;
+    }
+    setActiveMatch(saved);
     setScreen("match");
   }
 
@@ -84,18 +76,34 @@ export default function App() {
     setActiveMatch((current) => (current ? finishRound(current) : current));
   }
 
-  function handleNextTeam() {
+  function handleCycleOutcome(eventId) {
+    setActiveMatch((current) =>
+      current ? cycleRoundEventOutcome(current, eventId) : current
+    );
+  }
+
+  function handleContinueSummary() {
     if (!activeMatch) {
       return;
     }
-    const nextMatch = advanceToNextTeam(activeMatch);
-    saveActiveMatch(nextMatch);
+    const nextMatch = completeRoundSummary(activeMatch);
+    if (nextMatch.phase === "gameover") {
+      clearActiveMatch();
+    } else {
+      saveActiveMatch(nextMatch);
+    }
     setActiveMatch(nextMatch);
   }
 
   function renderScreen() {
     if (screen === "home") {
-      return <HomeScreen onStartNewGame={() => setScreen("setup")} />;
+      return (
+        <HomeScreen
+          onStartNewGame={() => setScreen("setup")}
+          hasSavedMatch={hasSavedMatch}
+          onResumeGame={handleResumeGame}
+        />
+      );
     }
     if (screen === "setup") {
       return (
@@ -121,9 +129,19 @@ export default function App() {
     }
     if (activeMatch?.phase === "summary") {
       return (
-        <RoundEndPlaceholder
+        <RoundSummaryScreen
           match={activeMatch}
-          onNextTeam={handleNextTeam}
+          onCycleOutcome={handleCycleOutcome}
+          onContinue={handleContinueSummary}
+        />
+      );
+    }
+    if (activeMatch?.phase === "gameover") {
+      return (
+        <GameOverScreen
+          teams={activeMatch.teams}
+          onNewGame={() => setScreen("setup")}
+          onBackHome={() => setScreen("home")}
         />
       );
     }

@@ -6,6 +6,12 @@ export const OUTCOME_DELTAS = Object.freeze({
   taboo: -1
 });
 
+const OUTCOME_CYCLE = Object.freeze({
+  correct: "pass",
+  pass: "taboo",
+  taboo: "correct"
+});
+
 export function formatTimer(remainingMs) {
   const totalSeconds = Math.ceil(Math.max(0, remainingMs) / 1000);
   const minutes = Math.floor(totalSeconds / 60);
@@ -121,9 +127,105 @@ export function finishRound(match) {
   return {
     ...match,
     phase: "summary",
+    matchElapsedMs:
+      (match.matchElapsedMs ?? 0) + getRoundDurationSeconds(match) * 1000,
     currentRound: match.currentRound
       ? { ...match.currentRound, card: null }
       : { card: null, events: [], lastCardId: null }
+  };
+}
+
+export function cycleRoundEventOutcome(match, eventId) {
+  if (match.phase !== "summary" || !match.currentRound?.events) {
+    return match;
+  }
+
+  const targetEvent = match.currentRound.events.find((e) => e.id === eventId);
+  if (!targetEvent) {
+    return match;
+  }
+
+  const activeTeam = match.teams[match.activeTeamIndex];
+  const oldOutcome = targetEvent.outcome;
+  const nextOutcome = OUTCOME_CYCLE[oldOutcome] ?? "correct";
+
+  const oldTeamId =
+    oldOutcome === "correct"
+      ? targetEvent.scoringTeamId ?? activeTeam.id
+      : activeTeam.id;
+  const nextTeamId =
+    nextOutcome === "correct"
+      ? targetEvent.scoringTeamId ?? activeTeam.id
+      : activeTeam.id;
+
+  const oldDelta = OUTCOME_DELTAS[oldOutcome] ?? 0;
+  const nextDelta = OUTCOME_DELTAS[nextOutcome] ?? 0;
+
+  const teams = match.teams.map((team) => {
+    let score = team.score;
+    if (team.id === oldTeamId) {
+      score -= oldDelta;
+    }
+    if (team.id === nextTeamId) {
+      score += nextDelta;
+    }
+    return score === team.score ? team : { ...team, score };
+  });
+
+  const events = match.currentRound.events.map((event) =>
+    event.id === eventId ? { ...event, outcome: nextOutcome } : event
+  );
+
+  return {
+    ...match,
+    teams,
+    currentRound: {
+      ...match.currentRound,
+      events
+    }
+  };
+}
+
+export function isMatchFinished(match) {
+  if (!match || match.activeTeamIndex !== match.teams.length - 1) {
+    return false;
+  }
+
+  const { type, value } = match.config.endCondition;
+  if (type === "rounds") {
+    return match.roundNumber >= value;
+  }
+  if (type === "score") {
+    return match.teams.some((team) => team.score >= value);
+  }
+  if (type === "time") {
+    return (match.matchElapsedMs ?? 0) >= value * 60_000;
+  }
+  return false;
+}
+
+export function completeRoundSummary(match) {
+  if (isMatchFinished(match)) {
+    return {
+      ...match,
+      phase: "gameover",
+      currentRound: null
+    };
+  }
+  return advanceToNextTeam(match);
+}
+
+export function getMatchWinners(teams = []) {
+  const sorted = [...teams].sort((a, b) => b.score - a.score);
+  if (sorted.length === 0) {
+    return { sorted: [], winners: [], isTie: false };
+  }
+  const topScore = sorted[0].score;
+  const winners = sorted.filter((team) => team.score === topScore);
+  return {
+    sorted,
+    winners,
+    isTie: winners.length > 1
   };
 }
 

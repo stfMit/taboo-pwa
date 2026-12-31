@@ -1,6 +1,10 @@
 import styles from "./HomeScreen.module.css";
 
-export default function HomeScreen({ onStartNewGame }) {
+export default function HomeScreen({
+  onStartNewGame,
+  hasSavedMatch = false,
+  onResumeGame
+}) {
   return (
     <section className={styles.home}>
       <div className={styles.card}>
@@ -11,13 +15,24 @@ export default function HomeScreen({ onStartNewGame }) {
           cuvintele interzise!
         </p>
       </div>
-      <button
-        type="button"
-        className={styles.primaryButton}
-        onClick={onStartNewGame}
-      >
-        Joc nou
-      </button>
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.primaryButton}
+          onClick={onStartNewGame}
+        >
+          Joc nou
+        </button>
+        {hasSavedMatch ? (
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={onResumeGame}
+          >
+            Continuă jocul
+          </button>
+        ) : null}
+      </div>
     </section>
   );
 }
