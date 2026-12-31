@@ -4,7 +4,7 @@ artifact: pr
 branch: deck-card-editor
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/taboo-pwa/pull/13
 ---
 
 # feat(decks): add tap-to-zoom card editor and press-and-hold multi-select transfer
