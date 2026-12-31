@@ -13,6 +13,7 @@ Each item is one increment, developed as a task (see `AGENTS.md`). Status: plann
 | 7 | pwa-offline-support | Web App Manifest, mobile app icons (192x192, 512x512), Service Worker offline precaching via `vite-plugin-pwa`, non-disruptive update handling and mobile/offline installability checklist | done | [#7](https://github.com/stfMit/task-api/pull/7) |
 | 8 | card-3d-and-swipe-animations | 3D playing-card deck styling on `ActiveRoundScreen` and directional swipe-away animations (**Tabu** left, **Pas** up, **Corect** right) with `prefers-reduced-motion` support | done | [#8](https://github.com/stfMit/task-api/pull/8) |
 | 9 | deck-card-editor | Tap-to-zoom inline card editor (`CardEditorModal`), **+ Carte nouă**, and press-and-hold multi-select with corner checkboxes and top-left cancel, copy/move, and delete controls | done | [#13](https://github.com/stfMit/taboo-pwa/pull/13) |
+| 10 | deck-ui-polish | Modern deck UI with inline SVG icons (`DeckIcons`), `🃏` count pills, elevated surfaces, and GPU-composited CSS animations with `prefers-reduced-motion` support | done | [#14](https://github.com/stfMit/taboo-pwa/pull/14) |
 
 ## Follow-ups
 

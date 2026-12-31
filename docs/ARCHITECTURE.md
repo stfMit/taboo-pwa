@@ -12,6 +12,7 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 | `AppShell` | `src/components/AppShell.jsx` | Mobile-first `100dvh` layout shell with `env(safe-area-inset-*)` padding and centered `480px` semantic `<main>` |
 | `HomeScreen` | `src/screens/HomeScreen.jsx` | Romanian Home screen with branding, **"Joc nou"** primary CTA, and **"Continuă jocul"** when a saved match exists |
 | `CardEditorModal` | `src/components/CardEditorModal.jsx` | Accessible full-screen zoomed card dialog for editing or creating a Taboo card (`word` + 5 `tabooWords`) |
+| `DeckIcons` | `src/components/DeckIcons.jsx` | Zero-dependency `aria-hidden="true"` inline SVG icons for compact deck and card action buttons |
 | `SetupScreen` | `src/screens/SetupScreen.jsx` | Romanian match setup screen (2–4 teams with unique colors, duration & end-condition presets, **Zar reguli** toggle, validation) |
 | `HandoffScreen` | `src/screens/HandoffScreen.jsx` | Card-hiding pass-the-phone handoff screen (`REACT-9`) with live scoreboard, optional **Aruncă zarul**, and **"Începe runda"** |
 | `ActiveRoundScreen` | `src/screens/ActiveRoundScreen.jsx` | Timed Taboo round screen with drift-corrected `MM:SS` timer, warning bar, active-rule banner, card display, and **Corect**/**Pas**/**Tabu** or per-team `+1` controls |
@@ -73,3 +74,4 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D14 | `vite-plugin-pwa` `generateSW` with `registerType: "prompt"` and local PNG icons | Complete offline gameplay after first load and non-disruptive updates shown only on `HomeScreen` (`PWA-1`–`PWA-5`) | `pwa-offline-support` |
 | D15 | Pure CSS 3D playing-card deck & directional swipe-away overlay (`aria-hidden`, `pointer-events: none`) | Zero external animation dependencies, 60fps GPU-composited motion, non-blocking rapid taps, and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
 | D16 | Native Pointer Events 450ms long-press multi-select + zoomed `CardEditorModal` | Unified touch/mouse/stylus gesture handling with zero extra dependencies and ghost-click suppression | `deck-card-editor` |
+| D17 | Inline SVG icons (`DeckIcons`) + pure CSS GPU-composited animations with `prefers-reduced-motion` | Keeps bundle tiny with zero icon/animation dependencies while preserving Romanian `aria-label` accessibility | `deck-ui-polish` |
