@@ -23,7 +23,7 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 | Match setup engine | `src/engine/match.js` | Pure `validateSetupConfig` and `createMatch` returning initial `MatchState` (`phase: "handoff"`) |
 | Round gameplay engine | `src/engine/round.js` | Pure round transitions, tap-to-correct outcome cycling, equal-turn match-end detection, and winner calculation |
 | Rule-changer die engine | `src/engine/die.js` | Pure `DIE_FACES` (5 official Romanian faces), `getDieFace`, and `rollRuleDie(rng)` |
-| Storage adapter | `src/storage/storage.js` | Versioned `localStorage` persistence for `taboo.v1.settings` and `taboo.v1.activeMatch` with `try`/`catch` fallbacks |
+| Storage adapter | `src/storage/storage.js`, `src/storage/deckTransfer.js` | Versioned `localStorage` persistence (`taboo.v1.*`) plus Web Share API / `.taboo.json` file download transfer helper |
 | PWA update helper & manifest | `src/pwa/registerPwa.js`, `vite.config.js`, `public/icons/*.png` | `vite-plugin-pwa` offline precaching, Romanian Web App Manifest, local PNG icons, and non-disruptive Home-only update prompt |
 
 Planned layering once increments begin:
@@ -73,3 +73,4 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D14 | `vite-plugin-pwa` `generateSW` with `registerType: "prompt"` and local PNG icons | Complete offline gameplay after first load and non-disruptive updates shown only on `HomeScreen` (`PWA-1`–`PWA-5`) | `pwa-offline-support` |
 | D15 | Pure CSS 3D playing-card deck & directional swipe-away overlay (`aria-hidden`, `pointer-events: none`) | Zero external animation dependencies, 60fps GPU-composited motion, non-blocking rapid taps, and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
 | D16 | Native Pointer Events 450ms long-press multi-select + zoomed `CardEditorModal` | Unified touch/mouse/stylus gesture handling with zero extra dependencies and ghost-click suppression | `deck-card-editor` |
+| D17 | `.taboo.json` file export via Web Share API + Blob download fallback and non-overwriting import | Works 100% offline for 500+ card decks with zero backend and prevents accidental deck overwrites via `ro-RO` auto-renaming | `deck-share-and-import` |
