@@ -24,6 +24,7 @@ A mobile-first, offline-first Progressive Web App (PWA) for playing Taboo pass-a
 | Rule-changer die engine | `src/engine/die.js` | Pure `DIE_FACES` (5 official Romanian faces), `getDieFace`, and `rollRuleDie(rng)` |
 | Storage adapter | `src/storage/storage.js` | Versioned `localStorage` persistence for `taboo.v1.settings` and `taboo.v1.activeMatch` with `try`/`catch` fallbacks |
 | PWA update helper & manifest | `src/pwa/registerPwa.js`, `vite.config.js`, `public/icons/*.png` | `vite-plugin-pwa` offline precaching, Romanian Web App Manifest, local PNG icons, and non-disruptive Home-only update prompt |
+| Tabu buzzer audio | `src/audio/tabooSound.js`, `public/sounds/taboo-buzzer.wav` | Safe `HTMLAudioElement` playback of the bundled offline rubber chicken sound on **Tabu (`-1`)** tap |
 
 Planned layering once increments begin:
 - `src/engine/` — pure JavaScript game rules (deck shuffling/drawing, match reducer, scoring, rule-changer die effects, timer calculations); zero React or browser-API imports.
@@ -71,3 +72,4 @@ To be described by the first gameplay increments. Target flow: player tap in a R
 | D13 | Direct score-delta recalculation on tap-to-correct and **Egalitate!** on tied final scores | Instant, exact score correction without event replay and clean match completion after equal turns | `round-summary-and-scoreboard` |
 | D14 | `vite-plugin-pwa` `generateSW` with `registerType: "prompt"` and local PNG icons | Complete offline gameplay after first load and non-disruptive updates shown only on `HomeScreen` (`PWA-1`–`PWA-5`) | `pwa-offline-support` |
 | D15 | Pure CSS 3D playing-card deck & directional swipe-away overlay (`aria-hidden`, `pointer-events: none`) | Zero external animation dependencies, 60fps GPU-composited motion, non-blocking rapid taps, and `prefers-reduced-motion` support | `card-3d-and-swipe-animations` |
+| D16 | Bundled local `taboo-buzzer.wav` precached by Workbox and played via `HTMLAudioElement` on **Tabu** only | Plays the exact user-supplied rubber chicken sound offline with zero external dependencies and silent fallback | `taboo-rubber-chicken-sound` |
