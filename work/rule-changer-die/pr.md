@@ -4,7 +4,7 @@ artifact: pr
 branch: rule-changer-die
 base: main
 updated_commit: none
-pr: not created
+pr: https://github.com/stfMit/task-api/pull/5
 ---
 
 # feat(rule-changer-die): optional Romanian rule-changer die with all 5 official variations
